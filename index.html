@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a140f">
+<title>Flora — Mersin Bitkileri</title>
+<style>
+
+  /* ============ TOKENS ============ */
+  :root{
+    --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+
+    --bg:#08110c;
+    --bg-2:#0c1711;
+    --surface:rgba(255,255,255,.045);
+    --surface-2:rgba(255,255,255,.075);
+    --line:rgba(255,255,255,.10);
+    --line-strong:rgba(255,255,255,.18);
+    --ink:#f2f7f3;
+    --ink-2:#b6c8bb;
+    --ink-3:#7d9587;
+
+    --accent:#5ce08a;
+    --accent-ink:#04170b;
+    --accent-soft:rgba(92,224,138,.14);
+    --amber:#f5c453;
+    --amber-soft:rgba(245,196,83,.14);
+    --red:#ff7d6e;
+    --red-soft:rgba(255,125,110,.14);
+
+    --r-s:10px; --r-m:16px; --r-l:22px; --r-xl:30px;
+    --ease-out:cubic-bezier(.16,1,.3,1);
+    --ease-in:cubic-bezier(.7,0,.84,0);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font:15px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* ---- canlı arka plan: yavaş renk geçişleri ---- */
+  .aurora{position:fixed;inset:-25% -15% -25% -15%;z-index:-3;pointer-events:none;
+    filter:blur(70px) saturate(125%);opacity:.85;
+    background:
+      radial-gradient(38% 42% at 18% 22%, rgba(92,224,138,.42), transparent 68%),
+      radial-gradient(34% 38% at 82% 18%, rgba(70,150,255,.30), transparent 68%),
+      radial-gradient(40% 40% at 70% 80%, rgba(240,150,90,.20), transparent 70%),
+      radial-gradient(36% 36% at 25% 82%, rgba(170,90,230,.22), transparent 70%);
+    animation:auroraShift 26s ease-in-out infinite alternate;
+  }
+  @keyframes auroraShift{
+    0%{transform:translate3d(-3%,-2%,0) scale(1.05) rotate(0deg)}
+    33%{transform:translate3d(4%,3%,0) scale(1.16) rotate(6deg)}
+    66%{transform:translate3d(-2%,5%,0) scale(1.09) rotate(-5deg)}
+    100%{transform:translate3d(3%,-3%,0) scale(1.14) rotate(3deg)}
+  }
+  /* yumuşak renk döngüsü katmanı */
+  .hue-drift{position:fixed;inset:0;z-index:-2;pointer-events:none;mix-blend-mode:screen;opacity:.30;
+    background:linear-gradient(125deg,#0d3b2a,#123a52 35%,#3a1f46 65%,#3f2c12 100%);
+    background-size:300% 300%;
+    animation:hueDrift 38s ease-in-out infinite;
+  }
+  @keyframes hueDrift{
+    0%{background-position:0% 50%;filter:hue-rotate(0deg)}
+    50%{background-position:100% 50%;filter:hue-rotate(38deg)}
+    100%{background-position:0% 50%;filter:hue-rotate(-24deg)}
+  }
+  /* yüzen ışık noktaları */
+  .spores{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+  .spore{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(190,255,215,.75);
+    box-shadow:0 0 12px 3px rgba(92,224,138,.45);animation:driftUp linear infinite}
+  @keyframes driftUp{
+    0%{transform:translateY(20vh) scale(.6);opacity:0}
+    15%{opacity:.9}
+    85%{opacity:.7}
+    100%{transform:translateY(-110vh) translateX(var(--dx,20px)) scale(1.1);opacity:0}
+  }
+
+  /* ---- butonlar ---- */
+  .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 20px;border-radius:14px;border:1px solid var(--line-strong);
+    background:var(--surface-2);color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;
+    cursor:pointer;transition:transform .18s var(--ease-out),background .18s,border-color .18s,box-shadow .18s;
+    overflow:hidden;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}
+  .btn:active{transform:translateY(0) scale(.98)}
+  .btn.primary{background:linear-gradient(135deg,#6cef99,#2e8f57);color:#04170b;border-color:transparent;
+    box-shadow:0 10px 28px -12px rgba(92,224,138,.8)}
+  .btn.primary:hover{box-shadow:0 14px 34px -12px rgba(92,224,138,.95)}
+  .btn.primary::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.55),transparent 75%);
+    transform:translateX(-130%);transition:transform .7s var(--ease-out)}
+  .btn.primary:hover::after{transform:translateX(130%)}
+  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .btn .emo{font-size:16px;line-height:1}
+  body::after{ /* grain */
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:var(--s5) var(--s4) var(--s8)}
+
+  /* ============ TOPBAR ============ */
+  .topbar{display:flex;align-items:center;gap:var(--s3);padding:var(--s2) 0 var(--s5)}
+  .mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;
+    background:linear-gradient(150deg,var(--accent),#2e8f57);color:var(--accent-ink);
+    box-shadow:0 6px 20px -6px rgba(92,224,138,.6)}
+  .topbar h1{font-size:17px;margin:0;letter-spacing:-.2px;font-weight:650}
+  .topbar .tag{font-size:11px;color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase;margin-top:1px}
+  .topbar .spacer{flex:1}
+  .pill{font-size:12px;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;
+    padding:5px var(--s3);display:inline-flex;gap:6px;align-items:center;background:var(--surface)}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+
+  /* ============ HERO SCANNER ============ */
+  .scanner{
+    position:relative;border-radius:var(--r-xl);overflow:hidden;
+    border:1px solid var(--line);background:linear-gradient(180deg,var(--bg-2),#070e0a);
+    box-shadow:0 30px 70px -40px #000, inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  .cam-stage{position:relative;aspect-ratio:4/3;max-height:min(62vh,520px);width:100%;
+    display:grid;place-items:center;overflow:hidden;background:#050b07}
+  .cam-stage video,.cam-stage canvas.preview{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cam-stage canvas.preview{display:none}
+  .stage-idle{position:relative;z-index:2;text-align:center;padding:var(--s5)}
+  .stage-idle .leafart{font-size:52px;filter:drop-shadow(0 10px 24px rgba(92,224,138,.35));
+    animation:float 5s var(--ease-out) infinite}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+  .stage-idle h2{font-size:20px;margin:var(--s3) 0 var(--s1);letter-spacing:-.3px}
+  .stage-idle p{margin:0 auto;color:var(--ink-3);font-size:13.5px;max-width:34ch}
+  .idle-actions{display:flex;gap:var(--s2);justify-content:center;flex-wrap:wrap;margin-top:var(--s5)}
+
+  /* tarama çerçevesi */
+  .scan-frame{position:absolute;inset:9% 8%;z-index:3;pointer-events:none;opacity:0;transition:opacity .3s}
+  .scan-frame.on{opacity:1}
+  .corner{position:absolute;width:26px;height:26px;border:2px solid var(--accent);border-radius:4px;opacity:.9}
+  .corner.tl{top:0;left:0;border-right:0;border-bottom:0}
+  .corner.tr{top:0;right:0;border-left:0;border-bottom:0}
+  .corner.bl{bottom:0;left:0;border-right:0;border-top:0}
+  .corner.br{bottom:0;right:0;border-left:0;border-top:0}
+  .scan-line{position:absolute;left:0;right:0;height:2px;border-radius:2px;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent);
+    box-shadow:0 0 22px 3px rgba(92,224,138,.55);animation:sweep 1.6s var(--ease-out) infinite}
+  @keyframes sweep{0%{top:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:100%;opacity:0}}
+
+  /* alt kontrol çubuğu */
+  .dock{display:flex;align-items:center;justify-content:center;gap:var(--s4);
+    padding:var(--s4) var(--s4) var(--s5);border-top:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
+  .shutter{width:68px;height:68px;border-radius:50%;border:3px solid rgba(255,255,255,.75);
+    background:radial-gradient(circle at 50% 40%,#fff, #d9e6dd);cursor:pointer;
+    display:grid;place-items:center;transition:transform .18s var(--ease-out), box-shadow .18s;
+    box-shadow:0 8px 26px -8px rgba(255,255,255,.4)}
+  .shutter:hover{transform:scale(1.05)}
+  .shutter:active{transform:scale(.94)}
+  .shutter[disabled]{opacity:.3;cursor:not-allowed;transform:none}
+  .shutter::after{content:"";width:52px;height:52px;border-radius:50%;border:2px solid rgba(0,0,0,.14)}
+  .icon-btn{position:relative;width:52px;height:52px;border-radius:16px;border:1px solid var(--line-strong);
+    background:rgba(255,255,255,.07);color:var(--ink);font-size:20px;cursor:pointer;
+    display:grid;place-items:center;transition:.2s var(--ease-out);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    box-shadow:0 8px 22px -14px #000, inset 0 1px 0 rgba(255,255,255,.14)}
+  .icon-btn:hover{background:rgba(92,224,138,.16);border-color:rgba(92,224,138,.55);
+    transform:translateY(-3px) scale(1.04);box-shadow:0 14px 28px -14px rgba(0,0,0,.9),0 0 0 4px rgba(92,224,138,.10)}
+  .icon-btn:active{transform:translateY(-1px) scale(.97)}
+  .icon-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .icon-btn .tip{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translate(-50%,6px);
+    background:#101d16;color:var(--ink);border:1px solid var(--line-strong);font-size:11.5px;font-weight:500;
+    padding:5px 10px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;
+    transition:.18s var(--ease-out)}
+  .icon-btn:hover .tip,.icon-btn:focus-visible .tip{opacity:1;transform:translate(-50%,0)}
+  .icon-btn:focus-visible,.shutter:focus-visible,.btn:focus-visible,.chip:focus-visible,
+  .card:focus-visible,.match:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .dock-label{font-size:11.5px;color:var(--ink-3);text-align:center;min-width:64px}
+
+  /* ============ ANALİZ OVERLAY ============ */
+  .analyzing{position:absolute;inset:0;z-index:5;display:none;place-items:center;
+    background:rgba(4,10,7,.72);backdrop-filter:blur(8px)}
+  .analyzing.on{display:grid}
+  .analyzing .ring{width:64px;height:64px;border-radius:50%;border:3px solid rgba(255,255,255,.12);
+    border-top-color:var(--accent);animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .analyzing p{margin-top:var(--s4);font-size:13.5px;color:var(--ink-2);text-align:center}
+
+  /* ============ SONUÇ ============ */
+  .results{margin-top:var(--s5);display:none}
+  .results.on{display:block;animation:rise .34s var(--ease-out) both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .results-head{display:flex;align-items:baseline;gap:var(--s3);margin-bottom:var(--s4);flex-wrap:wrap}
+  .results-head h2{margin:0;font-size:18px;letter-spacing:-.2px}
+  .results-head span{font-size:12.5px;color:var(--ink-3)}
+
+  .top-match{position:relative;border-radius:var(--r-l);overflow:hidden;border:1px solid var(--line);
+    background:linear-gradient(160deg,rgba(92,224,138,.12),var(--surface) 45%);padding:var(--s4);
+    display:flex;gap:var(--s4);align-items:center;flex-wrap:wrap}
+  .thumb{width:104px;height:104px;border-radius:var(--r-m);object-fit:cover;border:1px solid var(--line-strong);
+    flex:0 0 auto;background:#0a1410}
+  .top-match .meta{flex:1;min-width:180px}
+  .top-match h3{margin:0;font-size:20px;letter-spacing:-.3px}
+  .lat{color:var(--ink-3);font-size:12.5px;font-style:italic;margin-top:1px}
+  .confidence{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s3)}
+  .confidence .bar{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+  .confidence .bar>i{display:block;height:100%;border-radius:99px;
+    background:linear-gradient(90deg,#2e8f57,var(--accent));width:0;transition:width .9s var(--ease-out)}
+  .confidence b{font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink-2)}
+  .metrics{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+  .metrics .m{font-size:11.5px;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;
+    padding:4px 10px;background:rgba(255,255,255,.04);display:inline-flex;gap:5px;align-items:center}
+  .metrics .m em{font-style:normal;color:var(--ink-3)}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--s3)}
+  .badge{font-size:11px;font-weight:650;letter-spacing:.03em;padding:4px 10px;border-radius:999px;
+    display:inline-flex;align-items:center;gap:5px}
+  .b-fayda{background:var(--accent-soft);color:var(--accent)}
+  .b-zarar{background:var(--amber-soft);color:var(--amber)}
+  .b-zehir{background:var(--red-soft);color:var(--red)}
+
+  .others{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:var(--s3);margin-top:var(--s3)}
+  .match{border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface);
+    padding:var(--s3);cursor:pointer;transition:.18s var(--ease-out);text-align:left;font:inherit;color:inherit}
+  .match:hover{background:var(--surface-2);border-color:var(--line-strong);transform:translateY(-2px)}
+  .match .row{display:flex;justify-content:space-between;gap:var(--s2);align-items:baseline}
+  .match .nm{font-weight:600;font-size:14px}
+  .match .pc{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+  .safety{margin-top:var(--s4);border-radius:var(--r-m);padding:var(--s3) var(--s4);font-size:13px;
+    display:flex;gap:var(--s3);align-items:flex-start;line-height:1.5}
+  .safety.danger{background:var(--red-soft);border:1px solid rgba(255,125,110,.35);color:#ffd8d2}
+  .safety.info{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--ink-2)}
+  .safety b{color:#fff}
+
+  /* ============ FİLTRE / ARAMA ============ */
+  .section-head{display:flex;align-items:center;gap:var(--s3);margin:var(--s7) 0 var(--s4)}
+  .section-head h2{margin:0;font-size:16px;letter-spacing:-.1px}
+  .section-head .line{flex:1;height:1px;background:var(--line)}
+
+  .search{position:relative}
+  .search input{width:100%;padding:var(--s3) var(--s4) var(--s3) 42px;border-radius:var(--r-m);
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:15px;
+    transition:.18s;font-family:inherit}
+  .search input::placeholder{color:var(--ink-3)}
+  .search input:focus{outline:none;border-color:var(--accent);background:rgba(92,224,138,.06);
+    box-shadow:0 0 0 3px var(--accent-soft)}
+  .search .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink-3);font-size:15px}
+
+  .chips{display:flex;gap:var(--s2);flex-wrap:wrap;margin:var(--s3) 0 var(--s4)}
+  .chip{padding:7px var(--s3);border-radius:999px;border:1px solid var(--line);background:var(--surface);
+    color:var(--ink-2);font-size:12.5px;cursor:pointer;transition:.16s var(--ease-out);font-family:inherit}
+  .chip:hover{color:var(--ink);border-color:var(--line-strong)}
+  .chip.on{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:650}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:var(--s3)}
+  .card{position:relative;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface);
+    padding:var(--s4);cursor:pointer;text-align:left;font:inherit;color:inherit;
+    transition:.2s var(--ease-out);overflow:hidden;display:flex;flex-direction:column;gap:var(--s2)}
+  .card::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .25s;
+    background:radial-gradient(120% 100% at 0% 0%,rgba(92,224,138,.16),transparent 60%)}
+  .card:hover{transform:translateY(-3px);border-color:var(--line-strong);box-shadow:0 18px 40px -24px #000}
+  .card:hover::before{opacity:1}
+  .card h3{margin:0;font-size:15.5px;letter-spacing:-.1px;position:relative}
+  .card .lat{position:relative}
+  .card p{margin:0;color:var(--ink-2);font-size:13px;position:relative}
+  .card .badges{margin-top:auto;position:relative}
+  .vcount{position:absolute;right:12px;bottom:12px;font-size:11px;color:var(--ink-3);
+    background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+  .card{position:relative}
+  /* ---- FOTOĞRAFLI ÖRNEK SET KARTLARI ---- */
+  .card .thumb{position:relative;margin:calc(var(--s4) * -1) calc(var(--s4) * -1) var(--s2);
+    height:140px;overflow:hidden;background:#050b07}
+  .card .thumb img{width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform .5s var(--ease-out)}
+  .card:hover .thumb img{transform:scale(1.05)}
+  .card .thumb .band{position:absolute;left:0;right:0;top:0;height:5px;
+    background:linear-gradient(90deg,var(--c1),var(--c2))}
+  .card .thumb .glow{position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(8,17,12,.75))}
+  .card .thumb .fam{position:absolute;left:10px;bottom:9px;display:flex;align-items:center;gap:6px;
+    background:rgba(6,14,10,.6);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);
+    border-radius:999px;padding:4px 10px 4px 5px;font-size:10.5px;letter-spacing:.04em;color:var(--ink)}
+  .card .thumb .fam i{width:14px;height:14px;border-radius:50%;display:block;
+    box-shadow:0 0 0 2px rgba(255,255,255,.22)}
+  .block.variants .vnote{margin:0 0 var(--s3);font-size:12.5px;color:var(--ink-3)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-block;padding:5px 10px;border-radius:999px;font-size:12.5px;
+    background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2);line-height:1.35}
+  .listbar{grid-column:1/-1;display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;
+    justify-content:space-between;padding:var(--s3) var(--s2);color:var(--ink-3);font-size:12.5px;
+    border-top:1px solid var(--line);margin-top:var(--s2)}
+  .empty{grid-column:1/-1;text-align:center;padding:var(--s7) var(--s4);color:var(--ink-3);
+    border:1px dashed var(--line);border-radius:var(--r-m);font-size:13.5px}
+
+  /* ============ SHEET / MODAL ============ */
+  .sheet-bg{position:fixed;inset:0;background:rgba(3,8,5,.7);backdrop-filter:blur(10px);
+    display:none;align-items:flex-end;justify-content:center;z-index:60;padding:0}
+  .sheet-bg.on{display:flex;animation:fade .2s ease both}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .sheet{background:#0e1a13;border:1px solid var(--line);border-bottom:0;
+    border-radius:var(--r-xl) var(--r-xl) 0 0;width:100%;max-width:640px;max-height:88vh;overflow:auto;
+    padding:var(--s4) var(--s5) var(--s6);animation:slideUp .34s var(--ease-out) both;position:relative}
+  @keyframes slideUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+  .grab{width:38px;height:4px;border-radius:99px;background:var(--line-strong);margin:0 auto var(--s4)}
+  .sheet h2{margin:0;font-size:23px;letter-spacing:-.4px}
+  .sheet .fav{position:absolute;top:var(--s4);right:calc(var(--s4) + 42px);width:34px;height:34px;
+    border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink-3);
+    font-size:16px;cursor:pointer;transition:color .15s,background .15s}
+  .sheet .fav:hover{color:var(--ink);background:var(--surface-2)}
+  .sheet .fav.on{color:var(--amber);border-color:rgba(245,196,83,.35);background:var(--amber-soft)}
+  .sheet .close{position:absolute;top:var(--s4);right:var(--s4);width:34px;height:34px;border-radius:10px;
+    border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer;font-size:15px}
+  .sheet .close:hover{color:var(--ink);background:var(--surface-2)}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin-top:var(--s4)}
+  .fact{border:1px solid var(--line);border-radius:var(--r-s);padding:var(--s3);background:var(--surface)}
+  .fact span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);margin-bottom:2px}
+  .fact b{font-size:13.5px;font-weight:600}
+  .block{margin-top:var(--s5)}
+  .block h4{margin:0 0 var(--s2);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3)}
+  .block ul{margin:0;padding-left:var(--s4)}
+  .block li{margin:5px 0;font-size:14px;color:var(--ink-2)}
+  .block li::marker{color:var(--accent)}
+
+  footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--line);
+    color:var(--ink-3);font-size:12px;line-height:1.6}
+
+  .toast{position:fixed;left:50%;bottom:var(--s5);transform:translate(-50%,20px);opacity:0;
+    background:#132019;border:1px solid var(--line-strong);color:var(--ink);font-size:13px;
+    padding:10px var(--s4);border-radius:999px;z-index:80;pointer-events:none;transition:.25s var(--ease-out)}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:520px){
+    .wrap{padding:var(--s4) var(--s3) var(--s7)}
+    .cam-stage{aspect-ratio:3/4}
+    .facts{grid-template-columns:1fr}
+    .thumb{width:84px;height:84px}
+    .sheet{padding:var(--s4) var(--s4) var(--s6)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+      transition-duration:.01ms!important}
+  }
+
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="mark">🌿</div>
+    <div>
+      <h1>Flora</h1>
+      <div class="tag">Bitki tanıma rehberi</div>
+    </div>
+    <div class="spacer"></div>
+    <span class="pill"><span class="dot"></span><span id="dbCount">—</span> bitki</span>
+  </div>
+
+  <!-- ============ TARAYICI ============ -->
+  <section class="scanner" aria-label="Fotoğrafla bitki tanıma">
+    <div class="cam-stage" id="stage">
+      <video id="video" playsinline autoplay muted></video>
+      <canvas class="preview" id="preview"></canvas>
+
+      <div class="stage-idle" id="idle">
+        <div class="leafart">🍃</div>
+        <h2>Bitkiyi çerçeveye al</h2>
+        <p>Kamerayı aç, yaprak ve çiçeği net gör. Fotoğraftan en olası eşleşmeleri sıralarız.</p>
+        <div class="idle-actions">
+          <button class="btn primary" id="btnStart" type="button"><span class="emo">📷</span> Kamerayı aç</button>
+          <button class="btn" id="btnUpload" type="button"><span class="emo">🖼️</span> Galeriden seç</button>
+          <button class="btn" id="btnDemo" type="button"><span class="emo">🧪</span> Örnek fotoğrafla dene</button>
+        </div>
+      </div>
+
+      <div class="scan-frame" id="scanFrame">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <i class="scan-line"></i>
+      </div>
+
+      <div class="analyzing" id="analyzing">
+        <div style="text-align:center">
+          <div class="ring" style="margin:0 auto"></div>
+          <p id="analyzeText">Görüntü analiz ediliyor…</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dock">
+      <button class="icon-btn" id="btnFlip" type="button" aria-label="Kamerayı çevir">🔄<span class="tip">Kamerayı çevir</span></button>
+      <div>
+        <button class="shutter" id="btnShoot" type="button" aria-label="Fotoğraf çek" disabled></button>
+      </div>
+      <button class="icon-btn" id="btnGallery" type="button" aria-label="Galeriden fotoğraf seç">🖼️<span class="tip">Galeriden seç</span></button>
+    </div>
+    <input type="file" id="fileInput" accept="image/*" hidden>
+  </section>
+
+  <!-- ============ SONUÇLAR ============ -->
+  <section class="results" id="results" aria-live="polite">
+    <div class="results-head">
+      <h2>Eşleşmeler</h2>
+      <span id="resultMeta"></span>
+    </div>
+    <div class="top-match" id="topMatch"></div>
+    <div class="others" id="others"></div>
+    <div id="safety"></div>
+  </section>
+
+  <!-- ============ KATALOG ============ -->
+  <div class="section-head">
+    <h2>Bitki kataloğu</h2><div class="line"></div>
+  </div>
+
+  <div class="search">
+    <span class="ico">🔍</span>
+    <input id="q" type="search" placeholder="Ad, Latince ad veya özellik ara…" autocomplete="off" aria-label="Bitki ara">
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    Flora bir <b>prototiptir</b>: eşleştirme, fotoğrafın renk ve doku özelliklerine göre en yakın kartı önerir;
+    kesin botanik teşhis değildir. Hiçbir bitkiyi bu uygulamaya güvenerek yemeyin. Zehirlenme şüphesinde
+    <b>114</b> (Ulusal Zehir Danışma Merkezi).
+  </footer>
+</div>
+
+<div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* =========================================================
+   VERİ — katalog (plants-data.js)
+   hue/sat/lum: kartın tipik görsel imzası (tanıma için)
+   ========================================================= */
+/* satır biçimi: ad|lat|kısa|fayda|yer|mevsim|etiket|hue|sat|lum|sig */
+const PLANTS = [["Isırgan otu","Urtica dioica","Nemli toprakta, yol kenarında; tüyleri temas edince yakar.","Pişirilerek çorba, börek; kompost hızlandırıcı; çayı halk hekimliğinde kullanılır.","Yol kenarı, dere boyu, bahçe kenarı","İlkbahar–sonbahar","FZ","105",".45",".42","111111"],["Nane","Mentha spicata","Keskin kokulu, kolay yayılan, hızla çoğalan otsu bitki.","Çay, yemek ve salata; hazmı kolaylaştırır; kokusu bazı zararlıları uzaklaştırır.","Bahçe, dere boyu, nemli toprak","İlkbahar–sonbahar","FZ","145",".50",".45","011111"],["Karahindiba","Taraxacum officinale","Dişli yapraklı, sarı çiçekli; tohumu rüzgârla uçar.","Genç yaprak salatada; çiçekten şurup, kökten kahve; arılar için erken besin.","Çim, çayır, yol kenarı","İlkbahar–sonbahar","FZ","50",".80",".62","110001"],["Semizotu","Portulaca oleracea","Etli, yuvarlak yapraklı; sıcakta toprağa yayılan sürünücü bitki.","Salata ve yemeklerde kullanılır; omega-3 ve C vitamini bakımından zengindir.","Bahçe, tarla, kaldırım arası","Yaz","FZ","120",".40",".50","111111"],["Ebegümeci","Malva sylvestris","Mor-pembe çiçekli, yuvarlak yapraklı, yol kenarında sık görülen bitki.","Yaprak ve çiçeği çay olarak boğaz yumuşatıcı; yaprakları sebze gibi pişirilir.","Yol kenarı, çit dibi, boş arazi","İlkbahar–sonbahar","F","305",".40",".60","100101"],["Kuzukulağı","Rumex acetosa","Ekşi tadı olan, mızrak biçimli yapraklı çayır bitkisi.","Genç yaprakları salata ve çorbada; ekşiliği yemeklere tat verir.","Çayır, dere kenarı, nemli çayır","İlkbahar–yaz","F","115",".55",".45","111111"],["Yabani roka","Diplotaxis tenuifolia","İnce dilimli yapraklı, sarı çiçekli; kuvvetli acımsı tat.","Salata ve pizzada kullanılır; kendiliğinden yetişir.","Yol kenarı, tarla sınırı, boş arazi","İlkbahar–sonbahar","F","100",".50",".40","111111"],["Tarla hardalı","Sinapis arvensis","Sarı çiçekli, hızlı büyüyen yabani hardal.","Genç yaprakları yenir; yeşil gübre ve arı bitkisi olarak değerlidir.","Tarla, çayır, yol kenarı","İlkbahar–yaz","FZ","55",".80",".60","110001"],["Yabani rezene","Foeniculum vulgare","İnce iplik yapraklı, sarı şemsiyeli, anason kokulu bitki.","Tohumu çay ve baharatta; sindirimi rahatlatır; böcekleri çeker.","Yol kenarı, taşlı yamaç","Yaz","F","45",".60",".55","100001"],["Kişniş","Coriandrum sativum","Kendiliğinden yayılan, ince yapraklı, kokulu otsu bitki.","Yaprağı ve tohumu mutfakta; tohumu çay olarak kullanılır.","Bahçe, tarla kenarı","İlkbahar–yaz","F","90",".40",".55","111111"],["Dereotu","Anethum graveolens","İnce iplik yapraklı, şemsiye çiçekli bahçe bitkisi.","Yaprağı yemeklerde; tohumu turşuda; faydalı böcekleri çeker.","Bahçe, tarla kenarı","İlkbahar–yaz","F","95",".45",".55","100001"],["Yabani kekik","Thymus vulgaris","Küçük yapraklı, yer örtücü, keskin kokulu çalı.","Baharat ve çay; arılar için nektar; kuraklığa dayanıklı.","Taşlı yamaç, kuru çayır","İlkbahar–yaz","F","285",".35",".40","010101"],["Adaçayı","Salvia officinalis","Gri-yeşil tüylü yapraklı, mor çiçekli yarı çalı.","Çay ve baharat; halk hekimliğinde boğaz için; süs bitkisi.","Bahçe, kuru yamaç","İlkbahar–yaz","F","265",".30",".55","000101"],["Oğul otu (Melisa)","Melissa officinalis","Limon kokulu, yumuşak yapraklı, kolay yayılan otsu bitki.","Sakinleştirici çay; limon aroması; arıları çeker.","Bahçe, gölge kenar","İlkbahar–sonbahar","F","110",".45",".55","111111"],["Fesleğen","Ocimum basilicum","Parlak yeşil yapraklı, güçlü aromalı mutfak bitkisi.","Mutfakta yaygın; çayı ferahlatıcı; saksıda kolay yetişir.","Bahçe, saksı, tarla","Yaz","F","120",".55",".45","111111"],["Biberiye","Salvia rosmarinus","İğne yapraklı, odunsu, kokulu Akdeniz çalısı.","Baharat; çayı; arı bitkisi; kuraklığa çok dayanıklı.","Kuru yamaç, bahçe","Yıl boyu yeşil","F","150",".35",".35","000101"],["Lavanta","Lavandula angustifolia","Mor başak çiçekli, yoğun kokulu Akdeniz çalısı.","Arıcılık için birinci sınıf nektar; kuru çiçek ve yağ; süs bitkisi.","Kuru yamaç, bahçe, tarla","Yaz","F","275",".45",".55","000101"],["Kekik (yabani)","Origanum vulgare","Küçük yapraklı, pembe çiçekli, sert kokulu çalı.","Baharat ve çay; arı bitkisi; toprak koruyucu.","Kuru çayır, taşlı yamaç","Yaz","F","300",".35",".45","010101"],["Sarımsak yabani","Allium ursinum","Geniş yapraklı, beyaz yıldız çiçekli, sarımsak kokulu orman bitkisi.","Yaprağı salata ve pestoda; sarımsak aroması; orman ekosisteminde gösterge tür.","Orman altı, gölgeli dere","İlkbahar","F","115",".45",".55","111111"],["Yabani pırasa","Allium ampeloprasum","Uzun yapraklı, morumsu küre çiçekli soğanlı bitki.","Yaprağı ve soğanı mutfakta; arılar için büyük nektar kaynağı.","Kuru yamaç, tarla kenarı","İlkbahar–yaz","F","120",".40",".45","011111"],["Çiriş otu","Asphodelus aestivus","Uzun oklu yapraklı, beyaz çiçekli; ilkbaharda filiz verir.","Genç filizleri yemeklerde; yöresel mutfakta değerlidir.","Taşlı yamaç, makilik","İlkbahar","F","105",".35",".55","110001"],["Eşek dikeni / Kenker","Gundelia tournefortii","Dikenli yapraklı, mor çiçekli; ilkbaharda toplanan yöresel bitki.","Genç sürgünü yemeklerde; yöresel ekonomiye katkı.","Taşlı yamaç, step","İlkbahar","FZ","110",".35",".45","011111"],["Turp otu","Raphanus raphanistrum","Derin dilimli yapraklı, sarı-beyaz çiçekli yabani turp.","Genç yaprağı salatada; kökü acımsı; toprak işleyici.","Tarla, yol kenarı","İlkbahar–yaz","FZ","95",".35",".50","110001"],["Gelincik","Papaver rhoeas","Kırmızı taç yapraklı, tahıl tarlalarında yetişen kır çiçeği.","Görsel değer; tozlaştırıcıları besler; halk hekimliğinde yatıştırıcı çay.","Tahıl tarlası, çayır, yol kenarı","İlkbahar–yaz","FZ","355",".75",".55","100001"],["Papatya","Matricaria chamomilla","Beyaz taç yapraklı, sarı göbekli, hoş kokulu otsu bitki.","Çay; sakinleştirici; arı ve faydalı böcek besini.","Tarla, çayır, yol kenarı","İlkbahar–yaz","F","52",".30",".82","110001"],["Kır papatyası","Leucanthemum vulgare","Büyük beyaz çiçekli, uzun saplı çayır bitkisi.","Süs ve buketlerde; tozlaştırıcı bitkisi.","Çayır, yol kenarı","İlkbahar–yaz","F","55",".20",".88","100001"],["Kır menekşesi","Viola odorata","Gölgede açan mor, kokulu küçük çiçek.","Çiçekleri şekerleme ve tatlı süslemesinde; hoş koku.","Orman altı, çalı dibi","Erken ilkbahar","F","275",".55",".50","010101"],["Karakafes otu","Symphytum officinale","İri yapraklı, çan biçimli çiçekli nemli çayır bitkisi.","Ezilmiş yaprağı geleneksel olarak morluk için; kompost hızlandırıcı.","Dere kenarı, nemli çayır","İlkbahar–yaz","F","265",".35",".55","010101"],["Kedi otu","Valeriana officinalis","Pembe-beyaz çiçekli, kökü keskin kokan çayır bitkisi.","Kökü geleneksel olarak uyku/gevşeme çayı; kedi ve böcek çekici.","Nemli çayır, dere kenarı","Yaz","F","330",".30",".60","010001"],["Hodan","Borago officinalis","Mavi yıldız çiçekli, tüylü yapraklı, arıları çeken bitki.","Çiçeği salatada; arı bitkisi; toprağı besler.","Bahçe, tarla kenarı","İlkbahar–yaz","F","210",".55",".55","110001"],["Yabani enginar","Cynara cardunculus","Dikenli, gri-yeşil yapraklı, mor çiçekli iri bitki.","Tomurcuğu yenir; arılar için büyük nektar; peyzaj değeri.","Kuru yamaç, tarla kenarı","İlkbahar–yaz","FZ","270",".30",".45","010101"],["Ebe gümeci (küçük)","Malva neglecta","Yere yatık, yuvarlak yapraklı, soluk pembe çiçekli bitki.","Yaprağı yemeklerde ve çayda; yumuşatıcı etkisi.","Bahçe, tarla, yol kenarı","İlkbahar–sonbahar","FZ","300",".35",".55","100101"],["Isırgan (küçük)","Urtica urens","Küçük yapraklı, yakan tüylü, tek yıllık ısırgan.","Yenilebilir (pişirilerek); toprakta azot göstergesi.","Bahçe, tarla, yol kenarı","İlkbahar–sonbahar","FZ","108",".45",".42","111111"],["Yabani pazı","Beta vulgaris subsp.","Kalın damarlı, geniş yapraklı; kıyı ve tarla kenarında.","Yaprağı sebze olarak; C vitamini ve demir kaynağı.","Tarla kenarı, kıyı şeridi","İlkbahar–sonbahar","F","120",".45",".40","111111"],["Yabani marul","Lactuca serriola","Dikenli orta damarlı, uzun yapraklı; sütlü öz suyu var.","Genç yaprağı salatada (acı); tohumu kuş besini.","Yol kenarı, boş arazi","Yaz","FZ","95",".45",".50","110001"],["Çoban çantası","Capsella bursa-pastoris","Kalp biçimli tohum keseli, beyaz çiçekli küçük bitki.","Yaprağı yemeklerde; halk hekimliğinde kullanımı var.","Bahçe, tarla, kaldırım","Yıl boyu","FZ","100",".25",".60","110001"],["Yabani soğan","Allium vineale","İnce boru yapraklı, sarımsak kokulu soğanlı bitki.","Yaprağı ve soğanı mutfakta; arı bitkisi.","Çayır, tarla kenarı","İlkbahar–yaz","FZ","130",".45",".40","011111"],["Su teresi","Nasturtium officinale","Akan suda yetişen, parlak yeşil, acımsı yapraklı bitki.","Salata ve sandviçte; C vitamini zengini; temiz su göstergesi.","Dere, kaynak, akarsu","İlkbahar–sonbahar","F","130",".55",".45","111111"],["Kaya koruğu","Crambe maritima","Kalın, mavi-yeşil yapraklı; kıyıda yetişen dayanıklı bitki.","Genç yaprağı sebze olarak; tuzcul toprakta yaşar.","Kıyı, kumul","İlkbahar–yaz","F","180",".30",".55","001101"],["Gül","Rosa spp.","Dikenli dallı, çok katlı çiçekli klasik süs bitkisi.","Peyzaj ve kesme çiçek; gül suyu; arılar için polen.","Bahçe, park, gül bahçesi","İlkbahar–sonbahar","F","355",".60",".55","000101"],["Kuşburnu","Rosa canina","Dikenli dallı, turuncu-kırmızı meyveli yabani gül.","Meyvesi C vitamini deposu, çay ve marmelat; kuşlara barınak.","Çalılık, orman kenarı, yol şevi","Sonbahar","FZ","15",".65",".48","110001"],["Lale","Tulipa spp.","Soğanlı, iri çan biçimli ilkbahar çiçeği.","Peyzaj ve kesme çiçek; turizm değeri.","Bahçe, park, tarla","İlkbahar","F","350",".70",".60","100001"],["Sümbül","Hyacinthus orientalis","Yoğun kokulu, salkım çiçekli soğanlı bitki.","Kesme çiçek ve saksı; güçlü koku.","Bahçe, saksı","İlkbahar","F","280",".55",".55","010101"],["Nergis","Narcissus spp.","Sarı-beyaz boru çiçekli, erken ilkbahar soğanlısı.","Peyzaj; erken bahar çiçeği; kesme çiçek.","Bahçe, çayır","İlkbahar","F","55",".80",".70","110001"],["Menekşe","Viola spp.","Küçük, yüzlü çiçekli; gölge seven yer örtücü.","Peyzaj; yenilebilir çiçek süslemesi.","Gölge bahçe, orman altı","İlkbahar–sonbahar","F","270",".55",".50","010101"],["Kasımpatı","Chrysanthemum morifolium","Sonbaharda açan, çok renkli, katmerli çiçekli süs bitkisi.","Kesme çiçek ve saksı; bazı türleri çay olarak kullanılır.","Bahçe, saksı","Sonbahar","F","40",".65",".60","110001"],["Yıldız çiçeği (Dahlia)","Dahlia pinnata","İri, çok katlı, yaz sonunda açan çiçek.","Kesme çiçek ve peyzaj; tozlaştırıcı çekici.","Bahçe","Yaz sonu–sonbahar","F","330",".75",".55","100001"],["Hercai menekşe","Viola tricolor","Üç renkli küçük çiçekli, kolay yetişen süs bitkisi.","Süs ve yenilebilir çiçek; kışa dayanıklı.","Bahçe, saksı","İlkbahar–sonbahar","F","290",".60",".55","010101"],["Zambak","Lilium candidum","Beyaz, iri, kokulu çiçekli soğanlı bitki.","Kesme çiçek ve peyzaj; güçlü koku.","Bahçe, kaya bahçesi","Yaz","F","60",".10",".90","000001"],["Gelincik (bahçe)","Papaver orientale","İri, turuncu-kırmızı taç yapraklı bahçe gelinciği.","Peyzaj değeri; tozlaştırıcı çekici.","Bahçe, kaya bahçesi","İlkbahar–yaz","F","10",".80",".58","100001"],["Sardunya","Pelargonium spp.","Etli yapraklı, şemsiye çiçekli, balkon bitkisi.","Balkon ve pencere süsü; kokusu sivrisinek kovucu olarak bilinir.","Balkon, saksı, bahçe","İlkbahar–sonbahar","F","345",".65",".55","100001"],["Ortanca","Hydrangea macrophylla","Top şeklinde çiçek kümeleri; toprak pH'ına göre renk değiştirir.","Peyzaj ve gölge bahçe süsü; toprak pH göstergesi.","Gölge bahçe","Yaz","F","220",".35",".65","000101"],["Şakayık","Paeonia officinalis","İri, katmerli, kokulu ilkbahar çiçeği.","Kesme çiçek ve peyzaj; uzun ömürlü çok yıllık.","Bahçe","İlkbahar","F","340",".60",".62","100001"],["Süsen (İris)","Iris germanica","Kılıç yapraklı, mor çiçekli rizomlu bitki.","Peyzaj; kuraklığa dayanıklı; erozyon önleyici.","Bahçe, taşlı yamaç","İlkbahar","F","265",".50",".55","000101"],["Yasemin","Jasminum officinale","Tırmanıcı, beyaz, çok kokulu çiçekli bitki.","Koku ve gölge; parfümeride kullanımı.","Bahçe, çit, pergola","Yaz","F","60",".10",".88","000001"],["Leylak","Syringa vulgaris","Mor-beyaz salkım çiçekli, kokulu çalı.","Peyzaj ve koku; arılar için nektar.","Bahçe, park","İlkbahar","F","285",".45",".60","010101"],["Ateş çiçeği (Kadife)","Tagetes patula","Turuncu-sarı, keskin kokulu, kolay yetişen yaz çiçeği.","Nematodları baskılar; toprak sağlığına yardımcı; arı çeker.","Bahçe, tarla arası","Yaz","F","30",".85",".58","100001"],["Kozmos","Cosmos bipinnatus","İnce yapraklı, pembe-beyaz papatya çiçekli yaz bitkisi.","Arı ve kelebek mıknatısı; kuraklığa dayanıklı.","Bahçe, tarla kenarı","Yaz–sonbahar","F","330",".50",".65","110001"],["Peygamber çiçeği","Centaurea cyanus","Mavi, tırtıklı taç yapraklı tahıl çiçeği.","Arı bitkisi; kurutulmuş çiçek; boyar madde.","Tahıl tarlası, yol kenarı","İlkbahar–yaz","F","225",".65",".58","100001"],["Civanperçemi","Achillea millefolium","Yaprak dilimli, beyaz şemsiye çiçekli çayır bitkisi.","Halk hekimliğinde çay; faydalı böcek barındırır; kompost.","Çayır, yol kenarı","Yaz","FZ","60",".15",".85","110001"],["Karahindiba (kırmızı)","Taraxacum erythrospermum","Kırmızımsı tohumlu, dişli yapraklı karahindiba türü.","Yaprak ve kökü karahindiba gibi kullanılır; arı besini.","Çayır, kuru çim","İlkbahar","FZ","45",".75",".60","110001"],["Salkım çiçeği (Alyssum)","Alyssum maritimum","Yere yayılan, tatlı kokulu, beyaz-sarı çiçekli yer örtücü.","Arı ve faydalı böcek besini; sınır bitkisi.","Bahçe, kaldırım arası","İlkbahar–sonbahar","F","55",".15",".85","110001"],["Yabani gül","Rosa canina var.","Pembe-beyaz beş yapraklı, yayılıcı yabani gül.","Arı bitkisi; kuş barınağı; peyzajda kullanılır.","Çalılık, yol şevi","İlkbahar","FZ","340",".55",".60","100101"],["Kadıntuzluğu","Berberis vulgaris","Dikenli, sarı çiçekli, kırmızı meyveli çalı.","Meyvesi ekşi, şerbet ve reçel; kuş barınağı.","Çalılık, orman kenarı","İlkbahar (çiçek)","FZ","45",".80",".50","010001"],["Alıç","Crataegus monogyna","Dikenli, beyaz çiçekli, kırmızı meyveli küçük ağaç.","Çiçek ve meyve çayı; kuşlar için barınak.","Orman kenarı, çit, yol şevi","İlkbahar–sonbahar","FZ","5",".55",".45","110001"],["Hanımeli","Lonicera caprifolium","Tırmanıcı, boru biçimli kokulu çiçekli bitki.","Koku ve gölge; akşam kelebeklerini çeker.","Çit, orman kenarı","İlkbahar–yaz","F","40",".45",".65","000101"],["Alev çalısı","Pyracantha coccinea","Dikenli, turuncu-kırmızı meyve topları olan çalı.","Kuş besini ve barınak; peyzaj ve çit bitkisi.","Bahçe çiti, park","Sonbahar–kış","FZ","20",".80",".52","000101"],["Leylak (yabani)","Syringa josikaea","Salkım çiçekli, kokulu, çalı formunda süs bitkisi.","Peyzaj ve koku; arı besini.","Park, bahçe","İlkbahar","F","290",".40",".60","010101"],["Böğürtlen","Rubus fruticosus","Dikenli, sarmaşık gibi yayılan, siyah meyveli çalı.","Meyvesi yenir, reçel ve dondurma; C vitamini; kuş barınağı.","Çalılık, orman kenarı, yol şevi","Yaz","FZ","300",".40",".30","010001"],["Ahududu","Rubus idaeus","Dikenli, kırmızı meyveli, ince dallı çalı.","Meyvesi taze tüketim ve dondurma; antioksidan zengini.","Orman kenarı, yamaç","Yaz","FZ","350",".55",".45","010001"],["Yaban mersini","Vaccinium myrtillus","Asitli toprakta yetişen, koyu mavi meyveli bodur çalı.","Meyvesi yenir; antioksidan; yaprağı çay olarak.","Orman altı, asitli toprak","Yaz sonu","F","245",".50",".35","010001"],["Frenk üzümü","Ribes rubrum","Salkım halinde kırmızı, parlak meyveli çalı.","Meyvesi reçel ve meyve suyu; C vitamini.","Bahçe, nemli orman kenarı","Yaz","F","350",".65",".45","010001"],["Bektaşi üzümü","Ribes uva-crispa","Dikenli dallı, yeşil-sarı tüylü meyveli çalı.","Meyvesi taze ve reçel; erken ilkbahar çiçeği arı besini.","Bahçe, çalılık","Yaz başı","F","90",".45",".45","010001"],["İncir","Ficus carica","Geniş loblu yapraklı, tatlı meyveli Akdeniz ağacı.","Meyvesi taze ve kurutulmuş; lif kaynağı; gölge.","Bahçe, kuru yamaç","Yaz sonu","F","90",".35",".40","010101"],["Dut","Morus alba","Geniş taçlı, tatlı dut meyveli ağaç.","Meyvesi yenir; ipek böceği besini; gölge ağacı.","Bahçe, yol kenarı","İlkbahar sonu","F","330",".35",".30","001101"],["Elma (yabani)","Malus sylvestris","Küçük, ekşi meyveli, beyaz-pembe çiçekli yabani ağaç.","Meyvesi sirke ve reçel; arılar için önemli polen; kuş besini.","Orman kenarı, çalılık","Sonbahar","F","350",".50",".50","000101"],["Armut (yabani)","Pyrus communis var.","Dikenli dallı, küçük sert meyveli yabani ağaç.","Meyvesi kurutulur; polen ve nektar kaynağı.","Orman kenarı, yol şevi","Sonbahar","F","75",".35",".50","010001"],["Kızılcık","Cornus mas","Erken ilkbaharda sarı çiçek açan, kırmızı meyveli çalı.","Meyvesi ekşi, şerbet ve marmelat; çok erken arı besini.","Orman kenarı, çalılık","Yaz sonu","F","10",".60",".45","010001"],["Muşmula","Mespilus germanica","Kalın yapraklı, kahverengi sert meyveli küçük ağaç.","Meyvesi olgunlaşınca yenir; peyzaj değeri.","Bahçe, orman kenarı","Sonbahar","F","30",".35",".45","010001"],["Alıç (kırmızı)","Crataegus laevigata","Derin loblu yapraklı, kırmızı meyveli alıç türü.","Meyve çayı; kuş barınağı; peyzaj.","Çit, orman kenarı","Sonbahar","FZ","0",".60",".45","010001"],["Kocayemiş","Arbutus unedo","Kırmızı, pütürlü meyveli, yıl boyu yeşil Akdeniz çalısı.","Meyvesi yenir, likör ve marmelat; yangına dayanıklı.","Makilik, kıyı yamaç","Sonbahar–kış","F","10",".60",".40","000101"],["Zeytin","Olea europaea","Gümüşi yapraklı, yıl boyu yeşil, meyveli Akdeniz ağacı.","Meyvesi ve yağı; erozyon önleyici; ekonomik değeri yüksek.","Kıyı yamaç, bahçe","Sonbahar–kış","F","75",".20",".45","001101"],["Nar","Punica granatum","Parlak kırmızı çiçekli, taneli meyveli çalı/ağaç.","Meyvesi taze ve meyve suyu; antioksidan; süs değeri.","Bahçe, kuru yamaç","Sonbahar","F","355",".70",".45","000101"],["Ayva","Cydonia oblonga","Sert, sarı, kokulu meyveli küçük ağaç.","Meyvesi reçel ve komposto; pektin kaynağı.","Bahçe","Sonbahar","F","50",".50",".65","000101"],["Kestane","Castanea sativa","Dikenli kapsüllü, nişastalı meyveli uzun ağaç.","Meyvesi kestane şekeri ve kebap; arılar için yaz nektarı; kereste.","Orman, yamaç","Sonbahar","F","30",".45",".35","001101"],["Ceviz","Juglans regia","Geniş taçlı, sert kabuklu meyveli ağaç.","Meyvesi ve yağı; kereste; gölge ağacı.","Bahçe, köy içi","Sonbahar","FZ","40",".30",".40","001101"],["Fındık","Corylus avellana","Sarkık kedicik çiçekli, sert kabuklu meyveli çalı.","Meyvesi; erken ilkbahar polen kaynağı; çit bitkisi.","Orman altı, bahçe","Sonbahar","F","45",".35",".45","010001"],["Badem","Prunus dulcis","Erken açan pembe çiçekli, sert kabuklu meyveli ağaç.","Meyvesi; erken ilkbaharda arılar için kritik polen.","Kuru yamaç, bahçe","İlkbahar (çiçek)","F","345",".35",".65","000101"],["Vişne","Prunus cerasus","Kırmızı ekşi meyveli, beyaz çiçekli ağaç.","Meyvesi suyu ve reçel; polen kaynağı.","Bahçe","Yaz","F","350",".70",".40","000101"],["Kiraz (yabani)","Prunus avium","Beyaz çiçekli, küçük tatlı meyveli yabani ağaç.","Meyvesi kuş besini; polen kaynağı; kereste.","Orman kenarı","Yaz","F","350",".60",".45","000101"],["Erik (yabani)","Prunus spinosa","Dikenli, çok ekşi mavi-siyah meyveli çalı.","Meyvesi olgunlaşınca yenir; mükemmel çit ve barınak.","Çalılık, tarla sınırı","Sonbahar","FZ","265",".40",".30","010001"],["İğde","Elaeagnus angustifolia","Gümüşi yapraklı, unlu-tatlı meyveli, dikenli ağaç.","Meyvesi yenir; tuzcul toprakta yaşar; rüzgâr perdesi.","Kuru dere yatağı, yol kenarı","Sonbahar","FZ","60",".20",".60","001101"],["Derebodu / Kuş iğdesi","Hippophae rhamnoides","Turuncu meyve salkımlı, dikenli, kumul seven çalı.","Meyvesi C vitamini deposu; toprak tutucu; erozyon önler.","Kumul, dere yatağı","Sonbahar","FZ","30",".80",".55","000101"],["Alıç yapraklı üvez","Sorbus torminalis","Loblu yapraklı, kahverengi benekli meyveli ağaç.","Meyvesi işlenerek yenir; kuş besini; kereste.","Orman, yamaç","Sonbahar","F","70",".30",".45","001101"],["Üvez","Sorbus aucuparia","Beyaz çiçekli, turuncu-kırmızı meyve salkımlı ağaç.","Kuş besini; peyzaj; meyvesi işlenerek kullanılır.","Orman kenarı, dağ yolu","Sonbahar","F","20",".70",".50","010001"],["Kızılağaç","Alnus glutinosa","Dere boyunda yetişen, kozalaklı, hızlı büyüyen ağaç.","Azot bağlar, toprağı iyileştirir; dere kenarı stabilizasyonu.","Dere kenarı, bataklık","İlkbahar","F","110",".25",".35","001111"],["Söğüt","Salix alba","Uzun, ince yapraklı, su kenarında yetişen ağaç.","Erozyon önler; erken arı poleni; sepet örgüsü.","Dere kenarı, göl kenarı","İlkbahar","F","95",".20",".55","001111"],["Kavak","Populus alba","Hızlı büyüyen, rüzgârda titreyen yapraklı ağaç.","Rüzgâr perdesi; hızlı gölge; kâğıt hamuru.","Dere kenarı, yol kenarı","İlkbahar","FZ","100",".15",".65","001111"],["Akasya (yalancı)","Robinia pseudoacacia","Salkım beyaz çiçekli, dikenli, hızlı yayılan ağaç.","Arıcılık için çok değerli nektar; erozyon önleyici.","Yol kenarı, yamaç","İlkbahar","FZ","60",".10",".85","000001"],["Ihlamur","Tilia platyphyllos","Kalp yapraklı, sarımsı çiçekli, gölge ağacı.","Çiçek çayı; bol nektar; gölge ve peyzaj.","Park, köy içi, orman kenarı","Yaz başı","F","55",".10",".85","000001"],["Akçaağaç","Acer campestre","Loblu yapraklı, kanatlı tohumlu gölge ağacı.","Gölge ve peyzaj; rüzgâr perdesi; kuş barınağı.","Orman, park, çit","İlkbahar","F","90",".30",".50","001111"],["Meşe","Quercus robur","Loblu yapraklı, palamut meyveli uzun ömürlü ağaç.","Palamut yaban hayatı besini; biyoçeşitlilik; kereste.","Orman, yamaç","Sonbahar","F","85",".25",".40","001111"],["Kayın","Fagus sylvatica","Pürüzsüz gri gövdeli, kayın fıstıklı gölge ağacı.","Gölge ve orman ekosistemi; kereste; tohumu yaban hayatı besini.","Orman, gölgeli yamaç","Sonbahar","F","100",".20",".35","001111"],["Çınar","Platanus orientalis","İri, loblu yapraklı, soyulan gövdeli gölge ağacı.","Yoğun gölge; yol ve park ağacı; kirliliğe dayanıklı.","Dere kenarı, park","İlkbahar","F","95",".25",".50","001111"],["Servi","Cupressus sempervirens","İnce, dik, yıl boyu yeşil kozalaklı ağaç.","Rüzgâr perdesi; peyzaj; erozyon önleyici.","Akdeniz kıyı, mezarlık, bahçe","Yıl boyu","F","140",".30",".25","000111"],["Ardıç","Juniperus communis","İğne yapraklı, mavi-siyah kozalaklı bodur çalı.","Kozalağı baharatta (cin); kuş barınağı; erozyon önleyici.","Kuru yamaç, step","Yıl boyu","F","150",".25",".30","000111"],["Çam (kızılçam)","Pinus brutia","İğne yapraklı, kozalaklı, Akdeniz orman ağacı.","Kereste, reçine; yangın sonrası hızla yenilenir; arıcılık.","Yamaç, orman","Yıl boyu","F","140",".25",".30","000111"],["Sedir","Cedrus libani","Geniş taçlı, katlı dallı, yıl boyu yeşil anıt ağaç.","Peyzaj ve turizm değeri; erozyon önleyici; kereste.","Dağ yamacı, park","Yıl boyu","F","160",".20",".30","000111"],["Sığla / Günlük ağacı","Liquidambar orientalis","Yıldız yapraklı, sonbaharda kızaran endemik ağaç.","Endemik ve koruma altında; reçinesi (günlük) tarihî değer; turizm.","Dere kenarı, Muğla yöresi","Sonbahar","F","100",".35",".45","001111"],["Duvar sarmaşığı","Hedera helix","Duvarlara tırmanan, yıl boyu yeşil tırmanıcı.","Hava kalitesi ve yalıtım; kuş barınağı.","Duvar, ağaç gövdesi","Yıl boyu","FX","130",".40",".28","001111"],["Zakkum","Nerium oleander","Peyzajda dikilen, pembe/beyaz çiçekli çalı.","Kuraklığa dayanıklı süs bitkisi; rüzgâr perdesi.","Park, bahçe, refüj","Yaz","FX","335",".45",".68","000101"],["Adam otu","Datura stramonium","Dikenli tohum kutusu, boru çiçekli; boş arazilerde.","Belirgin güvenli yararı yok.","Boş arazi, moloz","Yaz","X","280",".30",".70","001101"],["Baldıran","Conium maculatum","Gövdesi mor lekeli, şemsiyeli beyaz çiçekli.","Güvenli kullanımı yok; yabani havuçla karışır.","Dere kenarı, nemli çayır","İlkbahar–yaz","X","80",".18",".75","001001"],["Yabani havuç","Daucus carota","Şemsiye beyaz çiçekli, havuç akrabası yabani bitki.","Kökü yenebilir; faydalı böcek çeker.","Çayır, yol kenarı","Yaz","FX","60",".12",".88","100001"],["Kardelen","Galanthus nivalis","Kış sonunda karların arasından çıkan beyaz çiçek.","Erken ilkbahar besin kaynağı; koruma altında.","Orman açıklığı","Kış sonu","FX","190",".15",".88","000001"],["Haşhaş (kırmızı)","Papaver somniferum","İri gri-yeşil yapraklı, büyük tohum kapsüllü.","Tohumu gıdada kullanılır (izinli ticari üretim).","Tarım alanı (izinli)","Yaz","FX","170",".20",".55","100001"],["Oleander (peyzaj)","Nerium oleander var.","Yol kenarı peyzajında yoğun çiçekli form.","Süs bitkisi; rüzgâr perdesi.","Refüj, park","Yaz","FX","345",".50",".65","000101"],["Güzelavrat otu","Atropa belladonna","Mor çiçekli, parlak siyah meyveli gölge bitkisi.","Güvenli kullanımı yok; ilaç hammaddesi uzmanlık gerektirir.","Orman altı, kireçli toprak","Yaz","X","290",".35",".60","010001"],["Yüksük otu","Digitalis purpurea","Sarkık, pembe-mor boru çiçekli uzun salkım.","İlaç hammaddesi (digoksin) yalnızca uzmanlıkla.","Orman açıklığı, asitli toprak","Yaz","X","300",".40",".65","010001"],["Kurt üzümü","Daphne mezereum","Erken ilkbaharda pembe çiçekli, kırmızı meyveli çalı.","Bahçe süsü olarak sınırlı kullanım.","Orman altı, kireçli","İlkbahar","X","330",".45",".55","010001"],["Ağu otu (Sütleğen)","Euphorbia characias","Sarı-yeşil çiçekli, sütlü öz suyu olan çalı.","Kuraklığa dayanıklı peyzaj bitkisi.","Kuru yamaç, yol şevi","İlkbahar","FX","80",".50",".55","010101"],["Gıcık otu","Solanum nigrum","Küçük beyaz çiçekli, siyah meyveli otsu bitki.","Güvenli yararı yok; yaprak sebze olarak yanlış toplanır.","Bahçe, tarla, moloz","Yaz–sonbahar","FX","260",".30",".40","010001"],["Çan çiçeği (yabani)","Campanula trachelium","Mavi-mor çan çiçekli, tüylü yapraklı orman bitkisi.","Peyzaj değeri; tozlaştırıcı çekici.","Orman altı, çalı dibi","Yaz","F","240",".45",".55","010101"],["Bakla (yabani)","Vicia sativa","Mor çiçekli, sülük yapraklı, toprağı azotlayan bitki.","Yeşil gübre; arı besini; hayvan yemi.","Tarla, çayır","İlkbahar","F","280",".40",".50","011111"],["Fiğ","Vicia villosa","Tüylü, mor çiçekli, hızlı büyüyen azot bağlayıcı.","Yeşil gübre; toprak iyileştirici; arı bitkisi.","Tarla, çayır","İlkbahar–yaz","F","285",".45",".45","011111"],["Gazal boynuzu","Lotus corniculatus","Sarı-turuncu küçük çiçekli, yere yatık baklagil.","Arı ve hayvan besini; azot bağlar; erozyon önler.","Çayır, yol kenarı","İlkbahar–yaz","F","45",".70",".55","010001"],["Yonca","Medicago sativa","Üç yaprakçıklı, mor çiçekli, derin köklü baklagil.","Yem bitkisi; azot bağlar; arıcılık için bol nektar.","Tarla, sulu çayır","İlkbahar–sonbahar","F","285",".50",".50","011111"],["Korunga","Onobrychis viciifolia","Pembe salkım çiçekli, kuraklığa dayanıklı baklagil.","Yem bitkisi; arı bitkisi; erozyon önleyici.","Kuru tarla, yamaç","İlkbahar–yaz","F","330",".55",".55","010101"],["Çayır üçgülü","Trifolium pratense","Pembe-mor top şeklinde çiçekli baklagil.","Arıcılık için birinci sınıf; yem bitkisi; azot bağlar.","Çayır, tarla","İlkbahar–sonbahar","F","330",".55",".50","010101"],["Beyaz üçgül","Trifolium repens","Beyaz top çiçekli, yere yatık, çok yaygın baklagil.","Arı bitkisi; çim karışımı; azot bağlar.","Çim, çayır, yol kenarı","İlkbahar–sonbahar","F","70",".10",".90","010001"],["Hardal (yabani)","Sinapis alba","Sarı çiçekli, hızlı büyüyen, tohumlu yağ bitkisi.","Yeşil gübre; arı bitkisi; tohumundan hardal.","Tarla, yol kenarı","İlkbahar–yaz","F","55",".80",".65","110001"],["Karabuğday","Fagopyrum esculentum","Beyaz-pembe çiçekli, hızlı büyüyen arı bitkisi.","Arıcılık için mükemmel; yeşil gübre; glutensiz tahıl.","Tarla, boş arazi","Yaz","F","340",".20",".85","010001"],["Yabani yulaf","Avena fatua","Sarkık başaklı, hızlı yayılan tahıl otu.","Yem değeri; toprak örtücü.","Tarla, yol kenarı","Yaz","Z","50",".30",".60","011001"],["Kanyaş","Sorghum halepense","Uzun rizomlu, salkımlı, hızla yayılan otsu bitki.","Yem bitkisi olarak sınırlı kullanım.","Tarla, dere kenarı","Yaz","Z","70",".35",".50","011011"],["Ayrık otu","Elymus repens","Uzun rizomlu, yayılan, çimi istila eden otsu bitki.","Toprak tutucu; kuşlar için tohum.","Tarla, bahçe, çim","İlkbahar–sonbahar","Z","80",".35",".55","011011"],["Sirken","Chenopodium album","Unlu görünümlü yapraklı, hızla büyüyen otsu bitki.","Genç yaprağı pişirilerek yenir; toprak göstergesi.","Bahçe, tarla, moloz","Yaz","FZ","90",".20",".65","110001"],["Semizotu (yabani)","Portulaca oleracea var.","Etli yapraklı, yere yayılan, sıcak seven bitki.","Salata ve yemeklerde; omega-3 kaynağı.","Bahçe, tarla","Yaz","FZ","115",".40",".50","111111"],["Yabani fesleğen","Clinopodium vulgare","Küçük pembe çiçekli, kokulu, çalı formunda bitki.","Çay ve baharat; arı bitkisi.","Orman kenarı, kuru çayır","Yaz","F","300",".30",".50","010101"],["Andız otu","Inula helenium","İri sarı çiçekli, büyük yapraklı nemli çayır bitkisi.","Kökü geleneksel olarak çay; arı besini.","Nemli çayır, dere kenarı","Yaz","F","45",".75",".60","110001"],["Devediken","Onopordum acanthium","Gri tüylü, dikenli, iri mor çiçekli bitki.","Arılar için bol nektar; peyzaj dokusu.","Kuru yamaç, boş arazi","Yaz","FZ","280",".30",".60","010101"],["Kırlangıç otu","Chelidonium majus","Sarı çiçekli, turuncu öz suyu olan gölge bitkisi.","Halk hekimliğinde siğil için kullanılmıştır (dikkatli).","Duvar dibi, gölge bahçe","İlkbahar–sonbahar","FZ","55",".70",".55","100001"],["Kırkdamar otu","Plantago major","Geniş, damarlı yapraklı, her yerde yetişen bitki.","Yaprağı geleneksel olarak yara/böcek ısırığına; tohumu lif kaynağı.","Kaldırım, çim, yol kenarı","İlkbahar–sonbahar","F","110",".40",".45","111111"],["Sinirotu (dar yaprak)","Plantago lanceolata","Mızrak yapraklı, başak çiçekli çayır bitkisi.","Çay ve geleneksel kullanım; arı bitkisi.","Çayır, yol kenarı","İlkbahar–sonbahar","F","105",".40",".45","111111"],["Civanperçemi (sarı)","Achillea filipendulina","Sarı şemsiye çiçekli, kurakçıl bahçe bitkisi.","Peyzaj; faydalı böcek barındırır; kesme çiçek.","Kuru bahçe, taşlı yamaç","Yaz","F","48",".80",".60","110001"],["Keklik gözü","Adonis aestivalis","Kırmızı, küçük taç yapraklı tahıl çiçeği.","Görsel değer; tozlaştırıcı besini.","Tahıl tarlası","İlkbahar–yaz","FX","5",".80",".55","100001"],["Sarı kantaron","Hypericum perforatum","Sarı beş yapraklı çiçekli, delikli yapraklı bitki.","Geleneksel olarak yağ/çay; arı besini; yara bakımı.","Kuru çayır, yol kenarı","Yaz","FZ","55",".85",".55","110001"],["Biberiye (yabani)","Salvia rosmarinus var.","İğne yapraklı, kokulu, kaya seven çalı formu.","Baharat; arı bitkisi; kuraklığa dayanıklı.","Kaya bahçe, yamaç","Yıl boyu","F","150",".35",".35","000101"],["Yabani safran","Crocus sativus","Sonbaharda açan, mor çiçekli, kırmızı tepecikli soğanlı bitki.","Tepeciği dünyanın en pahalı baharatı; sonbahar arı besini.","Kuru tarla, bahçe","Sonbahar","F","280",".55",".50","010101"],["Kardelen (yabani)","Galanthus elwesii","İri beyaz çiçekli, erken açan soğanlı bitki.","Erken ilkbahar besini; koruma altında.","Orman açıklığı, makilik","Kış sonu","FX","190",".12",".90","000001"],["Kır soğanı","Allium sphaerocephalon","Top şeklinde pembe-mor çiçekli, ince yapraklı soğanlı bitki.","Arı ve kelebek mıknatısı; peyzaj.","Kuru çayır, yamaç","Yaz","F","320",".45",".50","010101"],["Yabani gül (kokulu)","Rosa gallica","Koyu pembe, yoğun kokulu yabani gül.","Koku ve gül suyu; arı besini; peyzaj.","Çalılık, bahçe sınırı","İlkbahar–yaz","F","340",".65",".50","100101"],["Hanım tuzluğu (kırmızı)","Berberis thunbergii","Kırmızı yapraklı, dikenli, peyzaj çalısı.","Peyzaj ve çit; kuş barınağı.","Bahçe, park","İlkbahar","F","355",".55",".40","000101"],["Mor salkım","Wisteria sinensis","Sarkık mor salkım çiçekli tırmanıcı.","Peyzaj ve gölge; yoğun koku.","Pergola, duvar","İlkbahar","FX","280",".55",".55","000101"],["Küpe çiçeği","Fuchsia magellanica","Sarkık, pembe-mor çiçekli, gölge seven çalı.","Süs ve gölge bahçe bitkisi; sinek kuşu/kelebek çekici.","Gölge bahçe, saksı","Yaz–sonbahar","F","320",".60",".55","010101"],["Baklagil (fiğ)","Vicia cracca","Mavi-mor salkım çiçekli, tırmanıcı baklagil.","Arı besini; azot bağlar; yem.","Çayır, çalılık","Yaz","F","265",".50",".45","010101"],["Kıvırcık nane","Mentha crispa","Kıvırcık yapraklı, serin kokulu bahçe nanesi.","Çay, limonata ve tatlı süslemesi; hazmı rahatlatır.","Bahçe, nemli toprak","İlkbahar–sonbahar","F","150",".50",".45","011111"],["Su nanesi","Mentha aquatica","Dere kenarında yetişen, yoğun kokulu nane türü.","Çay ve aromaterapi; dere kenarı stabilizasyonu.","Dere, göl kenarı","Yaz","F","150",".45",".45","011111"],["Yabani nane","Mentha longifolia","Uzun yapraklı, gri-yeşil, güçlü kokulu nane.","Çay; arı bitkisi; nemli toprak göstergesi.","Dere kenarı, sulak çayır","Yaz","F","140",".40",".50","011111"],["Dağ kekiği","Thymus praecox","Yere yayılan, minik yapraklı, sert kokulu kekik.","Baharat ve çay; kaya bahçesi; arı bitkisi.","Kaya, taşlı yamaç","İlkbahar–yaz","F","290",".35",".40","010101"],["İstanbul kekiği","Origanum vulgare subsp. hirtum","Yoğun aromalı, beyaz çiçekli kekik alt türü.","Baharat (oregano); arıcılıkta yüksek nektar.","Kuru yamaç, makilik","Yaz","F","300",".35",".45","010101"],["Mercanköşk","Origanum majorana","Küçük yuvarlak yapraklı, tatlı kokulu baharat bitkisi.","Baharat; çayı sakinleştirici; saksıda kolay.","Bahçe, saksı","Yaz","F","85",".30",".55","010101"],["Yabani fesleğen (mor)","Ocimum basilicum var. purpurascens","Mor yapraklı, güçlü aromalı fesleğen çeşidi.","Mutfakta renk ve aroma; arı çekici.","Bahçe, saksı","Yaz","F","300",".45",".40","010101"],["Reyhan","Ocimum gratissimum","Uzun ömürlü, karanfil kokulu reyhan türü.","Çay ve baharat; geleneksel kullanım.","Bahçe, sıcak toprak","Yaz–sonbahar","F","110",".50",".45","011111"],["Adaçayı (yabani)","Salvia fruticosa","Üç loblu yapraklı, pembe çiçekli Akdeniz adaçayı.","Çay; arıcılıkta değerli; peyzaj.","Makilik, kuru yamaç","İlkbahar–yaz","F","260",".30",".55","010101"],["Salvia","Salvia sclarea","İri, gri tüylü yapraklı, leylak çiçekli iki yıllık.","Uçucu yağ üretimi; arı bitkisi; süs.","Kuru yamaç, bahçe","Yaz","F","275",".35",".60","010101"],["Yabani biberiye","Salvia rosmarinus subsp.","Yere yatık, iğne yapraklı, kaya seven biberiye.","Baharat; kurakçıl peyzaj; arı bitkisi.","Kaya bahçe, yamaç","Yıl boyu","F","150",".35",".35","000101"],["Lavanta (dişli)","Lavandula dentata","Dişli yapraklı, uzun başaklı lavanta türü.","Kesme çiçek ve yağ; arı bitkisi; saksı.","Bahçe, saksı","Yaz–sonbahar","F","275",".45",".55","000101"],["İspanyol lavantası","Lavandula stoechas","Mor-siyah başlı, erken açan lavanta.","Peyzaj; arıcılık; kuru çiçek.","Makilik, kuru yamaç","İlkbahar","F","285",".50",".50","000101"],["Oğul otu (limon)","Melissa officinalis subsp.","Limon kokulu, kalp yapraklı, gölge seven bitki.","Sakinleştirici çay; arıları çeker; gölge bahçe.","Gölge bahçe, çit dibi","İlkbahar–sonbahar","F","110",".45",".55","011111"],["Kedi nanesi","Nepeta cataria","Gri-yeşil yapraklı, kedilerin sevdiği kokulu bitki.","Kedi oyuncağı; çayı hafif yatıştırıcı; arı bitkisi.","Bahçe, çit dibi","Yaz","F","100",".30",".65","010101"],["Ballıbaba","Lamium purpureum","Mor çiçekli, erken açan, yere yatık bitki.","Erken ilkbahar arı besini; yer örtücü.","Bahçe, çayır","İlkbahar","F","300",".45",".55","010101"],["Yabani mercanköşk","Origanum onites","Beyaz çiçekli, yoğun aromalı adaçayı yapraklı çalı.","Baharat ve uçucu yağ; arıcılık.","Makilik, taşlı yamaç","İlkbahar–yaz","F","70",".25",".75","010001"],["Sarı kantaron (küçük)","Hypericum perforatum subsp.","Beş yapraklı sarı çiçek, delikli yaprak dokusu.","Geleneksel yağ/çay; arı besini.","Kuru çayır, yol kenarı","Yaz","FZ","55",".85",".55","110001"],["Yabani kereviz","Apium graveolens","Dere kenarında yetişen, ince saplı yabani kereviz.","Yaprak ve sapı çorba; güçlü aroma.","Dere kenarı, tuzlu bataklık","Yaz","F","105",".40",".50","110001"],["Yabani maydanoz","Petroselinum crispum var.","Kıvırcık yapraklı, iki yıllık mutfak bitkisi.","Mutfakta yaygın; C vitamini; saksıda yetişir.","Bahçe, saksı","İlkbahar–sonbahar","F","120",".55",".45","111111"],["Yabani anason","Pimpinella anisum","Küçük beyaz şemsiyeli, tatlı kokulu tek yıllık.","Tohumu baharat ve içki; arı bitkisi.","Tarla, kuru bahçe","Yaz","F","60",".10",".90","100001"],["Kimyon","Cuminum cyminum","İnce şemsiyeli, keskin kokulu tek yıllık baharat bitkisi.","Tohumu mutfakta; sindirime yardımcı.","Kuru tarla","Yaz","F","40",".30",".70","100001"],["Yabani kimyon","Bifora radians","İnce şemsiyeli, keskin kokulu yabani tür.","Tohumu sınırlı kullanımda; tarla istilacısı.","Tarla, yol kenarı","Yaz","FZ","55",".15",".75","110001"],["Havuç (yabani sarı)","Daucus carota subsp.","Sarı çiçekli, sert yapraklı yabani havuç.","Kökü sınırlı yenir; böcek çekici.","Çayır, yol kenarı","Yaz","F","45",".80",".65","100001"],["Çakal otu","Anthriscus sylvestris","Beyaz şemsiyeli, erken ilkbaharda açan nemli çayır bitkisi.","Erken arı besini; kıyı stabilizasyonu.","Nemli çayır, dere kenarı","İlkbahar","F","70",".10",".85","100001"],["Yabani rezene (sarı)","Foeniculum vulgare var.","İri sarı şemsiyeli, anason kokulu form.","Tohum çayı; baharat; böcek çekici.","Yol kenarı, kuru yamaç","Yaz","F","50",".70",".60","100001"],["Deniz rezenesi","Crithmum maritimum","Kayalık kıyıda yetişen, etli yapraklı tuzcul bitki.","Yaprağı turşu ve salatada; kıyı göstergesi.","Kaya, kıyı","Yaz","F","120",".35",".45","111111"],["Yabani dereotu","Anethum graveolens var.","İnce iplik yapraklı, sarı şemsiyeli yabani form.","Yaprak ve tohum mutfakta; arı bitkisi.","Tarla kenarı, boş arazi","Yaz","F","55",".70",".60","100001"],["Kişniş (yabani)","Coriandrum sativum var.","İnce yapraklı, pembe-beyaz çiçekli yabani form.","Yaprak ve tohum; böcek çekici.","Tarla, bahçe","İlkbahar–yaz","F","95",".40",".55","111111"],["Papatya (sarı)","Anthemis tinctoria","Sarı papatya, gri yeşil yapraklı, kuruçul çayır bitkisi.","Boya bitkisi (sarı); arı besini; peyzaj.","Kuru çayır, taşlı yamaç","Yaz","F","50",".85",".60","110001"],["Öküz gözü","Leucanthemum vulgare var.","Büyük beyaz çiçekli, yol kenarında yaygın papatya.","Tozlaştırıcı bitkisi; buket ve süs.","Çayır, yol kenarı","İlkbahar–yaz","F","55",".15",".90","100001"],["Kanarya otu","Senecio vulgaris","Sarı çiçekli, hızla yayılan küçük otsu bitki.","Belirgin yararı yok; kısa ömürlü.","Bahçe, moloz, tarla","Yıl boyu","Z","50",".75",".60","110001"],["Öksüz otu","Matricaria discoidea","Yeşil-sarı koni çiçekli, ezilince ananas kokan bitki.","Kokusu sinek kovucu; ezilmiş çiçek çay olarak.","Kaldırım, tarla, bahçe","Yaz","FZ","55",".65",".65","110001"],["Civanperçemi (beyaz)","Achillea millefolium var.","Beyaz şemsiye çiçekli, dilimli yapraklı çayır bitkisi.","Çay; yara bakımında geleneksel; böcek barındırır.","Çayır, yol kenarı","Yaz","F","60",".12",".88","110001"],["Karahindiba (iri)","Taraxacum megalorrhizon","İri yapraklı, büyük sarı çiçekli karahindiba türü.","Yaprak salatada; arı besini.","Çayır, çim","İlkbahar","FZ","48",".80",".62","110001"],["Karabaş otu","Lavandula stoechas subsp.","Mor başlı, koyu renkli lavanta benzeri çalı.","Peyzaj ve uçucu yağ; arı bitkisi.","Makilik","İlkbahar–yaz","F","290",".50",".45","010101"],["Deve dikeni (sarı)","Centaurea solstitialis","Sarı dikenli başlı, hızla yayılan istilacı.","Sınırlı yem değeri; dikenleri zararlı.","Kuru yamaç, yol şevi","Yaz","Z","50",".85",".60","010101"],["Kırmızı peygamber çiçeği","Centaurea calcitrapa","Mor çiçekli, dikenli başlı, kuruçul bitki.","Arı besini; peyzaj dokusu.","Kuru çayır, yol kenarı","Yaz","F","310",".55",".50","010101"],["Gelincik (sarı)","Glaucium flavum","Sarı çiçekli, gri yapraklı, kıyı kumul bitkisi.","Kumul tutucu; peyzaj.","Kumul, kıyı","İlkbahar–yaz","F","50",".85",".60","100001"],["Andız (küçük)","Inula conyzae","Sarımsı çiçekli, gri yapraklı kuruçul bitki.","Arı besini; peyzaj.","Kuru çalılık","Yaz","F","60",".50",".55","010101"],["Kaz otu","Hypochaeris radicata","Sarı çiçekli, rozet yapraklı çim istilacısı.","Arı besini; çimde istenmeyen.","Çim, çayır","İlkbahar–sonbahar","FZ","52",".80",".60","110001"],["Yabani marul (dikenli)","Lactuca virosa","Uzun, dikenli, sütlü öz suyu olan yabani marul.","Genç yaprağı sınırlı; sütlü suyu tahriş edici.","Yol kenarı, boş arazi","Yaz","FX","100",".45",".50","110001"],["Karahindiba (beyaz)","Taraxacum albidum","Beyaz çiçekli, nadir görülen karahindiba formu.","Yaprak salatada; arı besini.","Çayır","İlkbahar","F","60",".08",".90","100001"],["Papatya (mor)","Erigeron annuus","Küçük beyaz-mor çiçekli, hızla yayılan yıllık.","Arı besini; kısa ömürlü peyzaj.","Tarla, yol kenarı","Yaz","FZ","270",".30",".80","100001"],["Sarı papatya (tarla)","Chrysanthemum segetum","Parlak sarı çiçekli, tarla kenarı bitkisi.","Görsel değer; tozlaştırıcı besini.","Tarla, yol kenarı","İlkbahar–yaz","FZ","52",".90",".60","110001"],["Ak üçgül","Trifolium hybridum","Pembe-beyaz top çiçekli, nemli çayır baklagili.","Yem bitkisi; arı besini; azot bağlar.","Nemli çayır","İlkbahar–sonbahar","F","340",".40",".60","010101"],["Sarı çiçekli yonca","Medicago lupulina","Küçük sarı çiçekli, yere yatık baklagil.","Yem ve yeşil gübre; arı besini.","Çayır, yol kenarı","İlkbahar–sonbahar","F","55",".70",".55","010001"],["Gazal boynuzu (sarı)","Lotus corniculatus var.","Sarı-turuncu çiçekli, yere yayılan baklagil.","Yem; azot bağlar; erozyon önleyici.","Çayır","İlkbahar–yaz","F","45",".75",".55","010001"],["Burçak","Vicia ervilia","Küçük nohut benzeri tohumlu, eski kültür baklagili.","Tohumu yem; azot bağlar.","Tarla","İlkbahar–yaz","F","95",".45",".55","010101"],["Nohut (yabani)","Cicer arietinum var.","Küçük yapraklı, tek çiçekli, kurakçıl baklagil.","Tohumu gıda; azot bağlar.","Kuru tarla","İlkbahar–yaz","F","70",".20",".85","010001"],["Mürdümük","Lathyrus sativus","Mavi çiçekli, kanatlı yapraklı tarla baklagili.","Yem ve yeşil gübre; kuraklığa dayanıklı.","Tarla","İlkbahar–yaz","F","230",".45",".55","010101"],["Yabani bezelye","Pisum sativum subsp.","İnce sülüklü, beyaz çiçekli yabani bezelye.","Yem; azot bağlar; erken çiçek.","Tarla, çalılık","İlkbahar","F","70",".15",".85","011001"],["Taş yoncası","Ononis spinosa","Pembe çiçekli, dikenli, kuruçul çalı formunda baklagil.","Geleneksel çay; erozyon önleyici.","Kuru yamaç, makilik","Yaz","FZ","320",".45",".55","010101"],["Kırmızı fiğ","Vicia sativa subsp.","Mor çiçekli, hızlı büyüyen yeşil gübre bitkisi.","Yeşil gübre; yem; arı besini.","Tarla","İlkbahar","F","285",".45",".50","011111"],["Dar yapraklı üçgül","Trifolium angustifolium","Beyaz-pembe silindir çiçekli, kuruçul üçgül.","Arı besini; yem; azot bağlar.","Kuru çayır","İlkbahar–yaz","F","345",".40",".65","010101"],["Alaca korunga","Onobrychis caput-galli","Küçük pembe çiçekli, dikenli meyveli baklagil.","Yem; erozyon önleyici; arı besini.","Kuru çayır","İlkbahar–yaz","F","335",".50",".55","010101"],["Elma (yerli)","Malus domestica","Geniş taçlı, bol çiçekli, meyveli bahçe ağacı.","Meyve; polen kaynağı; gölge ve peyzaj.","Bahçe, köy içi","Sonbahar","F","350",".45",".55","000101"],["Armut (yerli)","Pyrus communis","Beyaz çiçekli, iri meyveli bahçe ağacı.","Meyve; nektar ve polen; kereste.","Bahçe","Sonbahar","F","75",".30",".55","010001"],["Ayva (yabani)","Cydonia oblonga var.","Sert, tüylü, kokulu meyveli çalı formu.","Meyve reçel ve komposto; pektin.","Bahçe, çalılık","Sonbahar","F","50",".45",".65","000101"],["Kiraz (yerli)","Prunus avium var.","İri, tatlı meyveli, beyaz çiçekli bahçe ağacı.","Meyve; polen kaynağı; gölge.","Bahçe","Yaz","F","350",".65",".45","000101"],["Şeftali","Prunus persica","Pembe çiçekli, tüylü meyveli sıcak iklim ağacı.","Meyve; erken çiçek; peyzaj.","Bahçe, sıcak yamaç","Yaz","F","15",".60",".55","000101"],["Kayısı","Prunus armeniaca","Erken açan beyaz-pembe çiçekli, turuncu meyveli ağaç.","Meyve ve kurutmalık; erken polen.","Bahçe, kuru yamaç","Yaz başı","F","30",".60",".60","000101"],["Badem (yabani)","Prunus dulcis var.","Erken pembe çiçekli, sert kabuklu meyveli ağaç.","Meyve; arıcılık için kritik erken polen.","Kuru yamaç","İlkbahar","F","345",".40",".65","000101"],["Erik (bahçe)","Prunus domestica","Mor meyveli, beyaz çiçekli bahçe ağacı.","Meyve ve kurutmalık; polen kaynağı.","Bahçe","Yaz","F","280",".40",".35","000101"],["Çakal eriği","Prunus spinosa var.","Dikenli, küçük mavi meyveli çalı formu.","Meyve olgunlaşınca; mükemmel çit.","Çalılık, tarla sınırı","Sonbahar","FZ","265",".40",".30","010001"],["Böğürtlen (yabani)","Rubus fruticosus var.","Dikenli, yayılıcı, siyah meyveli çalı formu.","Meyve; kuş barınağı; C vitamini.","Çalılık, yol şevi","Yaz","FZ","300",".40",".30","010001"],["Ahududu (yabani)","Rubus idaeus var.","Kırmızı meyveli, ince dallı yabani ahududu.","Meyve; antioksidan; orman kenarı örtücü.","Orman kenarı","Yaz","FZ","350",".55",".45","010001"],["Yaban çileği","Fragaria vesca","Küçük, kokulu kırmızı meyveli yer örtücü.","Meyve çok aromalı; yer örtücü; gölge toleransı.","Orman açıklığı, çayır","İlkbahar–yaz","F","355",".70",".50","010101"],["Kuşburnu (iri)","Rosa rugosa","İri, buruşuk yapraklı, büyük kuşburnu meyveli çalı.","Meyve C vitamini; tuzcul toprakta yaşar; çit.","Kıyı, bahçe","Sonbahar","FZ","10",".65",".50","000101"],["Alıç (sarı)","Crataegus azarolus","Sarı-turuncu meyveli, dikenli alıç türü.","Meyve taze ve kurutulmuş; kuş barınağı.","Kuru yamaç, çit","Sonbahar","FZ","40",".65",".55","010001"],["Muşmula (yabani)","Mespilus germanica var.","Küçük, sert meyveli, kalın yapraklı ağaç formu.","Meyve olgunlaşınca; peyzaj.","Orman kenarı","Sonbahar","F","30",".35",".45","010001"],["Üvez (kırmızı)","Sorbus aucuparia var.","Turuncu-kırmızı meyve salkımlı, ince yapraklı ağaç.","Kuş besini; peyzaj; meyve işlenerek.","Dağ yolu, orman kenarı","Sonbahar","F","20",".70",".50","010001"],["Kiraz eriği","Prunus cerasifera","Mor yapraklı, küçük kırmızı meyveli süs ağacı.","Peyzaj; meyve; erken çiçek.","Park, bahçe","İlkbahar","F","345",".55",".40","000101"],["Yabani ayva","Cydonia oblonga subsp.","Çalı formunda, sert meyveli yabani ayva.","Meyve işlenerek; çit; kuş barınağı.","Çalılık, dere kenarı","Sonbahar","F","50",".45",".60","010001"],["Kocayemiş (yabani)","Arbutus andrachne","Kırmızı gövde, turuncu meyveli, kurakçıl çalı.","Meyve; yangına dayanıklı; peyzaj.","Makilik, kaya","Sonbahar","F","15",".55",".45","000101"],["Süpürge çalısı","Erica manipuliflora","Pembe-mor çiçekli, sonbaharda açan funda.","Arıcılık için sonbahar nektarı; peyzaj.","Makilik, asitli toprak","Sonbahar","F","315",".45",".45","010101"],["Ağaç fundası","Erica arborea","Beyaz çiçekli, uzun boylu, süpürge yapımında kullanılan funda.","Süpürge yapımı; arı nektarı; peyzaj.","Asitli yamaç, makilik","İlkbahar","F","55",".10",".85","010001"],["Yaban mersini (saz)","Vaccinium arctostaphylos","Koyu meyveli, Karadeniz ormanlarında yetişen çalı.","Meyve yenir; antioksidan; orman altı örtücü.","Orman altı, asitli","Yaz sonu","F","245",".45",".35","010001"],["Ayı üzümü","Vaccinium vitis-idaea","Kırmızı, parlak meyveli, soğuğa dayanıklı yer örtücü.","Meyve reçel; C vitamini; yer örtücü.","Yüksek orman, asitli","Sonbahar","F","355",".60",".40","010001"],["Orman gülü","Rhododendron ponticum","Mor-pembe çiçekli, Karadeniz ormanlarında yoğun çalı.","Bal ormanı; fakat zehirli bal riski; peyzaj.","Nemli orman, gölgeli dere","İlkbahar–yaz","FX","300",".45",".50","010101"],["Kök boyası","Erica herbacea","Pembe çiçekli, alçak boylu, kaya seven funda.","Peyzaj; arı nektarı.","Kaya, yüksek rakım","İlkbahar","F","330",".45",".50","010101"],["Zeytin (yabani)","Olea europaea var. sylvestris","Küçük yapraklı, dikenli, yabani zeytin formu.","Aşılanabilir; erozyon önleyici; kuş barınağı.","Makilik, kaya","Sonbahar","F","75",".20",".45","001101"],["Yabani yasemin","Jasminum fruticans","Sarı çiçekli, kokusuz, çalı formunda yasemin.","Peyzaj ve çit; kuraklığa dayanıklı.","Makilik, kuru yamaç","İlkbahar–yaz","F","55",".80",".55","010101"],["Leylak (iri)","Syringa vulgaris var.","Büyük salkım çiçekli, kokulu bahçe çalısı.","Peyzaj ve koku; arı besini.","Bahçe, park","İlkbahar","F","285",".45",".60","010101"],["Dişbudak","Fraxinus excelsior","Kanatlı tohumlu, hızlı büyüyen gölge ağacı.","Gölge; kereste; kuş barınağı.","Dere kenarı, orman","İlkbahar","F","95",".20",".50","001111"],["Yabani zeytin (bodur)","Olea europaea subsp. cuspidata","Sert yapraklı, küçük meyveli bodur zeytin.","Erozyon önleyici; kuş barınağı.","Kaya, kuru yamaç","Sonbahar","F","75",".20",".40","001101"],["Kavak (karakavak)","Populus nigra","Hızlı büyüyen, piramit taçlı dere ağacı.","Rüzgâr perdesi; hızlı gölge; biyokütle.","Dere kenarı, yol","İlkbahar","FZ","100",".15",".55","001111"],["Titrek kavak","Populus tremula","Yaprakları rüzgârda titreyen, ince gövdeli ağaç.","Peyzaj; hızlı örtücü; kuş barınağı.","Orman kenarı, dere","İlkbahar","F","95",".15",".60","001111"],["Söğüt (ak)","Salix alba var.","Gümüşi yapraklı, esnek dallı dere ağacı.","Sepet örgüsü; erozyon önleyici; erken polen.","Dere kenarı, göl","İlkbahar","F","90",".15",".65","001111"],["Söğüt (keçi)","Salix caprea","Erken açan büyük kedicikli, bodur söğüt.","Arılar için erken polen; peyzaj.","Nemli orman, dere","İlkbahar","F","85",".20",".60","001111"],["Kavak (ak)","Populus alba var.","Beyaz-gri yapraklı, hızlı büyüyen kavak.","Rüzgâr perdesi; gölge; kâğıt hamuru.","Dere kenarı","İlkbahar","FZ","100",".10",".75","001111"],["Palamut meşesi","Quercus ithaburensis","Uzun palamutlu, Akdeniz meşesi.","Palamut yaban hayatı besini; kereste.","Makilik, kuru yamaç","Sonbahar","F","80",".25",".40","001111"],["Mazı meşesi","Quercus infectoria","Küçük yapraklı, mazı topları oluşturan meşe.","Mazı (tanen) geleneksel kullanım; yaban hayatı.","Kuru yamaç, makilik","Sonbahar","FZ","75",".25",".40","001111"],["Saçlı meşe","Quercus cerris","Derin loblu yapraklı, kadehli palamutlu meşe.","Kereste; yaban hayatı; erozyon önleyici.","Orman, yamaç","Sonbahar","F","70",".25",".40","001111"],["Kayın (doğu)","Fagus orientalis","Düzgün gövdeli, yoğun gölgeli Karadeniz kayını.","Gölge; kereste; orman ekosistemi.","Nemli orman, yamaç","Sonbahar","F","100",".20",".35","001111"],["Gürgen","Carpinus betulus","Sık dallı, dişli yapraklı, çit yapımına uygun ağaç.","Çit ve rüzgâr perdesi; kereste; peyzaj.","Orman, park","İlkbahar","F","90",".20",".45","001111"],["Fındık (yabani)","Corylus avellana var.","Sarkık kedicikli, sert kabuklu meyveli çalı formu.","Meyve; erken polen; çit bitkisi.","Orman altı","Sonbahar","F","45",".35",".45","010001"],["Kestane (yabani)","Castanea sativa var.","Dikenli kapsüllü, uzun gövdeli yabani kestane.","Meyve; arı nektarı; kereste.","Orman, yamaç","Sonbahar","F","30",".45",".35","001101"],["Huş","Betula pendula","Beyaz gövdeli, ince dallı, hızlı büyüyen ağaç.","Peyzaj; erken polen; hafif kereste.","Nemli orman, dere","İlkbahar","F","90",".10",".80","001101"],["Kızılağaç (doğu)","Alnus orientalis","Dere kenarında, parlak yapraklı hızlı büyüyen ağaç.","Azot bağlar; dere stabilizasyonu; gölge.","Dere kenarı","İlkbahar","F","110",".25",".40","001111"],["Karaçam","Pinus nigra","Koyu iğne yapraklı, kalın kabuklu dağ çamı.","Kereste; erozyon önleyici; peyzaj.","Dağ yamacı, orman","Yıl boyu","F","145",".25",".25","000111"],["Sarıçam","Pinus sylvestris","Turuncu gövde, açık yeşil iğneli çam.","Kereste; reçine; peyzaj.","Orman, yüksek rakım","Yıl boyu","F","140",".25",".30","000111"],["Fıstık çamı","Pinus pinea","Şemsiye taçlı, yenilebilir çam fıstıklı çam.","Çam fıstığı; peyzaj; gölge.","Kıyı, bahçe","Yıl boyu","F","135",".25",".30","000111"],["Göknar","Abies cilicica","Koyu yeşil iğneli, piramit taçlı Toros göknarı.","Kereste; peyzaj; erozyon önleyici.","Toros ormanı, yüksek rakım","Yıl boyu","F","150",".30",".25","000111"],["Ladin","Picea orientalis","Sarkık kozalaklı, Doğu Karadeniz ladini.","Kereste; peyzaj; orman ekosistemi.","Nemli dağ ormanı","Yıl boyu","F","150",".30",".25","000111"],["Ardıç (sabina)","Juniperus sabina","Yere yatık, koyu yeşil, kokulu ardıç.","Erozyon önleyici; peyzaj; kaya bahçesi.","Kaya, yüksek rakım","Yıl boyu","F","150",".25",".30","000111"],["Servi (yabani)","Cupressus sempervirens var. horizontalis","Geniş taçlı, yabani servi formu.","Rüzgâr perdesi; erozyon önleyici.","Kaya, makilik","Yıl boyu","F","140",".30",".25","000111"],["Porsuk","Taxus baccata","Koyu yeşil, kırmızı tohumlu, çok uzun ömürlü ağaç.","Peyzaj; kuş barınağı; nadir koruma altında.","Gölgeli orman, kaya","Yıl boyu","FX","150",".35",".20","000111"],["Kara servi","Cupressus arizonica","Gri-yeşil yapraklı, hızlı büyüyen peyzaj servisi.","Rüzgâr perdesi; peyzaj; kuraklığa dayanıklı.","Park, yol kenarı","Yıl boyu","F","160",".20",".40","000111"],["Mürver","Sambucus nigra","Beyaz şemsiye çiçekli, siyah meyveli çalı.","Çiçek şurubu; meyve pişirilerek; kuş barınağı.","Dere kenarı, çit","İlkbahar–sonbahar","FZ","70",".10",".85","010001"],["Kartopu","Viburnum opulus","Beyaz top çiçekli, kırmızı meyveli çalı.","Peyzaj; kuş barınağı; meyve işlenerek.","Nemli orman, çit","İlkbahar–sonbahar","F","65",".10",".85","010001"],["Hanımeli (yabani)","Lonicera etrusca","Sarı-beyaz kokulu çiçekli, tırmanıcı çalı.","Koku ve gölge; kelebek çekici.","Çalılık, çit","İlkbahar–yaz","F","45",".50",".65","000101"],["Kartopu (kokulu)","Viburnum tinus","Kışın açan pembe-beyaz çiçekli, yıl boyu yeşil çalı.","Kış çiçeği; peyzaj; arı besini.","Makilik, bahçe","Kış–ilkbahar","F","340",".15",".75","000101"],["Kardelen çalısı","Lonicera fragrantissima","Kış sonunda kokulu beyaz çiçek açan çalı.","Koku; erken arı besini; peyzaj.","Bahçe","Kış sonu","F","60",".08",".90","000001"],["Hodan (mavi)","Borago officinalis var.","Mavi yıldız çiçekli, tüylü yapraklı arı bitkisi.","Çiçek salatada; arı besini; toprak iyileştirici.","Bahçe, tarla kenarı","İlkbahar–yaz","F","210",".55",".55","110001"],["Kaldırım otu","Cynoglossum officinale","Gri tüylü yapraklı, koyu kırmızı çiçekli iki yıllık.","Belirgin yararı yok; tüyleri tahriş eder.","Yol kenarı, boş arazi","Yaz","Z","340",".30",".40","010001"],["Şimşir","Buxus sempervirens","Küçük parlak yapraklı, yavaş büyüyen çit bitkisi.","Çit ve topiary; gölge toleransı.","Orman, park","Yıl boyu","F","120",".45",".25","001111"],["Laden","Cistus creticus","Buruk pembe çiçekli, reçineli, kuruçul çalı.","Peyzaj; laden reçinesi; arı nektarı.","Makilik, kaya","İlkbahar–yaz","F","330",".45",".50","010101"],["Sarı laden","Cistus salviifolius","Beyaz çiçekli, adaçayı yapraklı laden türü.","Peyzaj; erozyon önleyici; arı nektarı.","Makilik, kuru yamaç","İlkbahar","F","60",".10",".88","010001"],["Damkoruğu","Sedum telephium","Etli yapraklı, pembe çiçekli, kurakçıl çok yıllık.","Kaya bahçesi; arı ve kelebek besini; su tutmaz.","Kaya, kuru duvar","Yaz","F","330",".45",".45","010101"],["Kaya koruğu (sarı)","Sedum acre","Sarı çiçekli, yere yayılan, etli yapraklı örtücü.","Yer örtücü; kaya bahçesi; arı besini.","Kaya, kumul","Yaz","F","55",".80",".55","010101"],["Karanfil (yabani)","Dianthus caryophyllus var.","Pembe, kokulu, dişli taç yapraklı kaya bitkisi.","Kesme çiçek ve kaya bahçesi; koku.","Kaya, kuru yamaç","Yaz","F","345",".55",".55","010101"],["Sabun otu","Saponaria officinalis","Pembe çiçekli, kökü sabun köpüren bitki.","Kökü geleneksel sabun; peyzaj.","Dere kenarı, çit dibi","Yaz","F","340",".40",".60","010101"],["Çöven otu","Gypsophila arrostii","Beyaz küçük çiçekli, kireç seven, köpüren bitki.","Kökü çöven (helva) üretiminde; peyzaj.","Step, kireçli yamaç","Yaz","F","60",".08",".90","010001"],["Fare kulağı","Cerastium tomentosum","Gümüşi yapraklı, beyaz çiçekli yer örtücü.","Peyzaj ve yer örtücü; arı besini.","Kaya, kuru çim","İlkbahar–yaz","F","60",".08",".88","110001"],["Çayır kelp kuyruğu","Phleum pratense","Silindir başaklı, yem değeri yüksek çayır otu.","Yem bitkisi; erozyon önleyici.","Çayır, mera","Yaz","F","85",".25",".60","011001"],["Kılçıksız brom","Bromus inermis","Kılçıksız başaklı, kuraklığa dayanıklı yem otu.","Yem; toprak koruma; erozyon önleyici.","Mera, yol şevi","Yaz","F","80",".25",".60","011001"],["Domuz ayrığı","Dactylis glomerata","Yoğun demetli, yem değeri yüksek çayır otu.","Yem; erken ilkbahar otu; toprak örtücü.","Çayır, mera","İlkbahar–yaz","F","85",".30",".55","011001"],["Çayır salkım otu","Poa pratensis","İnce yapraklı, çim karışımlarında kullanılan ot.","Çim; yem; toprak tutucu.","Çim, çayır","İlkbahar–yaz","F","90",".35",".50","011011"],["Yabani çavdar","Secale cereale var.","Sert kılçıklı, hızlı büyüyen tahıl otu.","Yeşil gübre; yem; kumul tutucu.","Tarla, kumul","İlkbahar–yaz","F","70",".25",".65","011001"],["Kanyaş (bodur)","Sorghum halepense var.","Yere yatık, uzun rizomlu, istilacı ot formu.","Sınırlı yem; güçlü istilacı.","Tarla, yol kenarı","Yaz","Z","70",".35",".50","011011"],["Darıcan","Echinochloa crus-galli","Salkımlı, sulak tarlalarda istilacı otsu bitki.","Kuş tohumu; tarla istilacısı.","Pirinç tarlası, dere kenarı","Yaz","Z","75",".35",".50","011001"],["Tilki kuyruğu","Alopecurus myosuroides","Silindir başaklı, tahıl tarlası istilacısı.","Sınırlı yem; rekabetçi yabancı ot.","Tahıl tarlası","İlkbahar","Z","80",".30",".55","011001"],["Ayrık (kısa)","Elymus repens var.","Kısa rizomlu, hızla yayılan çim istilacısı.","Toprak tutucu; istenmeyen çim otu.","Bahçe, tarla","İlkbahar–sonbahar","Z","85",".30",".55","011011"],["Hasır otu","Juncus effusus","İnce, yuvarlak gövdeli, sulak alan bitkisi.","Hasır örgüsü; sulak alan stabilizasyonu.","Dere, bataklık","Yaz","F","100",".25",".45","001111"],["Saz","Schoenoplectus lacustris","Uzun, içi boş gövdeli göl sazı.","Sepet örgüsü; su arıtma; kuş barınağı.","Göl, bataklık","Yaz","F","100",".25",".40","001111"],["Sazlık (kamış)","Phragmites australis","İri, uzun kamışlı, göl kenarında yoğun topluluk.","Su arıtma; kuş barınağı; hasır ve çatı.","Göl, dere ağzı","Yaz","F","95",".20",".45","001111"],["Kofa","Typha latifolia","Kahverengi havlı başaklı, bataklık bitkisi.","Su arıtma; kuş barınağı; hasır.","Bataklık, gölet","Yaz","F","40",".40",".45","001101"],["Düğün çiçeği","Ranunculus acris","Parlak sarı çiçekli, nemli çayır bitkisi.","Arı besini; nem göstergesi.","Nemli çayır","İlkbahar–yaz","F","52",".85",".60","110001"],["Sarı salkım","Corydalis cava","Erken ilkbaharda mor-sarı çiçek açan orman bitkisi.","Erken arı besini; orman göstergesi.","Orman altı","İlkbahar","F","285",".40",".50","010101"],["Anemon","Anemone blanda","Mavi-mor papatya benzeri çiçekli yumrulu bitki.","Erken çiçek; peyzaj; arı besini.","Orman açıklığı, bahçe","İlkbahar","F","240",".50",".55","010101"],["Hasekiküpesi","Aquilegia vulgaris","Mahmuzlu, mor-mavi çiçekli gölge bitkisi.","Peyzaj; kelebek çekici.","Gölge bahçe, orman altı","İlkbahar–yaz","F","270",".45",".50","010101"],["Sarı gelincik","Meconopsis cambrica","Sarı taç yapraklı, gölge seven gelincik.","Peyzaj; gölge bahçe.","Gölge bahçe","Yaz","F","50",".80",".60","100001"],["Boyacı otu","Reseda luteola","Sarı başak çiçekli, boya bitkisi.","Doğal sarı boya; arı besini.","Yol kenarı, moloz","Yaz","F","55",".80",".60","110001"],["Köstebek otu","Symphytum bulbosum","Yumrulu köklü, çan çiçekli, nemli çayır bitkisi.","Kompost hızlandırıcı; arı besini.","Nemli çayır","İlkbahar","F","260",".35",".55","010101"],["Çıtlık","Solanum dulcamara","Mor çiçekli, kırmızı meyveli, tırmanıcı bitki.","Güvenli yararı yok; meyvesi zehirli.","Dere kenarı, çit","Yaz","X","280",".35",".50","010101"],["Tütün (yabani)","Nicotiana glauca","Sarı boru çiçekli, gri yapraklı, hızlı büyüyen çalı.","Peyzaj; fakat tüm kısımları zehirli.","Yol şevi, moloz","Yaz","X","55",".75",".60","010001"],["Sarmaşık (yer)","Glechoma hederacea","Yere yayılan, mor çiçekli, kokulu yer örtücü.","Çay; yer örtücü; arı besini.","Gölge çim, çit dibi","İlkbahar–yaz","F","290",".40",".50","010111"],["Kırlangıç otu (büyük)","Chelidonium majus var.","Sarı çiçekli, turuncu öz suyu olan gölge bitkisi.","Geleneksel kullanım (dikkatli); gölge toleransı.","Duvar dibi, gölge","İlkbahar–sonbahar","FZ","55",".70",".55","100001"],["Ters lale","Fritillaria imperialis","Turuncu-kırmızı sarkık çiçekli, soğanlı endemik bitki.","Peyzaj ve turizm değeri; koruma altında.","Kayalık yamaç, step","İlkbahar","FX","25",".85",".55","100001"],["Anadolu sığlası","Liquidambar orientalis var.","Yıldız yapraklı, sonbaharda kızaran endemik ağaç.","Günlük reçinesi; turizm; koruma altında.","Dere kenarı, Muğla","Sonbahar","F","100",".35",".45","001111"],["Kazdağı göknarı","Abies nordmanniana subsp. equi-trojani","Yoğun iğneli, endemik göknar alt türü.","Kereste; peyzaj; koruma altında.","Kazdağı ormanı","Yıl boyu","F","150",".30",".25","000111"],["Datça hurması","Phoenix theophrasti","Küçük, çoklu gövdeli, endemik palmiye.","Peyzaj; kıyı ekosistemi; koruma altında.","Kıyı, dere ağzı","Yıl boyu","F","110",".35",".35","001111"],["Likya sığlası","Liquidambar orientalis subsp.","Endemik sığla formu, günlük reçinesi.","Reçine; turizm; koruma altında.","Dere kenarı","Sonbahar","F","100",".35",".45","001111"],["Kar çiçeği","Eranthis hyemalis","Sarı çiçekli, çok erken açan soğanlı bitki.","Erken arı besini; koruma altında.","Orman altı","Kış sonu","F","55",".85",".60","010101"],["Safran (yabani)","Crocus chrysanthus","Altın sarısı çiçekli, erken ilkbahar soğanlısı.","Erken arı besini; peyzaj.","Kayalık yamaç","İlkbahar","F","50",".85",".60","010101"],["Yabani siklamen","Cyclamen coum","Pembe, sarkık çiçekli, kışın açan yumrulu bitki.","Kış çiçeği; koruma altında; peyzaj.","Orman altı, kaya","Kış","FX","330",".50",".55","010101"],["Boylu mazı","Thuja orientalis","Piramit formlu, pullu yapraklı peyzaj ağacı.","Çit ve peyzaj; kuraklığa dayanıklı.","Park, bahçe","Yıl boyu","F","120",".35",".30","000111"],["Yabani karanfil","Dianthus calocephalus","Pembe çiçekli, gümüşi yapraklı endemik karanfil.","Peyzaj; koruma altında.","Kaya, step","Yaz","F","340",".50",".55","010101"]].map(r=>{
+  const [ad,lat,kisa,fayda,yer,mevsim,tags,hue,sat,lum,sig] = r;
+  const kategori=[]; if(tags.includes("F"))kategori.push("fayda");
+  if(tags.includes("Z"))kategori.push("zarar"); if(tags.includes("X"))kategori.push("zehir");
+  return {ad,lat,kisa,yer,mevsim,kategori,fayda:[fayda],
+    zarar: tags.includes("X")?["Zehirli veya riskli — doğada toplanıp yenmemelidir."]:[],
+    zehir: tags.includes("X"), kisim: tags.includes("X")?"Toplanmaz":"Yenilebilir / kullanılabilir kısım",
+    hue,sat,lum,sig};
+}).filter(p=>p.ad);
+PLANTS.forEach(p=>{ p._hay=(p.ad+" "+p.lat+" "+p.kisa+" "+p.yer).toLowerCase(); });
+const ORNEK = [{"ad":"Çam (kızılçam)","lat":"Pinus brutia","aile":"Pinaceae","kisa":"İğne yapraklı, kozalaklı, Akdeniz orman ağacı.","fayda":"Kereste, reçine; yangın sonrası hızla yenilenir; arıcılık.","yer":"Yamaç, orman","mevsim":"Yıl boyu","etiket":"F","hue":140,"sat":0.25,"lum":0.3,"sig":"000111","foto":"Pinus_brutia.jpg","set":"M"},{"ad":"Karaçam","lat":"Pinus nigra","aile":"Pinaceae","kisa":"Koyu iğne yapraklı, kalın kabuklu dağ çamı.","fayda":"Kereste; erozyon önleyici; peyzaj.","yer":"Dağ yamacı, orman","mevsim":"Yıl boyu","etiket":"F","hue":145,"sat":0.25,"lum":0.25,"sig":"000111","foto":"Pinus_nigra.jpg","set":"M"},{"ad":"Sarıçam","lat":"Pinus sylvestris","aile":"","kisa":"Turuncu gövde, açık yeşil iğneli çam.","fayda":"Kereste; reçine; peyzaj.","yer":"Orman, yüksek rakım","mevsim":"Yıl boyu","etiket":"F","hue":140,"sat":0.25,"lum":0.3,"sig":"000111","foto":"Pinus_sylvestris.jpg","set":"M"},{"ad":"Fıstık çamı","lat":"Pinus pinea","aile":"","kisa":"Şemsiye taçlı, yenilebilir çam fıstıklı çam.","fayda":"Çam fıstığı; peyzaj; gölge.","yer":"Kıyı, bahçe","mevsim":"Yıl boyu","etiket":"F","hue":135,"sat":0.25,"lum":0.3,"sig":"000111","foto":"Pinus_pinea.jpg","set":"M"},{"ad":"Meşe","lat":"Quercus robur","aile":"Fagaceae","kisa":"Loblu yapraklı, palamut meyveli uzun ömürlü ağaç.","fayda":"Palamut yaban hayatı besini; biyoçeşitlilik; kereste.","yer":"Orman, yamaç","mevsim":"Sonbahar","etiket":"F","hue":85,"sat":0.25,"lum":0.4,"sig":"001111","foto":"Quercus_robur.jpg","set":"M"},{"ad":"Palamut meşesi","lat":"Quercus ithaburensis","aile":"Fagaceae","kisa":"Uzun palamutlu, Akdeniz meşesi.","fayda":"Palamut yaban hayatı besini; kereste.","yer":"Makilik, kuru yamaç","mevsim":"Sonbahar","etiket":"F","hue":80,"sat":0.25,"lum":0.4,"sig":"001111","foto":"Quercus_ithaburensis.jpg","set":"M"},{"ad":"Mazı meşesi","lat":"Quercus infectoria","aile":"Fagaceae","kisa":"Küçük yapraklı, mazı topları oluşturan meşe.","fayda":"Mazı (tanen) geleneksel kullanım; yaban hayatı.","yer":"Kuru yamaç, makilik","mevsim":"Sonbahar","etiket":"FZ","hue":75,"sat":0.25,"lum":0.4,"sig":"001111","foto":"Quercus_infectoria.jpg","set":"M"},{"ad":"Saçlı meşe","lat":"Quercus cerris","aile":"Fagaceae","kisa":"Derin loblu yapraklı, kadehli palamutlu meşe.","fayda":"Kereste; yaban hayatı; erozyon önleyici.","yer":"Orman, yamaç","mevsim":"Sonbahar","etiket":"F","hue":70,"sat":0.25,"lum":0.4,"sig":"001111","foto":"Quercus_cerris.jpg","set":"M"},{"ad":"Laden","lat":"Cistus creticus","aile":"Cistaceae","kisa":"Buruk pembe çiçekli, reçineli, kuruçul çalı.","fayda":"Peyzaj; laden reçinesi; arı nektarı.","yer":"Makilik, kaya","mevsim":"İlkbahar–yaz","etiket":"F","hue":330,"sat":0.45,"lum":0.5,"sig":"010101","foto":"Cistus_creticus.jpg","set":"M"},{"ad":"Sarı laden","lat":"Cistus salviifolius","aile":"Cistaceae","kisa":"Beyaz çiçekli, adaçayı yapraklı laden türü.","fayda":"Peyzaj; erozyon önleyici; arı nektarı.","yer":"Makilik, kuru yamaç","mevsim":"İlkbahar","etiket":"F","hue":60,"sat":0.1,"lum":0.88,"sig":"010001","foto":"Cistus_salviifolius.jpg","set":"M"},{"ad":"Zakkum","lat":"Nerium oleander","aile":"Apocynaceae","kisa":"Peyzajda dikilen, pembe/beyaz çiçekli çalı.","fayda":"Kuraklığa dayanıklı süs bitkisi; rüzgâr perdesi.","yer":"Park, bahçe, refüj","mevsim":"Yaz","etiket":"FX","hue":335,"sat":0.45,"lum":0.68,"sig":"000101","foto":"Nerium_oleander.jpg","set":"M"},{"ad":"Oleander (peyzaj)","lat":"Nerium oleander var.","aile":"","kisa":"Yol kenarı peyzajında yoğun çiçekli form.","fayda":"Süs bitkisi; rüzgâr perdesi.","yer":"Refüj, park","mevsim":"Yaz","etiket":"FX","hue":345,"sat":0.5,"lum":0.65,"sig":"000101","foto":"Nerium_oleander_var..jpg","set":"M"},{"ad":"Adaçayı","lat":"Salvia officinalis","aile":"","kisa":"Gri-yeşil tüylü yapraklı, mor çiçekli yarı çalı.","fayda":"Çay ve baharat; halk hekimliğinde boğaz için; süs bitkisi.","yer":"Bahçe, kuru yamaç","mevsim":"İlkbahar–yaz","etiket":"F","hue":265,"sat":0.3,"lum":0.55,"sig":"000101","foto":"Salvia_officinalis.jpg","set":"M"},{"ad":"Biberiye","lat":"Salvia rosmarinus","aile":"","kisa":"İğne yapraklı, odunsu, kokulu Akdeniz çalısı.","fayda":"Baharat; çayı; arı bitkisi; kuraklığa çok dayanıklı.","yer":"Kuru yamaç, bahçe","mevsim":"Yıl boyu yeşil","etiket":"F","hue":150,"sat":0.35,"lum":0.35,"sig":"000101","foto":"Salvia_rosmarinus.jpg","set":"M"},{"ad":"Biberiye (yabani)","lat":"Salvia rosmarinus var.","aile":"","kisa":"İğne yapraklı, kokulu, kaya seven çalı formu.","fayda":"Baharat; arı bitkisi; kuraklığa dayanıklı.","yer":"Kaya bahçe, yamaç","mevsim":"Yıl boyu","etiket":"F","hue":150,"sat":0.35,"lum":0.35,"sig":"000101","foto":"Salvia_rosmarinus_var..jpg","set":"M"},{"ad":"Adaçayı (yabani)","lat":"Salvia fruticosa","aile":"","kisa":"Üç loblu yapraklı, pembe çiçekli Akdeniz adaçayı.","fayda":"Çay; arıcılıkta değerli; peyzaj.","yer":"Makilik, kuru yamaç","mevsim":"İlkbahar–yaz","etiket":"F","hue":260,"sat":0.3,"lum":0.55,"sig":"010101","foto":"Salvia_fruticosa.jpg","set":"M"},{"ad":"Salvia","lat":"Salvia sclarea","aile":"","kisa":"İri, gri tüylü yapraklı, leylak çiçekli iki yıllık.","fayda":"Uçucu yağ üretimi; arı bitkisi; süs.","yer":"Kuru yamaç, bahçe","mevsim":"Yaz","etiket":"F","hue":275,"sat":0.35,"lum":0.6,"sig":"010101","foto":"Salvia_sclarea.jpg","set":"M"},{"ad":"Yabani biberiye","lat":"Salvia rosmarinus subsp.","aile":"","kisa":"Yere yatık, iğne yapraklı, kaya seven biberiye.","fayda":"Baharat; kurakçıl peyzaj; arı bitkisi.","yer":"Kaya bahçe, yamaç","mevsim":"Yıl boyu","etiket":"F","hue":150,"sat":0.35,"lum":0.35,"sig":"000101","foto":"Salvia_rosmarinus_subsp..jpg","set":"M"},{"ad":"İncir","lat":"Ficus carica","aile":"Moraceae","kisa":"Geniş loblu yapraklı, tatlı meyveli Akdeniz ağacı.","fayda":"Meyvesi taze ve kurutulmuş; lif kaynağı; gölge.","yer":"Bahçe, kuru yamaç","mevsim":"Yaz sonu","etiket":"F","hue":90,"sat":0.35,"lum":0.4,"sig":"010101","foto":"Ficus_carica.jpg","set":"M"},{"ad":"Zeytin","lat":"Olea europaea","aile":"Oleaceae","kisa":"Gümüşi yapraklı, yıl boyu yeşil, meyveli Akdeniz ağacı.","fayda":"Meyvesi ve yağı; erozyon önleyici; ekonomik değeri yüksek.","yer":"Kıyı yamaç, bahçe","mevsim":"Sonbahar–kış","etiket":"F","hue":75,"sat":0.2,"lum":0.45,"sig":"001101","foto":"Olea_europaea.jpg","set":"M"},{"ad":"Zeytin (yabani)","lat":"Olea europaea var. sylvestris","aile":"","kisa":"Küçük yapraklı, dikenli, yabani zeytin formu.","fayda":"Aşılanabilir; erozyon önleyici; kuş barınağı.","yer":"Makilik, kaya","mevsim":"Sonbahar","etiket":"F","hue":75,"sat":0.2,"lum":0.45,"sig":"001101","foto":"Olea_europaea_var._sylvestris.jpg","set":"M"},{"ad":"Yabani zeytin (bodur)","lat":"Olea europaea subsp. cuspidata","aile":"","kisa":"Sert yapraklı, küçük meyveli bodur zeytin.","fayda":"Erozyon önleyici; kuş barınağı.","yer":"Kaya, kuru yamaç","mevsim":"Sonbahar","etiket":"F","hue":75,"sat":0.2,"lum":0.4,"sig":"001101","foto":"Olea_europaea_subsp._cuspidata.jpg","set":"M"},{"ad":"Anemon","lat":"Anemone blanda","aile":"Ranunculaceae","kisa":"Mavi-mor papatya benzeri çiçekli yumrulu bitki.","fayda":"Erken çiçek; peyzaj; arı besini.","yer":"Orman açıklığı, bahçe","mevsim":"İlkbahar","etiket":"F","hue":240,"sat":0.5,"lum":0.55,"sig":"010101","foto":"Anemone_blanda.jpg","set":"M"},{"ad":"Gelincik","lat":"Papaver rhoeas","aile":"Papaveraceae","kisa":"Kırmızı taç yapraklı, tahıl tarlalarında yetişen kır çiçeği.","fayda":"Görsel değer; tozlaştırıcıları besler; halk hekimliğinde yatıştırıcı çay.","yer":"Tahıl tarlası, çayır, yol kenarı","mevsim":"İlkbahar–yaz","etiket":"FZ","hue":355,"sat":0.75,"lum":0.55,"sig":"100001","foto":"Papaver_rhoeas.jpg","set":"M"},{"ad":"Gelincik (bahçe)","lat":"Papaver orientale","aile":"","kisa":"İri, turuncu-kırmızı taç yapraklı bahçe gelinciği.","fayda":"Peyzaj değeri; tozlaştırıcı çekici.","yer":"Bahçe, kaya bahçesi","mevsim":"İlkbahar–yaz","etiket":"F","hue":10,"sat":0.8,"lum":0.58,"sig":"100001","foto":"Papaver_orientale.jpg","set":"M"},{"ad":"Haşhaş (kırmızı)","lat":"Papaver somniferum","aile":"","kisa":"İri gri-yeşil yapraklı, büyük tohum kapsüllü.","fayda":"Tohumu gıdada kullanılır (izinli ticari üretim).","yer":"Tarım alanı (izinli)","mevsim":"Yaz","etiket":"FX","hue":170,"sat":0.2,"lum":0.55,"sig":"100001","foto":"Papaver_somniferum.jpg","set":"M"},{"ad":"Mürdümük","lat":"Lathyrus sativus","aile":"","kisa":"Mavi çiçekli, kanatlı yapraklı tarla baklagili.","fayda":"Yem ve yeşil gübre; kuraklığa dayanıklı.","yer":"Tarla","mevsim":"İlkbahar–yaz","etiket":"F","hue":230,"sat":0.45,"lum":0.55,"sig":"010101","foto":"Lathyrus_sativus.jpg","set":"M"},{"ad":"Yabani yulaf","lat":"Avena fatua","aile":"","kisa":"Sarkık başaklı, hızlı yayılan tahıl otu.","fayda":"Yem değeri; toprak örtücü.","yer":"Tarla, yol kenarı","mevsim":"Yaz","etiket":"Z","hue":50,"sat":0.3,"lum":0.6,"sig":"011001","foto":"Avena_fatua.jpg","set":"M"},{"ad":"Nohut (yabani)","lat":"Cicer arietinum var.","aile":"","kisa":"Küçük yapraklı, tek çiçekli, kurakçıl baklagil.","fayda":"Tohumu gıda; azot bağlar.","yer":"Kuru tarla","mevsim":"İlkbahar–yaz","etiket":"F","hue":70,"sat":0.2,"lum":0.85,"sig":"010001","foto":"Cicer_arietinum_var..jpg","set":"M"},{"ad":"Yabani havuç","lat":"Daucus carota","aile":"Apiaceae","kisa":"Şemsiye beyaz çiçekli, havuç akrabası yabani bitki.","fayda":"Kökü yenebilir; faydalı böcek çeker.","yer":"Çayır, yol kenarı","mevsim":"Yaz","etiket":"FX","hue":60,"sat":0.12,"lum":0.88,"sig":"100001","foto":"Daucus_carota.jpg","set":"M"},{"ad":"Havuç (yabani sarı)","lat":"Daucus carota subsp.","aile":"","kisa":"Sarı çiçekli, sert yapraklı yabani havuç.","fayda":"Kökü sınırlı yenir; böcek çekici.","yer":"Çayır, yol kenarı","mevsim":"Yaz","etiket":"F","hue":45,"sat":0.8,"lum":0.65,"sig":"100001","foto":"Daucus_carota_subsp..jpg","set":"M"},{"ad":"Ağu otu (Sütleğen)","lat":"Euphorbia characias","aile":"","kisa":"Sarı-yeşil çiçekli, sütlü öz suyu olan çalı.","fayda":"Kuraklığa dayanıklı peyzaj bitkisi.","yer":"Kuru yamaç, yol şevi","mevsim":"İlkbahar","etiket":"FX","hue":80,"sat":0.5,"lum":0.55,"sig":"010101","foto":"Euphorbia_characias.jpg","set":"M"},{"ad":"Sedir","lat":"Cedrus libani","aile":"Pinaceae","kisa":"Geniş taçlı, katlı dallı, yıl boyu yeşil anıt ağaç.","fayda":"Peyzaj ve turizm değeri; erozyon önleyici; kereste.","yer":"Dağ yamacı, park","mevsim":"Yıl boyu","etiket":"F","hue":160,"sat":0.2,"lum":0.3,"sig":"000111","foto":"Cedrus_libani.jpg","set":"M"},{"ad":"Çoban çantası","lat":"Capsella bursa-pastoris","aile":"Brassicaceae","kisa":"Kalp biçimli tohum keseli, beyaz çiçekli küçük bitki.","fayda":"Yaprağı yemeklerde; halk hekimliğinde kullanımı var.","yer":"Bahçe, tarla, kaldırım","mevsim":"Yıl boyu","etiket":"FZ","hue":100,"sat":0.25,"lum":0.6,"sig":"110001","foto":"Capsella_bursa-pastoris.jpg","set":"M"},{"ad":"Ballıbaba","lat":"Lamium purpureum","aile":"","kisa":"Mor çiçekli, erken açan, yere yatık bitki.","fayda":"Erken ilkbahar arı besini; yer örtücü.","yer":"Bahçe, çayır","mevsim":"İlkbahar","etiket":"F","hue":300,"sat":0.45,"lum":0.55,"sig":"010101","foto":"Lamium_purpureum.jpg","set":"M"},{"ad":"Çayır salkım otu","lat":"Poa pratensis","aile":"","kisa":"İnce yapraklı, çim karışımlarında kullanılan ot.","fayda":"Çim; yem; toprak tutucu.","yer":"Çim, çayır","mevsim":"İlkbahar–yaz","etiket":"F","hue":90,"sat":0.35,"lum":0.5,"sig":"011011","foto":"Poa_pratensis.jpg","set":"M"},{"ad":"Çiriş otu","lat":"Asphodelus aestivus","aile":"","kisa":"Uzun oklu yapraklı, beyaz çiçekli; ilkbaharda filiz verir.","fayda":"Genç filizleri yemeklerde; yöresel mutfakta değerlidir.","yer":"Taşlı yamaç, makilik","mevsim":"İlkbahar","etiket":"F","hue":105,"sat":0.35,"lum":0.55,"sig":"110001","foto":"Asphodelus_aestivus.jpg","set":"M"},{"ad":"Yonca","lat":"Medicago sativa","aile":"","kisa":"Üç yaprakçıklı, mor çiçekli, derin köklü baklagil.","fayda":"Yem bitkisi; azot bağlar; arıcılık için bol nektar.","yer":"Tarla, sulu çayır","mevsim":"İlkbahar–sonbahar","etiket":"F","hue":285,"sat":0.5,"lum":0.5,"sig":"011111","foto":"Medicago_sativa.jpg","set":"M"},{"ad":"Sarı çiçekli yonca","lat":"Medicago lupulina","aile":"","kisa":"Küçük sarı çiçekli, yere yatık baklagil.","fayda":"Yem ve yeşil gübre; arı besini.","yer":"Çayır, yol kenarı","mevsim":"İlkbahar–sonbahar","etiket":"F","hue":55,"sat":0.7,"lum":0.55,"sig":"010001","foto":"Medicago_lupulina.jpg","set":"M"},{"ad":"Sabun otu","lat":"Saponaria officinalis","aile":"","kisa":"Pembe çiçekli, kökü sabun köpüren bitki.","fayda":"Kökü geleneksel sabun; peyzaj.","yer":"Dere kenarı, çit dibi","mevsim":"Yaz","etiket":"F","hue":340,"sat":0.4,"lum":0.6,"sig":"010101","foto":"Saponaria_officinalis.jpg","set":"M"},{"ad":"Çayır üçgülü","lat":"Trifolium pratense","aile":"","kisa":"Pembe-mor top şeklinde çiçekli baklagil.","fayda":"Arıcılık için birinci sınıf; yem bitkisi; azot bağlar.","yer":"Çayır, tarla","mevsim":"İlkbahar–sonbahar","etiket":"F","hue":330,"sat":0.55,"lum":0.5,"sig":"010101","foto":"Trifolium_pratense.jpg","set":"M"},{"ad":"Beyaz üçgül","lat":"Trifolium repens","aile":"","kisa":"Beyaz top çiçekli, yere yatık, çok yaygın baklagil.","fayda":"Arı bitkisi; çim karışımı; azot bağlar.","yer":"Çim, çayır, yol kenarı","mevsim":"İlkbahar–sonbahar","etiket":"F","hue":70,"sat":0.1,"lum":0.9,"sig":"010001","foto":"Trifolium_repens.jpg","set":"M"},{"ad":"Ak üçgül","lat":"Trifolium hybridum","aile":"","kisa":"Pembe-beyaz top çiçekli, nemli çayır baklagili.","fayda":"Yem bitkisi; arı besini; azot bağlar.","yer":"Nemli çayır","mevsim":"İlkbahar–sonbahar","etiket":"F","hue":340,"sat":0.4,"lum":0.6,"sig":"010101","foto":"Trifolium_hybridum.jpg","set":"M"},{"ad":"Dar yapraklı üçgül","lat":"Trifolium angustifolium","aile":"","kisa":"Beyaz-pembe silindir çiçekli, kuruçul üçgül.","fayda":"Arı besini; yem; azot bağlar.","yer":"Kuru çayır","mevsim":"İlkbahar–yaz","etiket":"F","hue":345,"sat":0.4,"lum":0.65,"sig":"010101","foto":"Trifolium_angustifolium.jpg","set":"M"},{"ad":"Nar","lat":"Punica granatum","aile":"Lythraceae","kisa":"Parlak kırmızı çiçekli, taneli meyveli çalı/ağaç.","fayda":"Meyvesi taze ve meyve suyu; antioksidan; süs değeri.","yer":"Bahçe, kuru yamaç","mevsim":"Sonbahar","etiket":"F","hue":355,"sat":0.7,"lum":0.45,"sig":"000101","foto":"Punica_granatum.jpg","set":"M"},{"ad":"Kurt üzümü","lat":"Daphne mezereum","aile":"","kisa":"Erken ilkbaharda pembe çiçekli, kırmızı meyveli çalı.","fayda":"Bahçe süsü olarak sınırlı kullanım.","yer":"Orman altı, kireçli","mevsim":"İlkbahar","etiket":"X","hue":330,"sat":0.45,"lum":0.55,"sig":"010001","foto":"Daphne_mezereum.jpg","set":"M"},{"ad":"Ardıç","lat":"Juniperus communis","aile":"","kisa":"İğne yapraklı, mavi-siyah kozalaklı bodur çalı.","fayda":"Kozalağı baharatta (cin); kuş barınağı; erozyon önleyici.","yer":"Kuru yamaç, step","mevsim":"Yıl boyu","etiket":"F","hue":150,"sat":0.25,"lum":0.3,"sig":"000111","foto":"Juniperus_communis.jpg","set":"M"},{"ad":"Ardıç (sabina)","lat":"Juniperus sabina","aile":"","kisa":"Yere yatık, koyu yeşil, kokulu ardıç.","fayda":"Erozyon önleyici; peyzaj; kaya bahçesi.","yer":"Kaya, yüksek rakım","mevsim":"Yıl boyu","etiket":"F","hue":150,"sat":0.25,"lum":0.3,"sig":"000111","foto":"Juniperus_sabina.jpg","set":"M"},{"ad":"Lavanta","lat":"Lavandula angustifolia","aile":"","kisa":"Mor başak çiçekli, yoğun kokulu Akdeniz çalısı.","fayda":"Arıcılık için birinci sınıf nektar; kuru çiçek ve yağ; süs bitkisi.","yer":"Kuru yamaç, bahçe, tarla","mevsim":"Yaz","etiket":"F","hue":275,"sat":0.45,"lum":0.55,"sig":"000101","foto":"Lavandula_angustifolia.jpg","set":"M"},{"ad":"Lavanta (dişli)","lat":"Lavandula dentata","aile":"","kisa":"Dişli yapraklı, uzun başaklı lavanta türü.","fayda":"Kesme çiçek ve yağ; arı bitkisi; saksı.","yer":"Bahçe, saksı","mevsim":"Yaz–sonbahar","etiket":"F","hue":275,"sat":0.45,"lum":0.55,"sig":"000101","foto":"Lavandula_dentata.jpg","set":"M"},{"ad":"İspanyol lavantası","lat":"Lavandula stoechas","aile":"Lamiaceae","kisa":"Mor-siyah başlı, erken açan lavanta.","fayda":"Peyzaj; arıcılık; kuru çiçek.","yer":"Makilik, kuru yamaç","mevsim":"İlkbahar","etiket":"F","hue":285,"sat":0.5,"lum":0.5,"sig":"000101","foto":"Lavandula_stoechas.jpg","set":"M"},{"ad":"Karabaş otu","lat":"Lavandula stoechas subsp.","aile":"","kisa":"Mor başlı, koyu renkli lavanta benzeri çalı.","fayda":"Peyzaj ve uçucu yağ; arı bitkisi.","yer":"Makilik","mevsim":"İlkbahar–yaz","etiket":"F","hue":290,"sat":0.5,"lum":0.45,"sig":"010101","foto":"Lavandula_stoechas_subsp..jpg","set":"M"},{"ad":"Pancratium (Mersin)","lat":"Pancratium maritimum","aile":"Amaryllidaceae","kisa":"Pancratium maritimum — Amaryllidaceae familyasından, Mersin ve Akdeniz kıyısında yaygın.","fayda":"Akdeniz florası; bazı türleri tıbbi veya süs bitkisi.","yer":"Makilik, kumul, kuru yamaç","mevsim":"İlkbahar–yaz","etiket":"F","hue":110,"sat":0.45,"lum":0.5,"sig":"111000","foto":"Pancratium_maritimum.jpg","set":"M"},{"ad":"Verbascum (Mersin)","lat":"Verbascum sinuatum","aile":"Scrophulariaceae","kisa":"Verbascum sinuatum — Scrophulariaceae familyasından, Mersin ve Akdeniz kıyısında yaygın.","fayda":"Akdeniz florası; bazı türleri tıbbi veya süs bitkisi.","yer":"Makilik, kumul, kuru yamaç","mevsim":"İlkbahar–yaz","etiket":"F","hue":110,"sat":0.45,"lum":0.5,"sig":"111000","foto":"Verbascum_sinuatum.jpg","set":"M"},{"ad":"Sarcopoterium (Mersin)","lat":"Sarcopoterium spinosum","aile":"Rosaceae","kisa":"Sarcopoterium spinosum — Rosaceae familyasından, Mersin ve Akdeniz kıyısında yaygın.","fayda":"Akdeniz florası; bazı türleri tıbbi veya süs bitkisi.","yer":"Makilik, kumul, kuru yamaç","mevsim":"İlkbahar–yaz","etiket":"F","hue":110,"sat":0.45,"lum":0.5,"sig":"111000","foto":"Sarcopoterium_spinosum.jpg","set":"M"},{"ad":"Hyoscyamus (Mersin)","lat":"Hyoscyamus aureus","aile":"Solanaceae","kisa":"Hyoscyamus aureus — Solanaceae familyasından, Mersin ve Akdeniz kıyısında yaygın.","fayda":"Akdeniz florası; bazı türleri tıbbi veya süs bitkisi.","yer":"Makilik, kumul, kuru yamaç","mevsim":"İlkbahar–yaz","etiket":"F","hue":110,"sat":0.45,"lum":0.5,"sig":"111000","foto":"Hyoscyamus_aureus.jpg","set":"M"},{"ad":"Pistacia (Mersin)","lat":"Pistacia terebinthus","aile":"Anacardiaceae","kisa":"Pistacia terebinthus — Anacardiaceae familyasından, Mersin ve Akdeniz kıyısında yaygın.","fayda":"Akdeniz florası; bazı türleri tıbbi veya süs bitkisi.","yer":"Makilik, kumul, kuru yamaç","mevsim":"İlkbahar–yaz","etiket":"F","hue":110,"sat":0.45,"lum":0.5,"sig":"111000","foto":"Pistacia_terebinthus.jpg","set":"M"},{"ad":"Arum (Mersin)","lat":"Arum dioscoridis","aile":"Araceae","kisa":"Arum dioscoridis — Araceae familyasından, Mersin ve Akdeniz kıyısında yaygın.","fayda":"Akdeniz florası; bazı türleri tıbbi veya süs bitkisi.","yer":"Makilik, kumul, kuru yamaç","mevsim":"İlkbahar–yaz","etiket":"F","hue":110,"sat":0.45,"lum":0.5,"sig":"111000","foto":"Arum_dioscoridis.jpg","set":"M"},{"ad":"Ceratonia (Mersin)","lat":"Ceratonia siliqua","aile":"Fabaceae","kisa":"Ceratonia siliqua — Fabaceae familyasından, Mersin ve Akdeniz kıyısında yaygın.","fayda":"Akdeniz florası; bazı türleri tıbbi veya süs bitkisi.","yer":"Makilik, kumul, kuru yamaç","mevsim":"İlkbahar–yaz","etiket":"F","hue":110,"sat":0.45,"lum":0.5,"sig":"111000","foto":"Ceratonia_siliqua.jpg","set":"M"},{"ad":"Oxalis (Mersin)","lat":"Oxalis pes-caprae","aile":"Oxalidaceae","kisa":"Oxalis pes-caprae — Oxalidaceae familyasından, Mersin ve Akdeniz kıyısında yaygın.","fayda":"Akdeniz florası; bazı türleri tıbbi veya süs bitkisi.","yer":"Makilik, kumul, kuru yamaç","mevsim":"İlkbahar–yaz","etiket":"F","hue":110,"sat":0.45,"lum":0.5,"sig":"111000","foto":"Oxalis_pes-caprae.jpg","set":"M"},{"ad":"Vitex (Mersin)","lat":"Vitex agnus-castus","aile":"Lamiaceae","kisa":"Vitex agnus-castus — Lamiaceae familyasından, Mersin ve Akdeniz kıyısında yaygın.","fayda":"Akdeniz florası; bazı türleri tıbbi veya süs bitkisi.","yer":"Makilik, kumul, kuru yamaç","mevsim":"İlkbahar–yaz","etiket":"F","hue":110,"sat":0.45,"lum":0.5,"sig":"111000","foto":"Vitex_agnus-castus.jpg","set":"M"},{"ad":"Echinops (Mersin)","lat":"Echinops spinosissimus","aile":"Asteraceae","kisa":"Echinops spinosissimus — Asteraceae familyasından, Mersin ve Akdeniz kıyısında yaygın.","fayda":"Akdeniz florası; bazı türleri tıbbi veya süs bitkisi.","yer":"Makilik, kumul, kuru yamaç","mevsim":"İlkbahar–yaz","etiket":"F","hue":110,"sat":0.45,"lum":0.5,"sig":"111000","foto":"Echinops_spinosissimus.jpg","set":"M"},{"ad":"Echium (Mersin)","lat":"Echium angustifolium","aile":"Boraginaceae","kisa":"Echium angustifolium — Boraginaceae familyasından, Mersin ve Akdeniz kıyısında yaygın.","fayda":"Akdeniz florası; bazı türleri tıbbi veya süs bitkisi.","yer":"Makilik, kumul, kuru yamaç","mevsim":"İlkbahar–yaz","etiket":"F","hue":110,"sat":0.45,"lum":0.5,"sig":"111000","foto":"Echium_angustifolium.jpg","set":"M"},{"ad":"Tetraena (Mersin)","lat":"Tetraena alba","aile":"Zygophyllaceae","kisa":"Tetraena alba — Zygophyllaceae familyasından, Mersin ve Akdeniz kıyısında yaygın.","fayda":"Akdeniz florası; bazı türleri tıbbi veya süs bitkisi.","yer":"Makilik, kumul, kuru yamaç","mevsim":"İlkbahar–yaz","etiket":"F","hue":110,"sat":0.45,"lum":0.5,"sig":"111000","foto":"Tetraena_alba.jpg","set":"M"},{"ad":"Thymelaea (Mersin)","lat":"Thymelaea hirsuta","aile":"Thymelaeaceae","kisa":"Thymelaea hirsuta — Thymelaeaceae familyasından, Mersin ve Akdeniz kıyısında yaygın.","fayda":"Akdeniz florası; bazı türleri tıbbi veya süs bitkisi.","yer":"Makilik, kumul, kuru yamaç","mevsim":"İlkbahar–yaz","etiket":"F","hue":110,"sat":0.45,"lum":0.5,"sig":"111000","foto":"Thymelaea_hirsuta.jpg","set":"M"},{"ad":"Coronilla (Mersin)","lat":"Coronilla varia","aile":"Fabaceae","kisa":"Coronilla varia — Fabaceae familyasından, Mersin ve Akdeniz kıyısında yaygın.","fayda":"Akdeniz florası; bazı türleri tıbbi veya süs bitkisi.","yer":"Makilik, kumul, kuru yamaç","mevsim":"İlkbahar–yaz","etiket":"F","hue":110,"sat":0.45,"lum":0.5,"sig":"111000","foto":"Coronilla_varia.jpg","set":"M"},{"ad":"Adam otu","lat":"Datura stramonium","aile":"","kisa":"Dikenli tohum kutusu, boru çiçekli; boş arazilerde.","fayda":"Belirgin güvenli yararı yok.","yer":"Boş arazi, moloz","mevsim":"Yaz","etiket":"X","hue":280,"sat":0.3,"lum":0.7,"sig":"001101","foto":"Datura_stramonium.jpg","set":"Z"},{"ad":"Baldıran","lat":"Conium maculatum","aile":"","kisa":"Gövdesi mor lekeli, şemsiyeli beyaz çiçekli.","fayda":"Güvenli kullanımı yok; yabani havuçla karışır.","yer":"Dere kenarı, nemli çayır","mevsim":"İlkbahar–yaz","etiket":"X","hue":80,"sat":0.18,"lum":0.75,"sig":"001001","foto":"Conium_maculatum.jpg","set":"Z"},{"ad":"Güzelavrat otu","lat":"Atropa belladonna","aile":"","kisa":"Mor çiçekli, parlak siyah meyveli gölge bitkisi.","fayda":"Güvenli kullanımı yok; ilaç hammaddesi uzmanlık gerektirir.","yer":"Orman altı, kireçli toprak","mevsim":"Yaz","etiket":"X","hue":290,"sat":0.35,"lum":0.6,"sig":"010001","foto":"Atropa_belladonna.jpg","set":"Z"},{"ad":"Yüksük otu","lat":"Digitalis purpurea","aile":"","kisa":"Sarkık, pembe-mor boru çiçekli uzun salkım.","fayda":"İlaç hammaddesi (digoksin) yalnızca uzmanlıkla.","yer":"Orman açıklığı, asitli toprak","mevsim":"Yaz","etiket":"X","hue":300,"sat":0.4,"lum":0.65,"sig":"010001","foto":"Digitalis_purpurea.jpg","set":"Z"},{"ad":"Çıtlık","lat":"Solanum dulcamara","aile":"","kisa":"Mor çiçekli, kırmızı meyveli, tırmanıcı bitki.","fayda":"Güvenli yararı yok; meyvesi zehirli.","yer":"Dere kenarı, çit","mevsim":"Yaz","etiket":"X","hue":280,"sat":0.35,"lum":0.5,"sig":"010101","foto":"Solanum_dulcamara.jpg","set":"Z"},{"ad":"Duvar sarmaşığı","lat":"Hedera helix","aile":"","kisa":"Duvarlara tırmanan, yıl boyu yeşil tırmanıcı.","fayda":"Hava kalitesi ve yalıtım; kuş barınağı.","yer":"Duvar, ağaç gövdesi","mevsim":"Yıl boyu","etiket":"FX","hue":130,"sat":0.4,"lum":0.28,"sig":"001111","foto":"Hedera_helix.jpg","set":"Z"},{"ad":"Kardelen","lat":"Galanthus nivalis","aile":"","kisa":"Kış sonunda karların arasından çıkan beyaz çiçek.","fayda":"Erken ilkbahar besin kaynağı; koruma altında.","yer":"Orman açıklığı","mevsim":"Kış sonu","etiket":"FX","hue":190,"sat":0.15,"lum":0.88,"sig":"000001","foto":"Galanthus_nivalis.jpg","set":"Z"},{"ad":"Kanyaş","lat":"Sorghum halepense","aile":"","kisa":"Uzun rizomlu, salkımlı, hızla yayılan otsu bitki.","fayda":"Yem bitkisi olarak sınırlı kullanım.","yer":"Tarla, dere kenarı","mevsim":"Yaz","etiket":"Z","hue":70,"sat":0.35,"lum":0.5,"sig":"011011","foto":"Sorghum_halepense.jpg","set":"Z"}].map(r=>({
+  ad:r.ad,lat:r.lat,kisa:r.kisa,yer:r.yer,mevsim:r.mevsim,
+  kategori:["fayda"].concat(r.etiket.includes("Z")?["zarar"]:[]).concat(r.etiket.includes("X")?["zehir"]:[]),
+  fayda:[r.fayda], zarar: r.etiket.includes("X")?["Zehirli veya riskli — doğada toplanıp yenmemelidir."]:[],
+  zehir: r.etiket.includes("X"), kisim: r.etiket.includes("X")?"Toplanmaz":"Yenilebilir / kullanılabilir kısım",
+  hue:r.hue,sat:r.sat,lum:r.lum,sig:r.sig,foto:r.foto,aile:r.aile,set:r.set,ornek:true}));
+ORNEK.forEach(p=>{ p._hay=(p.ad+" "+p.lat+" "+p.kisa+" "+p.yer).toLowerCase(); });
+const ARAMA = ORNEK.concat(PLANTS);
+const VAR = {"Isırgan otu":["Küçük ısırgan (Urtica urens)","Kara ısırgan","Yakı otu","Dızlağan"],"Nane":["Kıvırcık nane (Mentha crispa)","Su nanesi (Mentha aquatica)","Yabani nane (Mentha longifolia)","Dağ nanesi","Kır nanesi"],"Karahindiba":["İri karahindiba (T. megalorrhizon)","Beyaz çiçekli form","Kırmızı tohumlu form (T. erythrospermum)","Acı ot","Süt otu"],"Semizotu":["Yabani semizotu formu","Kaya semizotu","Etli yaprak varyetesi"],"Ebegümeci":["Küçük ebegümeci (Malva neglecta)","Orman ebegümeci (Malva sylvestris var.)","Ebe gümeci"],"Kuzukulağı":["Küçük kuzukulağı (Rumex acetosella)","Kır kuzukulağı","Ekşi ot"],"Papatya":["Sarı papatya (Anthemis tinctoria)","Öküz gözü (Leucanthemum vulgare)","Öksüz otu (Matricaria discoidea)","Kaya papatyası","Tarla papatyası (Chrysanthemum segetum)"],"Gelincik":["Sarı gelincik (Glaucium flavum)","Bahçe gelinciği (Papaver orientale)","Kır gelinciği","Gelincik (kırmızı form)"],"Kekik":["Dağ kekiği (Thymus praecox)","İstanbul kekiği (Origanum vulgare subsp. hirtum)","Yabani kekik (Origanum onites)","Taş kekiği","Kıbrıs kekiği"],"Lavanta":["Dişli lavanta (Lavandula dentata)","İspanyol lavantası (Lavandula stoechas)","Karabaş otu (L. stoechas subsp.)","Yabani lavanta"],"Biberiye":["Yabani biberiye (S. rosmarinus subsp.)","Yere yatık biberiye","Kaya biberiyesi"],"Adaçayı":["Yabani adaçayı (Salvia fruticosa)","Salvia (Salvia sclarea)","Kırmızı adaçayı","Anadolu adaçayı"],"Fesleğen":["Mor fesleğen (O. basilicum var. purpurascens)","Reyhan (Ocimum gratissimum)","Yabani fesleğen (Clinopodium vulgare)","Kaya fesleğeni"],"Oğul otu (Melisa)":["Limon nanesi","Melisa (Melissa officinalis subsp.)","Yabani oğul otu"],"Mercanköşk":["Yabani mercanköşk (Origanum onites)","Girit mercanköşkü","Tatlı mercanköşk"],"Rezene":["Yabani rezene (F. vulgare var.)","Deniz rezenesi (Crithmum maritimum)","Sarı rezene","Anason rezene"],"Dereotu":["Yabani dereotu formu","Kısa dereotu","Dağ dereotu"],"Maydanoz":["Yabani maydanoz (Petroselinum crispum var.)","Kıvırcık maydanoz","Kök maydanoz"],"Kişniş":["Yabani kişniş formu","İri kişniş","Kaya kişnişi"],"Yabani havuç":["Sarı çiçekli form (Daucus carota subsp.)","Kumul havucu","Dağ havucu","Keklik otu"],"Anason":["Yabani anason (Pimpinella anisum)","İri anason","Dağ anasonu"],"Kimyon":["Yabani kimyon (Bifora radians)","Tarla kimyonu","Kaya kimyonu"],"Böğürtlen":["Yabani böğürtlen formu","Kısa böğürtlen","Kaya böğürtleni","Dağ böğürtleni"],"Ahududu":["Yabani ahududu formu","Kısa ahududu","Orman ahududu"],"Yaban mersini":["Saz yaban mersini (V. arctostaphylos)","Ayı üzümü (V. vitis-idaea)","Orman yaban mersini","Bodur yaban mersini"],"Kocayemiş":["Yabani kocayemiş (Arbutus andrachne)","Kıyı kocayemişi","Dağ kocayemişi"],"Kuşburnu":["İri kuşburnu (Rosa rugosa)","Yabani gül (Rosa canina var.)","Kokulu gül (Rosa gallica)","Köpek gülü"],"Alıç":["Sarı alıç (Crataegus azarolus)","Kırmızı alıç (C. laevigata)","Yabani alıç","Dağ alıcı"],"Üvez":["Kırmızı üvez (S. aucuparia var.)","Alıç yapraklı üvez (Sorbus torminalis)","Kuş üvezi"],"Kayısı":["Yabani kayısı formu","Kuru yamaç kayısısı","Dağ kayısısı"],"Badem":["Yabani badem (Prunus dulcis var.)","Kaya bademi","Dağ bademi"],"İncir":["Yabani incir (erkek incir)","Kıyı inciri","Kuru yamaç inciri"],"Nar":["Yabani nar formu","Ekşi nar","Kıyı narı"],"Zeytin":["Yabani zeytin (O. europaea var. sylvestris)","Bodur yabani zeytin (subsp. cuspidata)","Delice zeytin"],"Ihlamur":["Büyük yapraklı ıhlamur (T. platyphyllos)","Küçük yapraklı ıhlamur (T. cordata)","Dağ ıhlamuru"],"Meşe":["Palamut meşesi (Q. ithaburensis)","Mazı meşesi (Q. infectoria)","Saçlı meşe (Q. cerris)","Kaya meşesi"],"Kayın":["Doğu kayını (Fagus orientalis)","Avrupa kayını (F. sylvatica)","Dağ kayını"],"Çam":["Karaçam (Pinus nigra)","Sarıçam (P. sylvestris)","Fıstık çamı (P. pinea)","Kızılçam (P. brutia)"],"Servi":["Yabani servi (var. horizontalis)","Kara servi (Cupressus arizonica)","Akdeniz servisi"],"Ardıç":["Sabina ardıcı (Juniperus sabina)","Kokulu ardıç","Kaya ardıcı"],"Lale":["Yabani lale","Dağ lalesi","Kaya lalesi","Ters lale (Fritillaria imperialis)"],"Sümbül":["Yabani sümbül","Dağ sümbülü","İri sümbül"],"Nergis":["Yabani nergis","Kaya nergisi","Su nergisi"],"Zambak":["Yabani zambak","Kaya zambağı","Dere zambağı"],"Süsen (İris)":["Yabani süsen","Bataklık süseni","Kaya süseni"],"Kardelen":["İri kardelen (Galanthus elwesii)","Küçük kardelen (G. nivalis)","Orman kardeleni","Kaya kardeleni"],"Menekşe":["Kır menekşesi (Viola odorata)","Hercai menekşe (Viola tricolor)","Kaya menekşesi"],"Gül":["Yabani gül","Kokulu gül (Rosa gallica)","Kırmızı gül formu","Sarı gül formu","Beyaz gül formu","Tırmanıcı gül"],"Sardunya":["Kaya sardunyası","Bahçe sardunyası","Sarkık sardunya"],"Ortanca":["Yabani ortanca","Kaya ortancası","Bahçe ortancası"],"Kasımpatı":["Yabani kasımpatı","İri kasımpatı","Kaya kasımpatı"],"Yasemin":["Yabani yasemin (Jasminum fruticans)","Sarı yasemin","Bahçe yasemi"],"Leylak":["Yabani leylak (Syringa josikaea)","İri leylak","Bahçe leylağı"],"Hanımeli":["Yabani hanımeli (Lonicera etrusca)","Kokulu hanımeli (L. fragrantissima)","Kaya hanımelisi"],"Ateş çiçeği (Kadife)":["Turuncu kadife","Sarı kadife","Bodur kadife"],"Kozmos":["Sarı kozmos","Kırmızı kozmos","Beyaz kozmos"],"Civanperçemi":["Sarı civanperçemi (Achillea filipendulina)","Beyaz civanperçemi formu","Mor civanperçemi"],"Kırlangıç otu":["Büyük kırlangıç otu formu","Gölge kırlangıç otu"],"Kırkdamar otu":["Dar yaprak sinirotu (Plantago lanceolata)","Kıyı sinirotu","Kaya sinirotu"],"Sarı kantaron":["Küçük sarı kantaron (subsp.)","Kaya kantaronu","Tarla kantaronu"],"Kedi otu":["Yabani kedi otu","Dağ kedi otu","Kök kedi otu"],"Hodan":["Mavi hodan (Borago officinalis var.)","Beyaz hodan","Kaya hodanı"],"Karakafes otu":["Yumrulu karakafes (Symphytum bulbosum)","Kaya karakafesi","Orman karakafesi"],"Çiriş otu":["Yabani çiriş","Dağ çirişi","Kaya çirişi"],"Eşek dikeni / Kenker":["Kenger (kısa form)","Dağ kengeri","Kaya kengeri"],"Turp otu":["Yabani turp formu","Kumul turpu","Kaya turpu"],"Su teresi":["Dere teresi","Kaya teresi","Bataklık teresi"],"Yabani pazı":["Kıyı pazısı","Tarla pazısı","Yabani pancar"],"Yabani marul":["Dikenli marul (Lactuca virosa)","Kısa marul","Kaya marulu"],"Çoban çantası":["Kaya çoban çantası","Tarla çoban çantası"],"Yabani soğan":["Kır soğanı (Allium sphaerocephalon)","Yabani pırasa (A. ampeloprasum)","Sarımsak yabani (A. ursinum)"],"Sarımsak yabani":["Ayı sarımsağı","Orman sarımsağı","Yabani pırasa akrabası"],"Zakkum":["Oleander peyzaj formu (N. oleander var.)","Beyaz zakkum","Pembe zakkum"],"Duvar sarmaşığı":["Yer sarmaşığı (Glechoma hederacea)","Kaya sarmaşığı","Orman sarmaşığı"],"Adam otu":["Mor çiçekli form","Beyaz çiçekli form","Kaya adam otu"],"Baldıran":["Benekli baldıran","Dere baldıranı","Küçük baldıran"],"Güzelavrat otu":["Sarı çiçekli form","Orman formu","Kaya formu"],"Yüksük otu":["Sarı yüksük otu","Büyük yüksük otu","Orman yüksük otu"],"Kurt üzümü":["Beyaz çiçekli form","Kaya kurt üzümü"],"Ağu otu (Sütleğen)":["Ağaç sütleğen (Euphorbia dendroides)","Kaya sütleğeni","Tarla sütleğeni"],"Gıcık otu":["Kırmızı meyveli form","Kaya gıcık otu","Tarla gıcık otu"],"Tütün (yabani)":["Ağaç tütünü","Kaya tütünü","Yol tütünü"],"Çıtlık":["Kırmızı meyveli form","Dere çıtlığı","Çit çıtlığı"],"Orman gülü":["Mor çiçekli form","Pembe çiçekli form","Kaya orman gülü"],"Ters lale":["Turuncu form","Sarı form","Kaya ters lalesi"],"Safran":["Yabani safran (Crocus chrysanthus)","Dağ safranı","Kaya safranı"],"Siklamen":["Kış siklameni (Cyclamen coum)","İri siklamen","Orman siklameni"],"Anemon":["Mavi anemon","Beyaz anemon","Kaya anemonu"],"Hasekiküpesi":["Mor form","Beyaz form","Gölge hasekiküpesi"],"Damkoruğu":["Kaya damkoruğu","Sarı damkoruğu (Sedum acre)","Bataklık damkoruğu"],"Karanfil (yabani)":["Yabani karanfil (Dianthus calocephalus)","Kaya karanfili","Kumul karanfili"],"Sabun otu":["Pembe form","Beyaz form","Dere sabun otu"],"Çöven otu":["Kaya çöveni","Step çöveni","Beyaz çöven"],"Şimşir":["Yabani şimşir","Kaya şimşiri","Bodur şimşir"],"Laden":["Sarı laden (Cistus salviifolius)","Kaya ladeni","Kumul ladeni"],"Mürver":["Kara mürver","Kırmızı mürver (Sambucus racemosa)","Kaya mürveri"],"Kartopu":["Kokulu kartopu (Viburnum tinus)","Kaya kartopu","Orman kartopu"],"Çayır üçgülü":["Beyaz üçgül (Trifolium repens)","Ak üçgül (T. hybridum)","Dar yapraklı üçgül"],"Yonca":["Sarı çiçekli yonca (Medicago lupulina)","Kısa yonca","Kumul yoncası"],"Korunga":["Alaca korunga (Onobrychis caput-galli)","Dağ korungası","Tüylü korunga"],"Fiğ":["Kırmızı fiğ (Vicia sativa subsp.)","Tüylü fiğ (V. villosa)","Yabani fiğ (V. cracca)"],"Gazal boynuzu":["Sarı gazal boynuzu formu","İri gazal boynuzu","Küçük gazal boynuzu"],"Hardal (yabani)":["Tarla hardalı (Sinapis arvensis)","Sarı hardal","Kaya hardalı"],"Karabuğday":["Pembe form","Beyaz form","Tarla karabuğdayı"],"Yulaf":["Yabani yulaf (Avena fatua)","Kısa yulaf","Dağ yulafı"],"Kanyaş":["Bodur kanyaş formu","İri kanyaş","Kaya kanyaşı"],"Ayrık otu":["Uzun ayrık","Kısa ayrık","Dağ ayrığı"],"Sirken":["Kaya sirkeni","Tarla sirkeni","Beyaz sirken"],"Kırkdamar":["Dar yaprak sinirotu","Kaya sinirotu"],"Devediken":["Sarı devedikeni (Centaurea solstitialis)","Mor devedikeni","Kaya devedikeni"]};
+
+/* =========================================================
+   YEREL GÖRÜNTÜ TANI MODELİ  (6 boyutlu özellik imzası)
+   sig sırası: 0 yeşillik · 1 çiçek · 2 meyve/tohum
+               3 koyu ton · 4 açık ton · 5 yüksek doku
+   ========================================================= */
+const SIG_NAMES = ["yeşillik","çiçek","meyve/tohum","koyu ton","açık ton","doku"];
+
+/* =========================================================
+   DURUM + KISA YARDIMCILAR
+   ========================================================= */
+const $ = s=>document.querySelector(s);
+const el = (tag, cls, html)=>{const n=document.createElement(tag); if(cls)n.className=cls; if(html!=null)n.innerHTML=html; return n;};
+const BADGE = {fayda:['b-fayda','🌱 Yararlı'], zarar:['b-zarar','⚠️ Zararlı'], zehir:['b-zehir','☠️ Zehirli']};
+
+function badges(p){
+  const out = [];
+  p.kategori.forEach(k=>{ if(BADGE[k]) out.push(`<span class="badge ${BADGE[k][0]}">${BADGE[k][1]}</span>`); });
+  if(p.zehir && !p.kategori.includes('zehir')) out.push(`<span class="badge b-zehir">☠️ Zehirli</span>`);
+  return `<div class="badges">${out.join("")}</div>`;
+}
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove("on"), 2200);
+}
+
+/* =========================================================
+   KATALOG
+   ========================================================= */
+const FILTERS = [
+  {k:"hepsi",t:"Hepsi"},
+  {k:"mersin",t:"🌊 Mersin"},
+  {k:"tehlike",t:"☠️ Zehirli / riskli"},
+  {k:"fayda",t:"🌱 Yararlı"},
+  {k:"zarar",t:"⚠️ Zararlı"},
+  {k:"zehir",t:"☠️ Zehirli"}
+];
+let activeFilter = "hepsi";
+const grid = $("#grid"), chips = $("#chips"), q = $("#q");
+
+function renderChips(){
+  chips.innerHTML = "";
+  FILTERS.forEach(f=>{
+    const b = el("button","chip"+(activeFilter===f.k?" on":""),f.t);
+    b.type="button";
+    b.setAttribute("aria-pressed", activeFilter===f.k);
+    b.onclick = ()=>{ activeFilter=f.k; renderChips(); renderGrid(); };
+    chips.appendChild(b);
+  });
+}
+const PAGE = 40;
+let shown = PAGE;
+let lastList = [];
+
+function renderGrid(reset){
+  if(reset!==false) shown = PAGE;
+  const term = q.value.trim().toLowerCase();
+  const list = ARAMA.filter(p=>{
+    const okF = activeFilter==="hepsi" || p.kategori.includes(activeFilter) || (activeFilter==="zehir" && p.zehir);
+    const okM = activeFilter!=="mersin" || p.set==="M";
+    const okZ = activeFilter!=="tehlike" || p.zehir || p.kategori.includes("zarar");
+    return okF && okM && okZ && (!term || p._hay.includes(term));
+  });
+  lastList = list;
+  grid.innerHTML = "";
+  if(!list.length){
+    grid.appendChild(el("div","empty","Aramaya uygun bitki bulunamadı. Farklı bir kelime dene."));
+    return;
+  }
+  const slice = list.slice(0, shown);
+  const frag = document.createDocumentFragment();
+  slice.forEach(p=>{
+    const c = el("button","card");
+    c.type="button";
+    const vc = variantsOf(p).length;
+    c.innerHTML = (p.foto
+      ? `<div class="thumb" style="--c1:hsl(${p.hue} ${Math.round(p.sat*100)}% ${Math.round(p.lum*100)}%);--c2:hsl(${(p.hue+32)%360} ${Math.round(Math.min(1,p.sat+.14)*100)}% ${Math.round(Math.min(.82,p.lum+.2)*100)}%)">
+           <img src="${p.foto}" alt="${p.lat}" loading="lazy">
+           <div class="glow"></div><div class="band"></div>
+           <span class="fam"><i style="background:hsl(${p.hue} ${Math.round(p.sat*100)}% ${Math.round(p.lum*100)}%)"></i>${p.set==="M"?"Mersin · ":""}${p.aile||""}</span>
+         </div>`
+      : "")
+      + `<h3>${p.ad}</h3><div class="lat">${p.lat}</div><p>${p.kisa.slice(0,110)}${p.kisa.length>110?"…":""}</p>${badges(p)}${vc?`<span class="vcount">+${vc} varyant</span>`:""}`;
+    c.onclick = ()=>openSheet(p);
+    frag.appendChild(c);
+  });
+  grid.appendChild(frag);
+
+  // sayaç + "daha fazla"
+  const bar = el("div","listbar");
+  bar.innerHTML = `<span><b>${list.length}</b> bitki bulundu · ${Math.min(shown,list.length)} tanesi gösteriliyor</span>`;
+  if(list.length > shown){
+    const more = el("button","btn","Daha fazla göster (" + (list.length-shown) + ")");
+    more.type="button";
+    more.onclick = ()=>{ shown += PAGE*2; renderGrid(false); };
+    bar.appendChild(more);
+  }
+  grid.appendChild(bar);
+}
+
+/* =========================================================
+   ALT SAYFA (detay)
+   ========================================================= */
+const sheetBg = $("#sheetBg"), sheet = $("#sheet");
+function normAd(x){ return x.toLowerCase().replace(/\s*\([^)]*\)\s*/g,"").trim(); }
+function variantsOf(p){
+  if(p._var!==undefined) return p._var;
+  const key = Object.keys(VAR).find(k=>normAd(k)===normAd(p.ad));
+  let list = key ? VAR[key].slice() : [];
+  // aynı cinsteki diğer kayıtları da varyant olarak göster
+  const genus = (p.lat||"").split(" ")[0];
+  if(genus){
+    PLANTS.forEach(o=>{
+      if(o!==p && (o.lat||"").split(" ")[0]===genus && !list.some(v=>v.includes(o.ad))){
+        list.push(o.ad + " (" + o.lat + ")");
+      }
+    });
+  }
+  p._var = list.slice(0,12);
+  return p._var;
+}
+function openSheet(p){
+  sheet.innerHTML = `
+    <div class="grab"></div>
+    <button class="close" aria-label="Kapat">✕</button>
+    <button class="fav ${SYNC.fav.includes(p.ad)?"on":""}" type="button" aria-label="Favorilere ekle">${SYNC.fav.includes(p.ad)?"★":"☆"}</button>
+    <h2>${p.ad}</h2>
+    <div class="lat">${p.lat}</div>
+    ${badges(p)}
+    <div class="facts">
+      <div class="fact"><span>Nerede yetişir</span><b>${p.yer}</b></div>
+      <div class="fact"><span>Mevsim</span><b>${p.mevsim}</b></div>
+      <div class="fact"><span>Kullanılan kısmı</span><b>${p.kisim}</b></div>
+      <div class="fact"><span>Doğada toplama</span><b>${p.zehir?"❌ Toplanmaz":"⚠️ Uzman gözetiminde"}</b></div>
+    </div>
+    <div class="block"><h4>🌱 Yararları</h4>
+      <ul>${p.fayda.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+    ${p.zarar.length?`<div class="block"><h4>⚠️ Zararları ve riskleri</h4>
+      <ul>${p.zarar.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:""}
+    ${variantsOf(p).length?`<div class="block variants"><h4>🌿 Diğer adlar ve varyantlar</h4>
+      <p class="vnote">Aynı türün yakın formları; tanımada birlikte değerlendirilir.</p>
+      <div class="chips">${variantsOf(p).map(v=>`<span class="chip">${v}</span>`).join("")}</div></div>`:""}
+    ${p.zehir?`<div class="safety danger"><span>☠️</span><div><b>Bu bitki zehirlidir.</b> Yemeyin; çocuklardan ve evcil hayvanlardan uzak tutun. Şüpheli temas veya yutmada <b>114</b> Ulusal Zehir Danışma Merkezi'ni arayın.</div></div>`:""}
+  `;
+  sheet.querySelector(".close").onclick = closeSheet;
+  const favBtn = sheet.querySelector(".fav");
+  if(favBtn) favBtn.onclick = ()=>{
+    const on = toggleFav(p.ad);
+    favBtn.classList.toggle("on", on);
+    favBtn.textContent = on ? "★" : "☆";
+    toast(on ? "Favorilere eklendi" : "Favorilerden çıkarıldı");
+  };
+  pushHist(p.ad);
+  sheetBg.classList.add("on");
+  document.body.style.overflow = "hidden";
+  sheet.scrollTop = 0;
+}
+/* ---- basit senkron: seçimler ve son tanımalar cihazda tutulur ---- */
+const SYNC_KEY = "flora.sync.v1";
+function loadSync(){
+  try{ return JSON.parse(localStorage.getItem(SYNC_KEY)) || {fav:[], hist:[], ts:0}; }
+  catch(e){ return {fav:[], hist:[], ts:0}; }
+}
+function saveSync(d){ d.ts = Date.now(); try{ localStorage.setItem(SYNC_KEY, JSON.stringify(d)); }catch(e){} }
+let SYNC = loadSync();
+function toggleFav(ad){
+  const i = SYNC.fav.indexOf(ad);
+  if(i>=0) SYNC.fav.splice(i,1); else SYNC.fav.push(ad);
+  saveSync(SYNC);
+  return i<0;
+}
+function pushHist(ad){
+  SYNC.hist = [ad, ...SYNC.hist.filter(x=>x!==ad)].slice(0,40);
+  saveSync(SYNC);
+}
+
+function closeSheet(){
+  sheetBg.classList.remove("on");
+  document.body.style.overflow = "";
+}
+sheetBg.addEventListener("click", e=>{ if(e.target===sheetBg) closeSheet(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeSheet(); });
+
+/* =========================================================
+   KAMERA
+   ========================================================= */
+const video = $("#video"), preview = $("#preview"), stage = $("#stage");
+const idle = $("#idle"), scanFrame = $("#scanFrame"), analyzing = $("#analyzing");
+const btnStart = $("#btnStart"), btnShoot = $("#btnShoot"), fileInput = $("#fileInput");
+let stream = null, facing = "environment", busy = false;
+
+async function startCam(){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    toast("Bu tarayıcı kamerayı desteklemiyor — galeriden seç.");
+    return;
+  }
+  stopCam(false);
+  try{
+    stream = await navigator.mediaDevices.getUserMedia({
+      video:{ facingMode:{ideal:facing}, width:{ideal:1920}, height:{ideal:1440} }, audio:false
+    });
+    video.srcObject = stream;
+    await video.play().catch(()=>{});
+    video.style.display = "block";
+    preview.style.display = "none";
+    idle.style.display = "none";
+    scanFrame.classList.add("on");
+    btnShoot.disabled = false;
+  }catch(err){
+    toast(err && err.name==="NotAllowedError"
+      ? "Kamera izni verilmedi. Tarayıcı ayarlarından izin ver."
+      : "Kameraya erişilemedi — galeriden fotoğraf seçebilirsin.");
+  }
+}
+function stopCam(resetUI=true){
+  if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; }
+  video.srcObject = null;
+  if(resetUI){
+    video.style.display = "block";
+    scanFrame.classList.remove("on");
+    btnShoot.disabled = true;
+  }
+}
+btnStart.onclick = startCam;
+$("#btnFlip").onclick = ()=>{
+  if(!stream){ toast("Önce kamerayı aç, sonra çevirebilirsin."); startCam(); return; }
+  facing = facing==="environment" ? "user" : "environment";
+  startCam();
+  toast(facing==="user" ? "Ön kamera açıldı" : "Arka kamera açıldı");
+};
+$("#btnGallery").onclick = ()=> fileInput.click();
+$("#btnUpload").onclick = ()=> fileInput.click();
+
+btnShoot.onclick = ()=>{
+  if(!stream || !video.videoWidth) return;
+  const c = document.createElement("canvas");
+  c.width = video.videoWidth; c.height = video.videoHeight;
+  c.getContext("2d").drawImage(video,0,0,c.width,c.height);
+  const url = c.toDataURL("image/jpeg",.9);
+  stopCam(true);
+  handleImage(url);
+};
+
+fileInput.onchange = e=>{
+  const f = e.target.files && e.target.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = ()=>{ stopCam(true); handleImage(r.result); };
+  r.readAsDataURL(f);
+  fileInput.value = "";
+};
+
+/* =========================================================
+   ANALİZ + EŞLEŞTİRME  (yerel görüntü modeli)
+   ========================================================= */
+const results = $("#results"), topMatch = $("#topMatch"), others = $("#others"), safety = $("#safety");
+
+const STEPS = ["Görüntü normalize ediliyor…","Renk haritası çıkarılıyor…","Yaprak & çiçek deseni ölçülüyor…","6 boyutlu imza karşılaştırılıyor…","Eşleşmeler sıralanıyor…"];
+
+/* --- ayarlar --- */
+const CFG = {
+  work: 192,          // analiz çözünürlüğü (kare)
+  gridN: 6,           // 6x6 bölge ızgarası
+  minSharp: 14,       // altında "bulanık" sayılır
+  minSize: 380,       // px — daha küçük fotoğraf uyarı alır
+  lowConf: .60        // bu skorun altı "düşük güven"
+};
+
+/* ---------- görüntüyü normalize et: kare, ortalı kırpma, gri dünya dengeleme ---------- */
+function normalize(img){
+  const S = CFG.work;
+  const sw = img.naturalWidth || img.width, sh = img.naturalHeight || img.height;
+  const side = Math.min(sw, sh);
+  const sx = (sw - side)/2, sy = (sh - side)/2;
+
+  const c = document.createElement("canvas");
+  c.width = S; c.height = S;
+  const x = c.getContext("2d",{willReadFrequently:true});
+  x.imageSmoothingQuality = "high";
+  x.drawImage(img, sx, sy, side, side, 0, 0, S, S);
+
+  const id = x.getImageData(0,0,S,S);
+  const d = id.data;
+
+  // 1) gri dünya: kanal ortalamalarını eşitle (farklı ışık renklerini söndürür)
+  let sr=0,sg=0,sb=0,n=S*S;
+  for(let i=0;i<d.length;i+=4){ sr+=d[i]; sg+=d[i+1]; sb+=d[i+2]; }
+  sr/=n; sg/=n; sb/=n;
+  const gray=(sr+sg+sb)/3;
+  const kr=gray/(sr||1), kg=gray/(sg||1), kb=gray/(sb||1);
+
+  // 2) parlaklık normalizasyonu (aşırı karanlık/aydınlık kareleri düzelt)
+  let mean=0;
+  for(let i=0;i<d.length;i+=4){
+    d[i]=Math.min(255,d[i]*kr); d[i+1]=Math.min(255,d[i+1]*kg); d[i+2]=Math.min(255,d[i+2]*kb);
+    mean += .299*d[i]+.587*d[i+1]+.114*d[i+2];
+  }
+  mean/=n;
+  const gain = Math.max(.65, Math.min(1.6, 118/(mean||1)));
+  for(let i=0;i<d.length;i+=4){
+    d[i]=Math.min(255,d[i]*gain); d[i+1]=Math.min(255,d[i+1]*gain); d[i+2]=Math.min(255,d[i+2]*gain);
+  }
+  x.putImageData(id,0,0);
+  return {canvas:c, ctx:x, data:d, S};
+}
+
+/* ---------- 6 boyutlu özellik imzası ---------- */
+function features(img){
+  const {ctx, data:d, S} = normalize(img);
+
+  // gri türev haritası (Sobel) → keskinlik ve doku
+  const gray = new Float32Array(S*S);
+  for(let i=0,p=0;i<d.length;i+=4,p++) gray[p]=.299*d[i]+.587*d[i+1]+.114*d[i+2];
+
+  let edgeSum=0, edgeN=0;
+  for(let y=1;y<S-1;y++){
+    for(let x=1;x<S-1;x++){
+      const p=y*S+x;
+      const gx = -gray[p-S-1]-2*gray[p-1]-gray[p+S-1] + gray[p-S+1]+2*gray[p+1]+gray[p+S+1];
+      const gy = -gray[p-S-1]-2*gray[p-S]-gray[p-S+1] + gray[p+S-1]+2*gray[p+S]+gray[p+S+1];
+      edgeSum += Math.sqrt(gx*gx+gy*gy); edgeN++;
+    }
+  }
+  const sharp = edgeSum/edgeN;                 // 0 düz … 200+ çok keskin
+  const texture = Math.min(1, sharp/70);       // 0..1
+
+  // renk analizi
+  let green=0, flower=0, fruit=0, dark=0, bright=0, n=S*S;
+  const hist = new Float32Array(12);
+  for(let i=0;i<d.length;i+=4){
+    const R=d[i],G=d[i+1],B=d[i+2];
+    const mx=Math.max(R,G,B)/255, mn=Math.min(R,G,B)/255;
+    const v=(mx+mn)/2, sat = mx===0?0:(mx-mn)/mx;
+    const hue = hslHue(R,G,B);
+    hist[Math.floor(hue/30)%12]++;
+
+    if(v<.26) dark++;
+    if(v>.80) bright++;
+    // yaprak: yeşil-sarı bantta, orta-düşük parlaklık, doygun
+    if(hue>=68 && hue<=175 && sat>.16 && v>.12 && v<.88) green++;
+    // çiçek: yeşilden uzak, yüksek doygunlukta canlı tonlar (kırmızı/pembe/mor/mavi/sarı-beyaz merkez)
+    const offGreen = hue<62 || hue>185;
+    if(offGreen && sat>.32 && v>.32) flower++;
+    // meyve/tohum: kırmızı-turuncu-kahve veya çok koyu doygun tonlar
+    if((hue<=40 || hue>=340) && sat>.38 && v>.12 && v<.62) fruit++;
+  }
+
+  // bölge (6x6) düzensizliği → doğal sahne mi, tek renk duvar mı
+  const N=CFG.gridN, cell=S/N, regionMeans=[];
+  for(let gy=0;gy<N;gy++) for(let gx=0;gx<N;gx++){
+    let s=0,cnt=0;
+    for(let y=gy*cell;y<(gy+1)*cell;y+=2) for(let x=gx*cell;x<(gx+1)*cell;x+=2){
+      const p=y*S+x; s+=gray[p]; cnt++;
+    }
+    regionMeans.push(s/cnt);
+  }
+  const rm = regionMeans.reduce((a,b)=>a+b,0)/regionMeans.length;
+  const variance = regionMeans.reduce((a,b)=>a+(b-rm)*(b-rm),0)/regionMeans.length;
+  const variety = Math.min(1, Math.sqrt(variance)/52);
+
+  return {
+    sig: [
+      Math.min(1, green/n),
+      Math.min(1, flower/n),
+      Math.min(1, fruit/n),
+      Math.min(1, dark/n),
+      Math.min(1, bright/n),
+      texture
+    ],
+    hist, sharp, variety,
+    size: Math.min(img.naturalWidth||img.width, img.naturalHeight||img.height)
+  };
+}
+
+function hslHue(r,g,b){
+  r/=255;g/=255;b/=255;
+  const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;
+  if(d===0) return 0;
+  let h;
+  if(mx===r) h=((g-b)/d)%6; else if(mx===g) h=(b-r)/d+2; else h=(r-g)/d+4;
+  h*=60; return (h+360)%360;
+}
+
+/* ---------- skorlama: imza + renk histogramı ---------- */
+function score(f,p){
+  const psig = p.sig.split("").map(Number);
+
+  // imza benzerliği: 1 - normalize Öklid mesafesi (6 boyut)
+  let dist=0;
+  for(let i=0;i<6;i++) dist += (f.sig[i]-psig[i])**2;
+  dist = Math.sqrt(dist/6);
+  const sSig = Math.max(0, 1 - dist/0.55);
+
+  // renk histogramı benzerliği (12 kova, kosinüs)
+  const ph = hueHistOf(p);
+  let dot=0, na=0, nb=0;
+  for(let i=0;i<12;i++){ dot+=f.hist[i]*ph[i]; na+=f.hist[i]**2; nb+=ph[i]**2; }
+  const sHue = (na&&nb) ? dot/(Math.sqrt(na)*Math.sqrt(nb)) : 0;
+
+  let s = sSig*0.62 + sHue*0.38;
+
+  // güvenlik & tutarlılık düzeltmeleri
+  if(f.variety < .18) s -= .10;            // düz/tek renk yüzey → güveni düşür
+  if(f.sharp < CFG.minSharp) s -= .08;     // bulanık fotoğraf
+  if(p.zehir) s += .02;                    // zehirli adaylar hafif öne (güvenli taraf)
+
+  return Math.max(.10, Math.min(.95, s));
+}
+
+/* kartın ton imzası → 12 kovalık histogram (hue/sat/lum'dan üretilir) */
+function hueHistOf(p){
+  const h = new Float32Array(12);
+  const k = Math.floor(p.hue/30)%12;
+  h[k] += 1;
+  h[(k+1)%12] += .55; h[(k+11)%12] += .55;
+  h[(k+2)%12] += .18; h[(k+10)%12] += .18;
+  // doygunluğu düşük kartlar daha dağınık (beyaz/soluk) olsun
+  const spread = 1.35 - p.sat;
+  for(let i=0;i<12;i++) h[i] *= spread;
+  return h;
+}
+
+/* ---------- kararlılık: fotoğrafı hafifçe bozup yeniden puanla ---------- */
+function stability(img, p){
+  // ±%6 parlaklık ve ±%8 doygunluk kaymasında sonuç değişiyor mu?
+  const variants = [ {b:1.06,s:1.08}, {b:.94,s:.92}, {b:1,s:.96} ];
+  let agree=0;
+  variants.forEach(v=>{
+    const c = document.createElement("canvas");
+    const w = Math.min(320, img.naturalWidth||img.width), h = Math.min(320, img.naturalHeight||img.height);
+    c.width=w; c.height=h;
+    const x = c.getContext("2d",{willReadFrequently:true});
+    x.filter = "brightness("+v.b+") saturate("+v.s+")";
+    x.drawImage(img,0,0,w,h);
+    x.filter = "none";
+    const f2 = features(c);
+    const scored = PLANTS.map(q=>({q, s:score(f2,q)})).sort((a,b)=>b.s-a.s);
+    if(scored[0].q.ad === p.ad) agree++;
+  });
+  return agree/variants.length;   // 0..1
+}
+
+/* ---------- kalite ölçütleri → kullanıcıya güven bilgisi ---------- */
+function quality(f){
+  const issues = [];
+  if(f.sharp < CFG.minSharp) issues.push({t:"Fotoğraf bulanık — netlik artırmak doğruluğu yükseltir.", lvl:"warn"});
+  if(f.size < CFG.minSize) issues.push({t:"Çözünürlük düşük — daha yakından çekmek yardımcı olur.", lvl:"warn"});
+  if(f.variety < .18) issues.push({t:"Kare çok tek renkli — bitki kadrajda küçük kalmış olabilir.", lvl:"warn"});
+  if(f.sig[4] > .62) issues.push({t:"Aşırı aydınlık/parlama var — gölgeye çekmeyi dene.", lvl:"warn"});
+  if(f.sig[3] > .70) issues.push({t:"Fotoğraf çok karanlık — ışığa doğru çekmeyi dene.", lvl:"warn"});
+  return issues;
+}
+
+/* ---------- çalıştır ---------- */
+function handleImage(url){
+  if(busy) return;
+  busy = true;
+
+  preview.src = url;
+  preview.style.display = "block";
+  video.style.display = "none";
+  idle.style.display = "none";
+  scanFrame.classList.add("on");
+  analyzing.classList.add("on");
+  results.classList.remove("on");
+  btnShoot.disabled = true;
+
+  let i = 0;
+  $("#analyzeText").textContent = STEPS[0];
+  const tick = setInterval(()=>{ i=(i+1)%STEPS.length; $("#analyzeText").textContent = STEPS[i]; }, 330);
+
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  img.onload = ()=>{
+    const f = features(img);
+    const ranked = PLANTS.map(p=>({p, s:score(f,p)})).sort((a,b)=>b.s-a.s);
+    const top3 = ranked.slice(0,3);
+
+    // kararlılık: en iyi adayın fotoğraf bozulmalarına dayanıklılığı
+    const stab = stability(img, top3[0].p);
+    const qIssues = quality(f);
+
+    setTimeout(()=>{
+      clearInterval(tick);
+      analyzing.classList.remove("on");
+      scanFrame.classList.remove("on");
+      showResults(url, top3, f, stab, qIssues, ranked);
+      busy = false;
+    }, 900);
+  };
+  img.onerror = ()=>{
+    clearInterval(tick);
+    analyzing.classList.remove("on");
+    toast("Fotoğraf okunamadı, başka bir görsel dene.");
+    busy = false;
+  };
+  img.src = url;
+}
+
+function showResults(url, top3, f, stab, qIssues, ranked){
+  const [best, ...rest] = top3;
+  const conf = Math.round(best.s*100);
+  const low = best.s < CFG.lowConf;
+
+  // birleşik güven: skor × kararlılık
+  const reliability = Math.round((best.s*(.55 + .45*stab))*100);
+
+  $("#resultMeta").textContent = PLANTS.length + " bitki içinde en yakın " + top3.length + " eşleşme";
+
+  topMatch.innerHTML = `
+    <img class="thumb" src="${url}" alt="Çekilen fotoğraf">
+    <div class="meta">
+      <h3>${best.p.ad}</h3>
+      <div class="lat">${best.p.lat}</div>
+      <div class="confidence">
+        <div class="bar"><i></i></div><b>%${conf}</b>
+      </div>
+      <div class="metrics">
+        <span class="m"><em>Güvenilirlik</em> %${reliability}</span>
+        <span class="m"><em>Kararlılık</em> ${stab>=.66?"yüksek":stab>=.33?"orta":"düşük"}</span>
+        <span class="m"><em>Netlik</em> ${f.sharp>=CFG.minSharp?"iyi":"zayıf"}</span>
+      </div>
+      ${badges(best.p)}
+    </div>
+  `;
+  topMatch.style.cursor = "pointer";
+  topMatch.onclick = ()=>openSheet(best.p);
+  topMatch.setAttribute("role","button");
+  topMatch.setAttribute("tabindex","0");
+  topMatch.onkeydown = e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openSheet(best.p); } };
+
+  others.innerHTML = "";
+  rest.forEach(m=>{
+    const b = el("button","match");
+    b.type="button";
+    b.innerHTML = `<div class="row"><span class="nm">${m.p.ad}</span><span class="pc">%${Math.round(m.s*100)}</span></div>
+      <div class="lat">${m.p.lat}</div>`;
+    b.onclick = ()=>openSheet(m.p);
+    others.appendChild(b);
+  });
+
+  /* --- güvenlik / güven panosu --- */
+  const anyPoison = top3.some(m=>m.p.zehir);
+  const closeCall = ranked.length>1 && (ranked[0].s - ranked[1].s) < .06;
+  let html = "";
+
+  if(anyPoison){
+    html += `<div class="safety danger"><span style="font-size:16px">☠️</span><div><b>Eşleşmeler arasında zehirli bir bitki var.</b> Kesin teşhis değildir — bitkiyi yemeyin. Çocuk ve evcil hayvanı uzak tutun; şüphede <b>114</b>'ü arayın.</div></div>`;
+  }
+  if(low || closeCall || stab < .34){
+    html += `<div class="safety info"><span style="font-size:16px">🔎</span><div><b>Sonuç net değil.</b> ${closeCall?"İki aday birbirine çok yakın. ":""}Fotoğrafı bitkinin <b>yaprak + çiçek</b> ikisini içerecek şekilde, gün ışığında, yakından tekrar çekmek doğruluğu belirgin artırır.</div></div>`;
+  }
+  if(qIssues.length){
+    html += `<div class="safety info"><span style="font-size:16px">📷</span><div><b>Fotoğraf kalitesi:</b><ul style="margin:6px 0 0;padding-left:16px">${qIssues.map(q=>`<li>${q.t}</li>`).join("")}</ul></div></div>`;
+  }
+  if(!html){
+    html = `<div class="safety info"><span style="font-size:16px">✅</span><div><b>Sonuç tutarlı.</b> Bu eşleştirme görüntünün renk, doku ve desen imzasına dayanır; yine de kesin botanik teşhis değildir. Yemeden önce uzman görüşü al.</div></div>`;
+  }
+  safety.innerHTML = html;
+
+  results.classList.add("on");
+  requestAnimationFrame(()=>{
+    const bar = topMatch.querySelector(".confidence .bar > i");
+    if(bar) bar.style.width = conf+"%";
+  });
+  results.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+/* =========================================================
+   ARKA PLAN ATMOSFERİ
+   ========================================================= */
+(function atmosphere(){
+  document.body.insertAdjacentHTML("afterbegin",
+    '<div class="aurora"></div><div class="hue-drift"></div><div class="spores" id="spores"></div>');
+  const box = document.getElementById("spores");
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for(let i=0;i<18;i++){
+    const s = document.createElement("i");
+    s.className = "spore";
+    s.style.left = (Math.random()*100).toFixed(1)+"%";
+    s.style.bottom = (-10 - Math.random()*40).toFixed(0)+"px";
+    s.style.setProperty("--dx", (Math.random()*80-40).toFixed(0)+"px");
+    s.style.animationDuration = (16 + Math.random()*22).toFixed(1)+"s";
+    s.style.animationDelay = (-Math.random()*30).toFixed(1)+"s";
+    s.style.opacity = (0.35 + Math.random()*0.5).toFixed(2);
+    box.appendChild(s);
+  }
+})();
+
+/* =========================================================
+   BAŞLAT
+   ========================================================= */
+$("#dbCount").textContent = PLANTS.length;
+q.addEventListener("input", renderGrid);
+renderChips(); renderGrid();
+
+/* demo: kamera/izin olmadan hızlı test — sahneye çift tıkla */
+function demoPhoto(){
+  const pool = PLANTS.filter(p=>!p.zehir);
+  const p = pool[Math.floor(Math.random()*pool.length)];
+  const psig = p.sig.split("").map(Number);
+  const W=560, c=document.createElement("canvas"); c.width=c.height=W;
+  const x=c.getContext("2d");
+
+  // arka plan: doğal karışıklık (doku ve bölge çeşitliliği için)
+  x.fillStyle=`hsl(${(p.hue+150)%360} 22% 16%)`; x.fillRect(0,0,W,W);
+  for(let i=0;i<26;i++){
+    x.globalAlpha=.05+Math.random()*.12;
+    x.fillStyle=`hsl(${(p.hue+120+Math.random()*80)%360} ${20+Math.random()*30}% ${18+Math.random()*50}%)`;
+    x.beginPath(); x.arc(Math.random()*W, Math.random()*W, 20+Math.random()*90, 0, Math.PI*2); x.fill();
+  }
+  x.globalAlpha=1;
+
+  const leafHue = (p.hue>60 && p.hue<190) ? p.hue : 115;
+  const leafCount = 8 + Math.round(psig[0]*14);
+  for(let i=0;i<leafCount;i++){
+    const ang = (i/leafCount)*Math.PI*2 + Math.random()*.4;
+    const len = 110 + Math.random()*90;
+    x.save(); x.translate(W/2 + Math.cos(ang)*28, W/2 + Math.sin(ang)*28); x.rotate(ang+Math.PI/2);
+    const lg = x.createLinearGradient(0,0,0,-len);
+    lg.addColorStop(0, `hsl(${leafHue} 45% ${Math.max(12,p.lum*100-26)}%)`);
+    lg.addColorStop(1, `hsl(${(leafHue+12)%360} 52% ${Math.max(16,p.lum*100-6)}%)`);
+    x.fillStyle = lg;
+    x.beginPath(); x.ellipse(0,-len/2, 16+Math.random()*14, len/2, 0,0,Math.PI*2); x.fill();
+    x.strokeStyle = `hsla(${leafHue} 30% 70% / .35)`; x.lineWidth=1.4;
+    x.beginPath(); x.moveTo(0,0); x.lineTo(0,-len); x.stroke();
+    x.restore();
+  }
+  // çiçek
+  if(psig[1] > .06 || Math.random()<.55){
+    const petals = 10 + Math.round(psig[1]*18);
+    for(let i=0;i<petals;i++){
+      x.save(); x.translate(W/2,W/2); x.rotate(i*Math.PI*2/petals);
+      x.beginPath(); x.ellipse(0,-52,16,46,0,0,Math.PI*2);
+      x.fillStyle=`hsl(${p.hue} ${Math.max(30,p.sat*100)}% ${Math.min(92,Math.max(35,p.lum*100))}%)`;
+      x.globalAlpha=.95; x.fill(); x.restore();
+    }
+    x.globalAlpha=1;
+    x.beginPath(); x.arc(W/2,W/2,26,0,Math.PI*2);
+    x.fillStyle=`hsl(${(p.hue+45)%360} 70% 58%)`; x.fill();
+  }
+  // meyve
+  if(psig[2] > .08){
+    for(let i=0;i<8;i++){
+      const a=Math.random()*Math.PI*2, r=90+Math.random()*120;
+      x.beginPath(); x.arc(W/2+Math.cos(a)*r, W/2+Math.sin(a)*r, 9+Math.random()*7, 0, Math.PI*2);
+      x.fillStyle=`hsl(${p.hue} 72% 42%)`; x.fill();
+    }
+  }
+  // gren
+  for(let i=0;i<2600;i++){
+    x.globalAlpha=.05+Math.random()*.09;
+    x.fillStyle = Math.random()<.5 ? "#000" : "#fff";
+    x.fillRect(Math.random()*W, Math.random()*W, 1.6, 1.6);
+  }
+  x.globalAlpha=1;
+  handleImage(c.toDataURL("image/jpeg",.92));
+  toast("Demo fotoğraf üretildi");
+}
+stage.addEventListener("dblclick", demoPhoto);
+const bd = document.getElementById("btnDemo");
+if(bd) bd.onclick = demoPhoto;
+
+</script>
+</body>
+</html>
