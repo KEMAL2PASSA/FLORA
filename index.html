@@ -936,7 +936,9 @@ function quality(f){
    Anahtar tarayıcıda görünmesin diye: bu proje için istemci tarafı kullanım.
    ========================================================= */
 const PLANTNET = {
-  key: "2b10iQDYZVO1fXUH6U5Cgv85u",  // GEÇİCİ — proxy kurulunca çıkarılacak
+  // Proxy adresi (Cloudflare Worker). Boşsa doğrudan API'ye gidilir.
+  proxy: "https://flora.oyuncu33kemal.workers.dev",
+  key: "2b10iQDYZVO1fXUH6U5Cgv85u",
   url: "https://my-api.plantnet.org/v2/identify/all"
 };
 
@@ -949,9 +951,9 @@ async function plantnetIdentify(url){
   const fd = new FormData();
   fd.append("images", blob, "foto.jpg");
   fd.append("organs", "auto");
-  const res = await fetch(PLANTNET.url + "?api-key=" + PLANTNET.key + "&lang=tr&include-related-images=false", {
-    method: "POST", body: fd
-  });
+  const hedef = PLANTNET.proxy ? PLANTNET.proxy
+    : (PLANTNET.url + "?api-key=" + PLANTNET.key + "&lang=tr&include-related-images=false");
+  const res = await fetch(hedef, { method: "POST", body: fd });
   if(!res.ok) throw new Error("Pl@ntNet HTTP " + res.status);
   return await res.json();
 }
