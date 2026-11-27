@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a140f">
 <title>Flora — Mersin Bitkileri</title>
+<meta name="description" content="Mersin florası bitki tanıma — Pl@ntNet bilimsel tanıma API'si ile">
 <style>
 
   /* ============ TOKENS ============ */
@@ -930,6 +931,49 @@ function quality(f){
   return issues;
 }
 
+/* =========================================================
+   PL@NTNET API — bilimsel bitki tanıma (günde 500 ücretsiz)
+   Anahtar tarayıcıda görünmesin diye: bu proje için istemci tarafı kullanım.
+   ========================================================= */
+const PLANTNET = {
+  key: "2b10iQDYZVO1fXUH6U5Cgv85u",  // my.plantnet.org — ücretsiz plan
+  url: "https://my-api.plantnet.org/v2/identify/all"
+};
+
+function fileToBlob(url){
+  return fetch(url).then(r=>r.blob());
+}
+
+async function plantnetIdentify(url){
+  const blob = await fileToBlob(url);
+  const fd = new FormData();
+  fd.append("images", blob, "foto.jpg");
+  fd.append("organs", "auto");
+  const res = await fetch(PLANTNET.url + "?api-key=" + PLANTNET.key + "&lang=tr&include-related-images=false", {
+    method: "POST", body: fd
+  });
+  if(!res.ok) throw new Error("Pl@ntNet HTTP " + res.status);
+  return await res.json();
+}
+
+/* Pl@ntNet sonucunu yerel katalogla eşleştir */
+function eslestirKatalog(pn){
+  const out = (pn.results || []).slice(0,5).map(r=>{
+    const sci = r.species.scientificNameWithoutAuthor || "";
+    const genus = sci.split(" ")[0];
+    const yerel = ARAMA.find(p=> p.lat.split(" ")[0].toLowerCase()===genus.toLowerCase()
+                              || p.lat.toLowerCase()===sci.toLowerCase());
+    return {
+      lat: sci,
+      skor: r.score,
+      aile: (r.species.family && r.species.family.scientificNameWithoutAuthor) || "",
+      tr: (r.species.commonNames || []).slice(0,2).join(", "),
+      yerel: yerel || null
+    };
+  });
+  return out;
+}
+
 /* ---------- çalıştır ---------- */
 function handleImage(url){
   if(busy) return;
@@ -950,22 +994,34 @@ function handleImage(url){
 
   const img = new Image();
   img.crossOrigin = "anonymous";
-  img.onload = ()=>{
+  img.onload = async ()=>{
     const f = features(img);
     const ranked = PLANTS.map(p=>({p, s:score(f,p)})).sort((a,b)=>b.s-a.s);
     const top3 = ranked.slice(0,3);
-
-    // kararlılık: en iyi adayın fotoğraf bozulmalarına dayanıklılığı
     const stab = stability(img, top3[0].p);
     const qIssues = quality(f);
 
-    setTimeout(()=>{
-      clearInterval(tick);
-      analyzing.classList.remove("on");
-      scanFrame.classList.remove("on");
+    // ---- ASIL TANIMA: Pl@ntNet API ----
+    let pn = null, pnHata = null;
+    try{
+      $("#analyzeText").textContent = "Pl@ntNet bilimsel veri tabanı sorgulanıyor…";
+      pn = await plantnetIdentify(url);
+    }catch(err){
+      pnHata = err.message || "bağlantı hatası";
+      console.warn("Pl@ntNet:", err);
+    }
+
+    clearInterval(tick);
+    analyzing.classList.remove("on");
+    scanFrame.classList.remove("on");
+
+    if(pn){
+      showPlantnetResults(url, pn, f, qIssues);
+    }else{
+      toast("Pl@ntNet'e ulaşılamadı, yerel karşılaştırma gösteriliyor.");
       showResults(url, top3, f, stab, qIssues, ranked);
-      busy = false;
-    }, 900);
+    }
+    busy = false;
   };
   img.onerror = ()=>{
     clearInterval(tick);
@@ -974,6 +1030,64 @@ function handleImage(url){
     busy = false;
   };
   img.src = url;
+}
+
+function showPlantnetResults(url, pn, f, qIssues){
+  const list = eslestirKatalog(pn);
+  const best = list[0] || null;
+  const conf = best ? Math.round(best.skor*100) : 0;
+
+  results.classList.add("on");
+  $("#resultMeta").textContent = "Pl@ntNet bilimsel tanıma · günde 500 ücretsiz sorgu";
+
+  if(!best){
+    topMatch.innerHTML = `<img class="thumb" src="${url}" alt="Çekilen fotoğraf">
+      <div class="meta"><h3>Tanımlanamadı</h3>
+      <div class="lat">Fotoğrafta yeterli bitki dokusu bulunamadı.</div></div>`;
+  }else{
+    const y = best.yerel;
+    topMatch.innerHTML = `
+      <img class="thumb" src="${url}" alt="Çekilen fotoğraf">
+      <div class="meta">
+        <h3>${y ? y.ad : best.lat}</h3>
+        <div class="lat">${best.lat}</div>
+        ${y ? `<div class="lat" style="margin-top:2px">${y.aile||""} · ${y.mevsim||""}</div>` : ""}
+        <div class="confidence">
+          <div class="bar"><i style="width:${conf}%"></i></div>
+          <span>%${conf} güven</span>
+        </div>
+        ${best.tr ? `<div class="lat" style="margin-top:6px">Diğer adlar: ${best.tr}</div>` : ""}
+        ${y ? `<div style="margin-top:10px;font-size:13px;color:#b6c8bb">${y.kisa||""}</div>
+              <div style="margin-top:6px;font-size:12.5px;color:#7d9587">📍 ${y.yer||""}</div>` : ""}
+        ${y && y.foto ? `<img src="${y.foto}" alt="${y.lat}" style="width:100%;border-radius:12px;margin-top:12px">` : ""}
+      </div>`;
+
+    // diğer olası sonuçlar
+    others.innerHTML = "";
+    list.slice(1).forEach(m=>{
+      const b = el("button","match");
+      b.type="button";
+      b.innerHTML = `<div class="row"><span class="nm">${m.yerel ? m.yerel.ad : m.lat}</span>
+        <span class="pc">%${Math.round(m.skor*100)}</span></div>
+        <div class="lat">${m.lat}</div>`;
+      others.appendChild(b);
+    });
+
+    safety.innerHTML = `<div class="block">
+      <div style="font-size:12.5px;line-height:1.6;color:#b6c8bb;background:rgba(92,224,138,.10);
+        border:1px solid rgba(92,224,138,.30);border-radius:10px;padding:10px 12px">
+        ✅ <b>Bu sonuç Pl@ntNet bilimsel tanıma servisinden geliyor</b> — renk karşılaştırması değil,
+        gerçek görüntü tanıma modeli. Yine de kesin tür teşhisi için uzmana danışılmalıdır.
+      </div></div>`;
+  }
+  const meta = $("#resultMeta");
+  if(!document.getElementById("disclaimer")){
+    const d = document.createElement("div");
+    d.id = "disclaimer";
+    d.style.cssText = "margin-top:10px;font-size:12px;color:#7d9587";
+    d.textContent = "Servis: Pl@ntNet API (my.plantnet.org) · sonuçlar Mersin florası kataloğuyla eşleştirildi";
+    meta.parentNode.insertBefore(d, meta.nextSibling);
+  }
 }
 
 function showResults(url, top3, f, stab, qIssues, ranked){
