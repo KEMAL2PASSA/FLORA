@@ -459,6 +459,15 @@ ORNEK.forEach(p=>{ p._hay=(p.ad+" "+p.lat+" "+p.kisa+" "+p.yer).toLowerCase(); }
 const ARAMA = ORNEK.concat(PLANTS);
 const VAR = {"Isırgan otu":["Küçük ısırgan (Urtica urens)","Kara ısırgan","Yakı otu","Dızlağan"],"Nane":["Kıvırcık nane (Mentha crispa)","Su nanesi (Mentha aquatica)","Yabani nane (Mentha longifolia)","Dağ nanesi","Kır nanesi"],"Karahindiba":["İri karahindiba (T. megalorrhizon)","Beyaz çiçekli form","Kırmızı tohumlu form (T. erythrospermum)","Acı ot","Süt otu"],"Semizotu":["Yabani semizotu formu","Kaya semizotu","Etli yaprak varyetesi"],"Ebegümeci":["Küçük ebegümeci (Malva neglecta)","Orman ebegümeci (Malva sylvestris var.)","Ebe gümeci"],"Kuzukulağı":["Küçük kuzukulağı (Rumex acetosella)","Kır kuzukulağı","Ekşi ot"],"Papatya":["Sarı papatya (Anthemis tinctoria)","Öküz gözü (Leucanthemum vulgare)","Öksüz otu (Matricaria discoidea)","Kaya papatyası","Tarla papatyası (Chrysanthemum segetum)"],"Gelincik":["Sarı gelincik (Glaucium flavum)","Bahçe gelinciği (Papaver orientale)","Kır gelinciği","Gelincik (kırmızı form)"],"Kekik":["Dağ kekiği (Thymus praecox)","İstanbul kekiği (Origanum vulgare subsp. hirtum)","Yabani kekik (Origanum onites)","Taş kekiği","Kıbrıs kekiği"],"Lavanta":["Dişli lavanta (Lavandula dentata)","İspanyol lavantası (Lavandula stoechas)","Karabaş otu (L. stoechas subsp.)","Yabani lavanta"],"Biberiye":["Yabani biberiye (S. rosmarinus subsp.)","Yere yatık biberiye","Kaya biberiyesi"],"Adaçayı":["Yabani adaçayı (Salvia fruticosa)","Salvia (Salvia sclarea)","Kırmızı adaçayı","Anadolu adaçayı"],"Fesleğen":["Mor fesleğen (O. basilicum var. purpurascens)","Reyhan (Ocimum gratissimum)","Yabani fesleğen (Clinopodium vulgare)","Kaya fesleğeni"],"Oğul otu (Melisa)":["Limon nanesi","Melisa (Melissa officinalis subsp.)","Yabani oğul otu"],"Mercanköşk":["Yabani mercanköşk (Origanum onites)","Girit mercanköşkü","Tatlı mercanköşk"],"Rezene":["Yabani rezene (F. vulgare var.)","Deniz rezenesi (Crithmum maritimum)","Sarı rezene","Anason rezene"],"Dereotu":["Yabani dereotu formu","Kısa dereotu","Dağ dereotu"],"Maydanoz":["Yabani maydanoz (Petroselinum crispum var.)","Kıvırcık maydanoz","Kök maydanoz"],"Kişniş":["Yabani kişniş formu","İri kişniş","Kaya kişnişi"],"Yabani havuç":["Sarı çiçekli form (Daucus carota subsp.)","Kumul havucu","Dağ havucu","Keklik otu"],"Anason":["Yabani anason (Pimpinella anisum)","İri anason","Dağ anasonu"],"Kimyon":["Yabani kimyon (Bifora radians)","Tarla kimyonu","Kaya kimyonu"],"Böğürtlen":["Yabani böğürtlen formu","Kısa böğürtlen","Kaya böğürtleni","Dağ böğürtleni"],"Ahududu":["Yabani ahududu formu","Kısa ahududu","Orman ahududu"],"Yaban mersini":["Saz yaban mersini (V. arctostaphylos)","Ayı üzümü (V. vitis-idaea)","Orman yaban mersini","Bodur yaban mersini"],"Kocayemiş":["Yabani kocayemiş (Arbutus andrachne)","Kıyı kocayemişi","Dağ kocayemişi"],"Kuşburnu":["İri kuşburnu (Rosa rugosa)","Yabani gül (Rosa canina var.)","Kokulu gül (Rosa gallica)","Köpek gülü"],"Alıç":["Sarı alıç (Crataegus azarolus)","Kırmızı alıç (C. laevigata)","Yabani alıç","Dağ alıcı"],"Üvez":["Kırmızı üvez (S. aucuparia var.)","Alıç yapraklı üvez (Sorbus torminalis)","Kuş üvezi"],"Kayısı":["Yabani kayısı formu","Kuru yamaç kayısısı","Dağ kayısısı"],"Badem":["Yabani badem (Prunus dulcis var.)","Kaya bademi","Dağ bademi"],"İncir":["Yabani incir (erkek incir)","Kıyı inciri","Kuru yamaç inciri"],"Nar":["Yabani nar formu","Ekşi nar","Kıyı narı"],"Zeytin":["Yabani zeytin (O. europaea var. sylvestris)","Bodur yabani zeytin (subsp. cuspidata)","Delice zeytin"],"Ihlamur":["Büyük yapraklı ıhlamur (T. platyphyllos)","Küçük yapraklı ıhlamur (T. cordata)","Dağ ıhlamuru"],"Meşe":["Palamut meşesi (Q. ithaburensis)","Mazı meşesi (Q. infectoria)","Saçlı meşe (Q. cerris)","Kaya meşesi"],"Kayın":["Doğu kayını (Fagus orientalis)","Avrupa kayını (F. sylvatica)","Dağ kayını"],"Çam":["Karaçam (Pinus nigra)","Sarıçam (P. sylvestris)","Fıstık çamı (P. pinea)","Kızılçam (P. brutia)"],"Servi":["Yabani servi (var. horizontalis)","Kara servi (Cupressus arizonica)","Akdeniz servisi"],"Ardıç":["Sabina ardıcı (Juniperus sabina)","Kokulu ardıç","Kaya ardıcı"],"Lale":["Yabani lale","Dağ lalesi","Kaya lalesi","Ters lale (Fritillaria imperialis)"],"Sümbül":["Yabani sümbül","Dağ sümbülü","İri sümbül"],"Nergis":["Yabani nergis","Kaya nergisi","Su nergisi"],"Zambak":["Yabani zambak","Kaya zambağı","Dere zambağı"],"Süsen (İris)":["Yabani süsen","Bataklık süseni","Kaya süseni"],"Kardelen":["İri kardelen (Galanthus elwesii)","Küçük kardelen (G. nivalis)","Orman kardeleni","Kaya kardeleni"],"Menekşe":["Kır menekşesi (Viola odorata)","Hercai menekşe (Viola tricolor)","Kaya menekşesi"],"Gül":["Yabani gül","Kokulu gül (Rosa gallica)","Kırmızı gül formu","Sarı gül formu","Beyaz gül formu","Tırmanıcı gül"],"Sardunya":["Kaya sardunyası","Bahçe sardunyası","Sarkık sardunya"],"Ortanca":["Yabani ortanca","Kaya ortancası","Bahçe ortancası"],"Kasımpatı":["Yabani kasımpatı","İri kasımpatı","Kaya kasımpatı"],"Yasemin":["Yabani yasemin (Jasminum fruticans)","Sarı yasemin","Bahçe yasemi"],"Leylak":["Yabani leylak (Syringa josikaea)","İri leylak","Bahçe leylağı"],"Hanımeli":["Yabani hanımeli (Lonicera etrusca)","Kokulu hanımeli (L. fragrantissima)","Kaya hanımelisi"],"Ateş çiçeği (Kadife)":["Turuncu kadife","Sarı kadife","Bodur kadife"],"Kozmos":["Sarı kozmos","Kırmızı kozmos","Beyaz kozmos"],"Civanperçemi":["Sarı civanperçemi (Achillea filipendulina)","Beyaz civanperçemi formu","Mor civanperçemi"],"Kırlangıç otu":["Büyük kırlangıç otu formu","Gölge kırlangıç otu"],"Kırkdamar otu":["Dar yaprak sinirotu (Plantago lanceolata)","Kıyı sinirotu","Kaya sinirotu"],"Sarı kantaron":["Küçük sarı kantaron (subsp.)","Kaya kantaronu","Tarla kantaronu"],"Kedi otu":["Yabani kedi otu","Dağ kedi otu","Kök kedi otu"],"Hodan":["Mavi hodan (Borago officinalis var.)","Beyaz hodan","Kaya hodanı"],"Karakafes otu":["Yumrulu karakafes (Symphytum bulbosum)","Kaya karakafesi","Orman karakafesi"],"Çiriş otu":["Yabani çiriş","Dağ çirişi","Kaya çirişi"],"Eşek dikeni / Kenker":["Kenger (kısa form)","Dağ kengeri","Kaya kengeri"],"Turp otu":["Yabani turp formu","Kumul turpu","Kaya turpu"],"Su teresi":["Dere teresi","Kaya teresi","Bataklık teresi"],"Yabani pazı":["Kıyı pazısı","Tarla pazısı","Yabani pancar"],"Yabani marul":["Dikenli marul (Lactuca virosa)","Kısa marul","Kaya marulu"],"Çoban çantası":["Kaya çoban çantası","Tarla çoban çantası"],"Yabani soğan":["Kır soğanı (Allium sphaerocephalon)","Yabani pırasa (A. ampeloprasum)","Sarımsak yabani (A. ursinum)"],"Sarımsak yabani":["Ayı sarımsağı","Orman sarımsağı","Yabani pırasa akrabası"],"Zakkum":["Oleander peyzaj formu (N. oleander var.)","Beyaz zakkum","Pembe zakkum"],"Duvar sarmaşığı":["Yer sarmaşığı (Glechoma hederacea)","Kaya sarmaşığı","Orman sarmaşığı"],"Adam otu":["Mor çiçekli form","Beyaz çiçekli form","Kaya adam otu"],"Baldıran":["Benekli baldıran","Dere baldıranı","Küçük baldıran"],"Güzelavrat otu":["Sarı çiçekli form","Orman formu","Kaya formu"],"Yüksük otu":["Sarı yüksük otu","Büyük yüksük otu","Orman yüksük otu"],"Kurt üzümü":["Beyaz çiçekli form","Kaya kurt üzümü"],"Ağu otu (Sütleğen)":["Ağaç sütleğen (Euphorbia dendroides)","Kaya sütleğeni","Tarla sütleğeni"],"Gıcık otu":["Kırmızı meyveli form","Kaya gıcık otu","Tarla gıcık otu"],"Tütün (yabani)":["Ağaç tütünü","Kaya tütünü","Yol tütünü"],"Çıtlık":["Kırmızı meyveli form","Dere çıtlığı","Çit çıtlığı"],"Orman gülü":["Mor çiçekli form","Pembe çiçekli form","Kaya orman gülü"],"Ters lale":["Turuncu form","Sarı form","Kaya ters lalesi"],"Safran":["Yabani safran (Crocus chrysanthus)","Dağ safranı","Kaya safranı"],"Siklamen":["Kış siklameni (Cyclamen coum)","İri siklamen","Orman siklameni"],"Anemon":["Mavi anemon","Beyaz anemon","Kaya anemonu"],"Hasekiküpesi":["Mor form","Beyaz form","Gölge hasekiküpesi"],"Damkoruğu":["Kaya damkoruğu","Sarı damkoruğu (Sedum acre)","Bataklık damkoruğu"],"Karanfil (yabani)":["Yabani karanfil (Dianthus calocephalus)","Kaya karanfili","Kumul karanfili"],"Sabun otu":["Pembe form","Beyaz form","Dere sabun otu"],"Çöven otu":["Kaya çöveni","Step çöveni","Beyaz çöven"],"Şimşir":["Yabani şimşir","Kaya şimşiri","Bodur şimşir"],"Laden":["Sarı laden (Cistus salviifolius)","Kaya ladeni","Kumul ladeni"],"Mürver":["Kara mürver","Kırmızı mürver (Sambucus racemosa)","Kaya mürveri"],"Kartopu":["Kokulu kartopu (Viburnum tinus)","Kaya kartopu","Orman kartopu"],"Çayır üçgülü":["Beyaz üçgül (Trifolium repens)","Ak üçgül (T. hybridum)","Dar yapraklı üçgül"],"Yonca":["Sarı çiçekli yonca (Medicago lupulina)","Kısa yonca","Kumul yoncası"],"Korunga":["Alaca korunga (Onobrychis caput-galli)","Dağ korungası","Tüylü korunga"],"Fiğ":["Kırmızı fiğ (Vicia sativa subsp.)","Tüylü fiğ (V. villosa)","Yabani fiğ (V. cracca)"],"Gazal boynuzu":["Sarı gazal boynuzu formu","İri gazal boynuzu","Küçük gazal boynuzu"],"Hardal (yabani)":["Tarla hardalı (Sinapis arvensis)","Sarı hardal","Kaya hardalı"],"Karabuğday":["Pembe form","Beyaz form","Tarla karabuğdayı"],"Yulaf":["Yabani yulaf (Avena fatua)","Kısa yulaf","Dağ yulafı"],"Kanyaş":["Bodur kanyaş formu","İri kanyaş","Kaya kanyaşı"],"Ayrık otu":["Uzun ayrık","Kısa ayrık","Dağ ayrığı"],"Sirken":["Kaya sirkeni","Tarla sirkeni","Beyaz sirken"],"Kırkdamar":["Dar yaprak sinirotu","Kaya sinirotu"],"Devediken":["Sarı devedikeni (Centaurea solstitialis)","Mor devedikeni","Kaya devedikeni"]};
 
+const OZELLIK = {"Pinus brutia":[0.568,0.003,0.001,0.078,0.014],"Pinus nigra":[0.005,0.222,0.032,0.407,0.001],"Pinus sylvestris":[0.012,0.508,0.0,0.204,0.015],"Pinus pinea":[0.0,0.133,0.123,0.149,0.034],"Quercus robur":[0.001,0.141,0.213,0.081,0.034],"Quercus ithaburensis":[0.241,0.088,0.066,0.267,0.049],"Quercus infectoria":[0.181,0.176,0.116,0.355,0.007],"Quercus cerris":[0.291,0.025,0.02,0.126,0.053],"Cistus creticus":[0.357,0.069,0.033,0.205,0.059],"Cistus salviifolius":[0.189,0.01,0.009,0.07,0.0],"Nerium oleander":[0.298,0.044,0.022,0.285,0.113],"Nerium oleander var.":[0.298,0.044,0.022,0.285,0.113],"Salvia officinalis":[0.431,0.015,0.018,0.117,0.0],"Salvia rosmarinus":[0.439,0.062,0.009,0.169,0.041],"Salvia rosmarinus var.":[0.439,0.062,0.009,0.169,0.041],"Salvia fruticosa":[0.349,0.005,0.001,0.072,0.044],"Salvia sclarea":[0.524,0.053,0.012,0.304,0.004],"Salvia rosmarinus subsp.":[0.439,0.062,0.009,0.169,0.041],"Ficus carica":[0.433,0.186,0.095,0.158,0.159],"Olea europaea":[0.067,0.001,0.002,0.49,0.005],"Olea europaea var. sylvestris":[0.018,0.057,0.035,0.08,0.357],"Olea europaea subsp. cuspidata":[0.841,0.006,0.003,0.05,0.007],"Anemone blanda":[0.225,0.11,0.088,0.145,0.056],"Papaver rhoeas":[0.136,0.173,0.164,0.052,0.021],"Papaver orientale":[0.225,0.066,0.02,0.013,0.029],"Papaver somniferum":[0.817,0.012,0.012,0.252,0.005],"Lathyrus sativus":[0.099,0.227,0.115,0.046,0.018],"Avena fatua":[0.031,0.539,0.048,0.146,0.022],"Cicer arietinum var.":[0.009,0.002,0.001,0.104,0.123],"Daucus carota":[0.223,0.056,0.1,0.515,0.073],"Daucus carota subsp.":[0.223,0.056,0.1,0.515,0.073],"Euphorbia characias":[0.199,0.105,0.006,0.2,0.041],"Cedrus libani":[0.054,0.102,0.043,0.433,0.193],"Capsella bursa-pastoris":[0.346,0.038,0.024,0.184,0.0],"Lamium purpureum":[0.741,0.06,0.046,0.126,0.002],"Poa pratensis":[0.753,0.002,0.0,0.201,0.0],"Asphodelus aestivus":[0.061,0.456,0.041,0.008,0.007],"Medicago sativa":[0.558,0.11,0.018,0.199,0.031],"Medicago lupulina":[0.186,0.275,0.157,0.204,0.026],"Saponaria officinalis":[0.006,0.257,0.336,0.458,0.004],"Trifolium pratense":[0.498,0.061,0.04,0.184,0.05],"Trifolium repens":[0.554,0.09,0.007,0.529,0.075],"Trifolium hybridum":[0.257,0.207,0.031,0.289,0.044],"Trifolium angustifolium":[0.002,0.402,0.331,0.406,0.005],"Punica granatum":[0.684,0.048,0.028,0.429,0.012],"Daphne mezereum":[0.0,0.002,0.004,0.017,0.0],"Juniperus communis":[0.152,0.012,0.005,0.051,0.003],"Juniperus sabina":[0.0,0.356,0.182,0.18,0.028],"Lavandula angustifolia":[0.771,0.01,0.0,0.022,0.004],"Lavandula dentata":[0.125,0.011,0.001,0.07,0.009],"Lavandula stoechas":[0.062,0.001,0.001,0.025,0.045],"Lavandula stoechas subsp.":[0.062,0.001,0.001,0.025,0.045],"Pancratium maritimum":[0.246,0.044,0.03,0.217,0.019],"Verbascum sinuatum":[0.349,0.003,0.001,0.125,0.002],"Sarcopoterium spinosum":[0.287,0.004,0.005,0.307,0.015],"Hyoscyamus aureus":[0.247,0.131,0.124,0.27,0.185],"Pistacia terebinthus":[0.106,0.175,0.019,0.037,0.015],"Arum dioscoridis":[0.518,0.089,0.03,0.537,0.001],"Ceratonia siliqua":[0.167,0.029,0.01,0.097,0.042],"Oxalis pes-caprae":[0.82,0.087,0.0,0.344,0.0],"Vitex agnus-castus":[0.0,0.185,0.07,0.156,0.016],"Echinops spinosissimus":[0.091,0.071,0.099,0.245,0.005],"Echium angustifolium":[0.616,0.0,0.0,0.268,0.008],"Tetraena alba":[0.098,0.174,0.083,0.313,0.069],"Thymelaea hirsuta":[0.339,0.024,0.003,0.128,0.012],"Coronilla varia":[0.815,0.01,0.007,0.19,0.028],"Datura stramonium":[0.332,0.004,0.006,0.269,0.023],"Conium maculatum":[0.677,0.001,0.0,0.235,0.008],"Atropa belladonna":[0.001,0.002,0.046,0.477,0.0],"Digitalis purpurea":[0.505,0.002,0.005,0.191,0.029],"Solanum dulcamara":[0.275,0.07,0.035,0.133,0.017],"Hedera helix":[0.358,0.03,0.003,0.261,0.021],"Galanthus nivalis":[0.166,0.203,0.211,0.181,0.016],"Sorghum halepense":[0.005,0.629,0.405,0.205,0.049]};
+/* foto -> ozellik vektoru (tanima skorlamasi icin) */
+function ozellikOf(p){
+  if(p._oz!==undefined) return p._oz;
+  const v = OZELLIK[p.lat];
+  p._oz = v || null;
+  return p._oz;
+}
+
 /* =========================================================
    YEREL GÖRÜNTÜ TANI MODELİ  (6 boyutlu özellik imzası)
    sig sırası: 0 yeşillik · 1 çiçek · 2 meyve/tohum
@@ -843,28 +852,38 @@ function hslHue(r,g,b){
 
 /* ---------- skorlama: imza + renk histogramı ---------- */
 function score(f,p){
-  const psig = p.sig.split("").map(Number);
+  // 1) GERÇEK FOTOĞRAF ÖZELLİĞİ KARŞILAŞTIRMASI (ana sinyal)
+  //    her türün fotoğrafından çıkarılmış 5 boyutlu vektörle Öklid benzerliği
+  const ov = ozellikOf(p);
+  let sFoto = 0, hasFoto = false;
+  if(ov){
+    hasFoto = true;
+    let d=0;
+    for(let i=0;i<5;i++) d += (f.sig[i]-ov[i])**2;
+    d = Math.sqrt(d/5);
+    sFoto = Math.max(0, 1 - d/0.45);
+  }
 
-  // imza benzerliği: 1 - normalize Öklid mesafesi (6 boyut)
+  // 2) renk histogramı benzerliği (eski yöntem, ikincil sinyal)
+  const psig = p.sig.split("").map(Number);
   let dist=0;
   for(let i=0;i<6;i++) dist += (f.sig[i]-psig[i])**2;
   dist = Math.sqrt(dist/6);
   const sSig = Math.max(0, 1 - dist/0.55);
-
-  // renk histogramı benzerliği (12 kova, kosinüs)
   const ph = hueHistOf(p);
   let dot=0, na=0, nb=0;
   for(let i=0;i<12;i++){ dot+=f.hist[i]*ph[i]; na+=f.hist[i]**2; nb+=ph[i]**2; }
   const sHue = (na&&nb) ? dot/(Math.sqrt(na)*Math.sqrt(nb)) : 0;
 
-  let s = sSig*0.62 + sHue*0.38;
+  let s = hasFoto ? (sFoto*0.82 + sSig*0.10 + sHue*0.08)
+                  : (sSig*0.62 + sHue*0.38);
 
   // güvenlik & tutarlılık düzeltmeleri
-  if(f.variety < .18) s -= .10;            // düz/tek renk yüzey → güveni düşür
-  if(f.sharp < CFG.minSharp) s -= .08;     // bulanık fotoğraf
-  if(p.zehir) s += .02;                    // zehirli adaylar hafif öne (güvenli taraf)
+  if(f.variety < .18) s -= .08;
+  if(f.sharp < CFG.minSharp) s -= .06;
+  if(p.zehir) s += .015;
 
-  return Math.max(.10, Math.min(.95, s));
+  return Math.max(.05, Math.min(.97, s));
 }
 
 /* kartın ton imzası → 12 kovalık histogram (hue/sat/lum'dan üretilir) */
@@ -965,7 +984,18 @@ function showResults(url, top3, f, stab, qIssues, ranked){
   // birleşik güven: skor × kararlılık
   const reliability = Math.round((best.s*(.55 + .45*stab))*100);
 
-  $("#resultMeta").textContent = PLANTS.length + " bitki içinde en yakın " + top3.length + " eşleşme";
+  $("#resultMeta").textContent = ARAMA.length + " bitki içinde en yakın " + top3.length + " eşleşme";
+  // dürüstlük notu: renk/doku tabanlı model, tür teşhisi vermez
+  setTimeout(()=>{
+    const meta = $("#resultMeta");
+    if(meta && !document.getElementById("disclaimer")){
+      const d = document.createElement("div");
+      d.id = "disclaimer";
+      d.style.cssText = "margin-top:10px;font-size:12.5px;line-height:1.5;color:#b6c8bb;background:rgba(245,196,83,.10);border:1px solid rgba(245,196,83,.28);border-radius:10px;padding:10px 12px";
+      d.innerHTML = "⚠️ <b>Bu bir tür teşhisi değildir.</b> Model yalnızca renk ve doku benzerliğine bakar; kesin sonuç için yaprak, çiçek ve gövdeyi yakından çekip bir uzmana danış.";
+      meta.parentNode.insertBefore(d, meta.nextSibling);
+    }
+  }, 50);
 
   topMatch.innerHTML = `
     <img class="thumb" src="${url}" alt="Çekilen fotoğraf">
