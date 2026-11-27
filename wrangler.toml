@@ -1,0 +1,6 @@
+name = "flora-proxy"
+main = "index.js"
+compatibility_date = "2025-01-01"
+
+# Anahtar gizli degiskende tutulur (Cloudflare paneli > Settings > Variables)
+# PLANTNET_KEY adinda secret ekleyince kod onu kullanir.
