@@ -1034,6 +1034,45 @@ function handleImage(url){
   img.src = url;
 }
 
+// Risk derecesi: yanlış tanıma sonucu ölüm/zehirlenme riski taşıyan durumları ayırır
+function riskDerece(y, conf){
+  const zehirli = !!(y && (y.zehir || (y.kategori||[]).includes("zehir")));
+  const dusuk = conf < 60;
+
+  if(zehirli && dusuk){
+    return {
+      ikon:"🚨", baslik:"YÜKSEK RİSK — Tanıma güvenilir değil + zehirli olabilir",
+      bg:"rgba(255,86,86,.14)", border:"rgba(255,86,86,.55)",
+      metin:`Bu tür <b>zehirli</b> olabilir ve güven oranı düşük (%${conf}). ` +
+            `<b>Kesinlikle yemeyin, dokunmayın, çocuk ve hayvanlardan uzak tutun.</b> ` +
+            `Bu sonucu <b>uzman onayı olmadan kullanmayın</b> — yanlış tanıma hayati tehlike demektir.`
+    };
+  }
+  if(zehirli){
+    return {
+      ikon:"☠️", baslik:"ZEHİRLİ OLABİLİR — yeme, toplama, dokunma",
+      bg:"rgba(255,86,86,.14)", border:"rgba(255,86,86,.55)",
+      metin:`Bu bitki <b>zehirli / riskli türler</b> listesinde. Tüketmeyin, çıplak elle toplamayın. ` +
+            `Yakınlık derecesini bir <b>uzmana doğrulatın</b>; benzer türler arasında ayrım fotoğrafla yapılamaz.`
+    };
+  }
+  if(dusuk){
+    return {
+      ikon:"⚠️", baslik:"GÜVEN ORANI DÜŞÜK — sonucu doğru kabul etmeyin",
+      bg:"rgba(255,193,86,.14)", border:"rgba(255,193,86,.55)",
+      metin:`Model %${conf} güvende. Fotoğrafı çiçek + yaprak + gövde net görünecek şekilde yeniden çekin. ` +
+            `<b>Bu sonuca dayanarak bitki yemeyin veya toplamayın.</b>`
+    };
+  }
+  return {
+    ikon:"✅", baslik:"Bu sonuç Pl@ntNet bilimsel tanıma servisinden geliyor",
+    bg:"rgba(92,224,138,.10)", border:"rgba(92,224,138,.30)",
+    metin:`🌿 Doğada bitki toplarken veya yemeden önce <b>mutlaka bir uzmana danışın.</b> ` +
+          `Zehirli türler yararlı türlere çok benzeyebilir — yanlış tanıma ciddi sağlık riski taşır. ` +
+          `Bu uygulama tanıma kolaylığı sağlar, kesin tür teşhisi vermez.`
+  };
+}
+
 function showPlantnetResults(url, pn, f, qIssues){
   const list = eslestirKatalog(pn);
   const best = list[0] || null;
@@ -1075,13 +1114,13 @@ function showPlantnetResults(url, pn, f, qIssues){
       others.appendChild(b);
     });
 
+    // ---- RİSK DERECESİ (yanlış tanıma hayati risk taşır) ----
+    const risk = riskDerece(y, conf);
     safety.innerHTML = `<div class="block">
-      <div style="font-size:12.5px;line-height:1.6;color:#b6c8bb;background:rgba(92,224,138,.10);
-        border:1px solid rgba(92,224,138,.30);border-radius:10px;padding:10px 12px">
-        ✅ <b>Bu sonuç Pl@ntNet bilimsel tanıma servisinden geliyor.</b><br>
-        🌿 Doğada bitki toplarken veya yemeden önce <b>mutlaka bir uzmana danışın.</b>
-        Zehirli türler yararlı türlere çok benzeyebilir — yanlış tanıma ciddi sağlık riski taşır.
-        Bu uygulama tanıma kolaylığı sağlar, kesin tür teşhisi vermez.
+      <div style="font-size:12.5px;line-height:1.6;color:#b6c8bb;background:${risk.bg};
+        border:1px solid ${risk.border};border-radius:10px;padding:10px 12px">
+        ${risk.ikon} <b>${risk.baslik}</b><br>
+        ${risk.metin}
       </div></div>`;
   }
   const meta = $("#resultMeta");
