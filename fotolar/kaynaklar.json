@@ -1,0 +1,686 @@
+{
+ "Conium_divaricatum": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://plant.depo.msu.ru/open/public/item/MW0799614/img/0.jpg?gbif",
+  "sahip": "Moscow State University (copyright is managed by Dr. Alexey P. Seregin)"
+ },
+ "Naufraga_balearica": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/352921955/original.jpeg",
+  "sahip": "rogiervanvugt"
+ },
+ "Zuvanda_crenulata": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/751967615/original.jpg",
+  "sahip": "Y.H. Sha'er"
+ },
+ "Enarthrocarpus_lyratus": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "https://huh.harvard.edu/access-digital-reproductions-works-public-domain",
+  "url": "https://s3.amazonaws.com/huhspecimenimages/JPG/01561540.jpg",
+  "sahip": "President and Fellows of Harvard College"
+ },
+ "Parrya_papillosa": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://plant.depo.msu.ru/open/public/item/MW0837561/img/0.jpg?gbif",
+  "sahip": "Moscow State University (copyright is managed by Dr. Alexey P. Seregin)"
+ },
+ "Lagochilus_olgae": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/568997221/original.jpg",
+  "sahip": "jasurbek_isomov"
+ },
+ "Achyrospermum_densiflorum": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/309996571/original.jpeg",
+  "sahip": "Forest Botial-Jarvis"
+ },
+ "Matsumurella_tuberifera": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/610292711/original.jpg",
+  "sahip": "dd1003960136"
+ },
+ "Petraeovitex_bambusetorum": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/596948133/original.jpg",
+  "sahip": "Yvan"
+ },
+ "Torminalis_glaberrima": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/608565315/original.jpg",
+  "sahip": "Martin A. Prinz"
+ },
+ "Drymocallis_poteriifolia": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://iiif.rbge.org.uk/herb/iiif/E00409417/full/1600,/0/default.jpg",
+  "sahip": "Royal Botanic Garden Edinburgh"
+ },
+ "Hesperomeles_obtusifolia": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/608461738/original.jpg",
+  "sahip": "jivanjithecrow"
+ },
+ "Stranvaesia_bodinieri": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/643426151/original.jpg",
+  "sahip": "陈泽恩"
+ },
+ "Caccinia_monandra": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://collections.nmnh.si.edu/media/?i=12900308&h=2000",
+  "sahip": "Conveyor Belt"
+ },
+ "Oreocarya_welshii": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "",
+  "url": "https://media01.symbiota.org/media/seinet/intermt/ENLC/ENLC06/ENLC06085_1738702135_lg.jpg",
+  "sahip": "Eastern Nevada Landscape Coalition - Gregory G. Gust Herbarium (ENLC-ENLC)"
+ },
+ "Lasiocaryum_densiflorum": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/730715920/original.jpg",
+  "sahip": "observe-syz"
+ },
+ "Myosotis_minutiflora": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/512852114/original.jpg",
+  "sahip": "zorille"
+ },
+ "Ortegia_hispanica": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/488339558/medium.jpg",
+  "sahip": ""
+ },
+ "Cardionema_congesta": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://d2jcv3kl45hlgi.cloudfront.net/6ea2a58bb857d8d84c84dfff58697da2.jpg",
+  "sahip": "Royal Botanic Gardens, Kew"
+ },
+ "Gypsophila_szovitsiana": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://plant.depo.msu.ru/open/public/item/MW0667109/img/0.jpg?gbif",
+  "sahip": "Moscow State University (copyright is managed by Dr. Alexey P. Seregin)"
+ },
+ "Sagina_revelierei": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/650221111/original.jpg",
+  "sahip": "Augustin Soulard"
+ },
+ "Nuttallanthus_subandinus": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "",
+  "url": "https://nansh.org/media/nansh/VT/UVMVT342/UVMVT342804.jpg",
+  "sahip": "University of Vermont, Pringle Herbarium"
+ },
+ "Sibthorpia_conspicua": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/747741104/original.jpg",
+  "sahip": "adrianbarboza"
+ },
+ "Kashmiria_himalaica": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/395299631/original.jpg",
+  "sahip": "Aadya Thammaiah"
+ },
+ "Matourea_azurea": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/616132777/original.jpg",
+  "sahip": "Marcio Santos Ferreira"
+ },
+ "Parthenice_mollis": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "kayıt sırasında alınmadı",
+  "url": "",
+  "sahip": ""
+ },
+ "Lactuca_pumila": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "kayıt sırasında alınmadı",
+  "url": "",
+  "sahip": ""
+ },
+ "Palafoxia_reverchonii": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "kayıt sırasında alınmadı",
+  "url": "",
+  "sahip": ""
+ },
+ "Cloiselia_carbonaria": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "kayıt sırasında alınmadı",
+  "url": "",
+  "sahip": ""
+ },
+ "Sarga_intrans": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "kayıt sırasında alınmadı",
+  "url": "",
+  "sahip": ""
+ },
+ "Orcuttia_viscida": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "kayıt sırasında alınmadı",
+  "url": "",
+  "sahip": ""
+ },
+ "Cryptochloa_concinna": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "kayıt sırasında alınmadı",
+  "url": "",
+  "sahip": ""
+ },
+ "Schizachyrium_nodulosum": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "kayıt sırasında alınmadı",
+  "url": "",
+  "sahip": ""
+ },
+ "Schizolobium_parahyba": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "kayıt sırasında alınmadı",
+  "url": "",
+  "sahip": ""
+ },
+ "Weberbauerella_brongniartioides": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "kayıt sırasında alınmadı",
+  "url": "",
+  "sahip": ""
+ },
+ "Hesperothamnus_littoralis": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "kayıt sırasında alınmadı",
+  "url": "",
+  "sahip": ""
+ },
+ "Enterolobium_timbouva": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "kayıt sırasında alınmadı",
+  "url": "",
+  "sahip": ""
+ },
+ "Pentapeltis_silvatica": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "kayıt sırasında alınmadı",
+  "url": "",
+  "sahip": ""
+ },
+ "Siler_montanum": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "kayıt sırasında alınmadı",
+  "url": "",
+  "sahip": ""
+ },
+ "Noccaea_hastulata": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "kayıt sırasında alınmadı",
+  "url": "",
+  "sahip": ""
+ },
+ "Datura_stramonium": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604517015/original.jpg",
+  "sahip": "Mattia Martelli"
+ },
+ "Conium_maculatum": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604678443/original.jpg",
+  "sahip": "andrewwebster"
+ },
+ "Atropa_belladonna": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/610702807/original.jpg",
+  "sahip": "Sepp Schmid"
+ },
+ "Digitalis_purpurea": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605343729/original.jpg",
+  "sahip": "guywallbanks"
+ },
+ "Daphne_mezereum": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/607932016/original.jpg",
+  "sahip": "Ирина Бортникова"
+ },
+ "Solanum_dulcamara": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604538916/original.jpg",
+  "sahip": "Piermario Maculan"
+ },
+ "Hedera_helix": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "Copyright by the creator. For license and creator details, see https://nabu-naturgucker-beobachtungen.de/?sprache=en&bild=507337833.",
+  "url": "https://live.staticflickr.com/65535/55022246482_5b16b26edb_b.jpg",
+  "sahip": ""
+ },
+ "Nerium_oleander": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604649996/original.jpg",
+  "sahip": "Water"
+ },
+ "Daucus_carota": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604891991/original.jpg",
+  "sahip": "Diego Kondratzky"
+ },
+ "Galanthus_nivalis": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604803105/original.jpg",
+  "sahip": "Heather Alice-Grace Orchard"
+ },
+ "Avena_fatua": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/609364943/original.jpg",
+  "sahip": "Anne Ellis"
+ },
+ "Sorghum_halepense": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605743564/original.jpg",
+  "sahip": "Chuck Sexton"
+ },
+ "Pinus_brutia": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605127019/original.jpg",
+  "sahip": "Sonja Deneve"
+ },
+ "Pinus_nigra": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605339864/original.jpg",
+  "sahip": "Tommaso Sitzia"
+ },
+ "Pinus_sylvestris": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604768093/original.jpg",
+  "sahip": "Miroslav Stamenov"
+ },
+ "Pinus_pinea": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605660622/original.jpg",
+  "sahip": "vinhson"
+ },
+ "Quercus_robur": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604757912/original.jpg",
+  "sahip": "Miroslav Stamenov"
+ },
+ "Quercus_ithaburensis": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605440523/original.jpg",
+  "sahip": "Nemo di Punta Grossa"
+ },
+ "Quercus_infectoria": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605114333/original.jpg",
+  "sahip": "Sonja Deneve"
+ },
+ "Quercus_cerris": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604472770/original.jpg",
+  "sahip": "Nick Butcher"
+ },
+ "Cistus_creticus": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604428247/original.jpg",
+  "sahip": "nikosst"
+ },
+ "Cistus_salviifolius": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605472048/original.jpg",
+  "sahip": "Duarte Frade"
+ },
+ "Nerium_oleander_var.": {
+  "kaynak": "iNaturalist",
+  "lisans": "cc-by-nc",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/392455529/large.jpeg",
+  "sahip": "(c) Cheng-wei, Liu (Jack), some rights reserved (CC BY-NC)"
+ },
+ "Salvia_officinalis": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/609941112/original.jpg",
+  "sahip": "Fabio Vallante"
+ },
+ "Salvia_rosmarinus": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605033959/original.jpg",
+  "sahip": "wetlandwanderer"
+ },
+ "Salvia_rosmarinus_var.": {
+  "kaynak": "iNaturalist",
+  "lisans": "cc-by",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/658125214/large.jpg",
+  "sahip": "(c) zebedeugalinha, some rights reserved (CC BY)"
+ },
+ "Salvia_fruticosa": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605601222/original.jpg",
+  "sahip": "Arielle Lofchick"
+ },
+ "Salvia_sclarea": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+  "url": "https://observation.org/photos/145776651.jpg",
+  "sahip": "Ans Gorter"
+ },
+ "Salvia_rosmarinus_subsp.": {
+  "kaynak": "iNaturalist",
+  "lisans": null,
+  "url": "https://static.inaturalist.org/photos/635533137/large.jpg",
+  "sahip": "(c) Carlo Calle Rodríguez, all rights reserved"
+ },
+ "Ficus_carica": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604410681/original.jpg",
+  "sahip": "Jess Brian"
+ },
+ "Olea_europaea": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604569715/original.jpg",
+  "sahip": "Sonja Deneve"
+ },
+ "Olea_europaea_var._sylvestris": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://assets1.specifycloud.org/fileget?coll=hujinnhc&type=O&filename=e6a02ea1-3728-4126-be15-6ff901fa8a3f.jpg&downloadname=0001019077.jpg",
+  "sahip": "The Hebrew University of Jerusalem"
+ },
+ "Olea_europaea_subsp._cuspidata": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605000330/original.jpg",
+  "sahip": "Reuben Heydenrych"
+ },
+ "Anemone_blanda": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/609496015/original.jpg",
+  "sahip": "hemorgan22"
+ },
+ "Papaver_rhoeas": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604845164/original.jpg",
+  "sahip": "Harry_Cooper"
+ },
+ "Papaver_orientale": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/609747717/original.jpg",
+  "sahip": "Gustavo Marino"
+ },
+ "Papaver_somniferum": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604462306/original.jpg",
+  "sahip": "guywallbanks"
+ },
+ "Lathyrus_sativus": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/611173144/original.jpg",
+  "sahip": "Suhani Raj"
+ },
+ "Cicer_arietinum_var.": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/618929637/original.jpg",
+  "sahip": "Om prakash"
+ },
+ "Daucus_carota_subsp.": {
+  "kaynak": "iNaturalist",
+  "lisans": "cc-by-nc",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4473650/large.jpeg",
+  "sahip": "(c) allysonv, some rights reserved (CC BY-NC)"
+ },
+ "Euphorbia_characias": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604584543/original.jpg",
+  "sahip": "Ninaï Fofana"
+ },
+ "Cedrus_libani": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/610188682/original.jpg",
+  "sahip": "Patrick Le Mao"
+ },
+ "Capsella_bursa-pastoris": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604514756/original.jpg",
+  "sahip": "Daniel Cahen"
+ },
+ "Lamium_purpureum": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604525072/original.jpg",
+  "sahip": "Jerry Lanfear"
+ },
+ "Poa_pratensis": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/611054260/original.jpg",
+  "sahip": "Andres de Miguel"
+ },
+ "Asphodelus_aestivus": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/695854615/original.jpg",
+  "sahip": "iodiyus"
+ },
+ "Medicago_sativa": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604420849/original.jpg",
+  "sahip": "luna1351"
+ },
+ "Medicago_lupulina": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605195932/original.jpg",
+  "sahip": "sahi2018"
+ },
+ "Saponaria_officinalis": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605101626/original.jpg",
+  "sahip": "patrickobrien3"
+ },
+ "Trifolium_pratense": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604508801/original.jpg",
+  "sahip": "Maria Rita Gelso"
+ },
+ "Trifolium_repens": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604621051/original.jpg",
+  "sahip": "Malik Vest-Walton"
+ },
+ "Trifolium_hybridum": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/609889983/original.jpg",
+  "sahip": "jtc_botany"
+ },
+ "Trifolium_angustifolium": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605603445/original.jpg",
+  "sahip": "lynheenan"
+ },
+ "Punica_granatum": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605064788/original.jpg",
+  "sahip": "Andrea Michovich"
+ },
+ "Juniperus_communis": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605177221/original.jpg",
+  "sahip": "FloraJenensis"
+ },
+ "Juniperus_sabina": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/606556491/original.jpg",
+  "sahip": "Eric Koberle"
+ },
+ "Lavandula_angustifolia": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/609008822/original.jpg",
+  "sahip": "Augustin Soulard"
+ },
+ "Lavandula_dentata": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/609495595/original.jpg",
+  "sahip": "euphrasiacrane"
+ },
+ "Lavandula_stoechas": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604582441/original.jpg",
+  "sahip": "Aldina Franco"
+ },
+ "Lavandula_stoechas_subsp.": {
+  "kaynak": "iNaturalist",
+  "lisans": "cc-by",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/555045631/large.jpg",
+  "sahip": "(c) Marios Thoma, some rights reserved (CC BY)"
+ },
+ "Pancratium_maritimum": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605751252/original.jpg",
+  "sahip": "Sonja Deneve"
+ },
+ "Verbascum_sinuatum": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604490438/original.jpg",
+  "sahip": "Ginevra🌿"
+ },
+ "Sarcopoterium_spinosum": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605635166/original.jpg",
+  "sahip": "Sonja Deneve"
+ },
+ "Hyoscyamus_aureus": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605440771/original.jpg",
+  "sahip": "bobasil"
+ },
+ "Pistacia_terebinthus": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605432457/original.jpg",
+  "sahip": "Stamatis Zogaris"
+ },
+ "Arum_dioscoridis": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/608851397/original.jpg",
+  "sahip": "Chaym Turak"
+ },
+ "Ceratonia_siliqua": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605139625/original.jpg",
+  "sahip": "Kim Kuntze"
+ },
+ "Oxalis_pes-caprae": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605244656/original.jpg",
+  "sahip": "serenadip"
+ },
+ "Vitex_agnus-castus": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604862530/original.jpg",
+  "sahip": "Sonja Deneve"
+ },
+ "Echinops_spinosissimus": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/613837549/original.jpg",
+  "sahip": "Marios Thoma"
+ },
+ "Echium_angustifolium": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605619073/original.jpg",
+  "sahip": "Sonja Deneve"
+ },
+ "Tetraena_alba": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604737060/original.jpg",
+  "sahip": "serenmbl"
+ },
+ "Thymelaea_hirsuta": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605017995/original.jpg",
+  "sahip": "Theodore"
+ },
+ "Coronilla_varia": {
+  "kaynak": "GBIF / iNaturalist",
+  "lisans": "http://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/608742478/original.jpg",
+  "sahip": "Hailey Flora"
+ }
+}
