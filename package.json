@@ -1,0 +1,7 @@
+{
+ "name": "flora-proxy",
+ "private": true,
+ "scripts": {
+  "deploy": "wrangler deploy"
+ }
+}
