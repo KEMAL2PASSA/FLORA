@@ -424,7 +424,7 @@
   <div class="grid" id="grid"></div>
 
   <footer>
-    Flora bir <b>prototiptir</b>: eşleştirme, fotoğrafın renk ve doku özelliklerine göre en yakın kartı önerir;
+    Flora bir <b>prototiptir</b>: eşleştirme, Pl@ntNet görüntü tanıma modeli ve katalogdaki tür verileriyle yapılır;
     kesin botanik teşhis değildir. Hiçbir bitkiyi bu uygulamaya güvenerek yemeyin. Zehirlenme şüphesinde
     <b>114</b> (Ulusal Zehir Danışma Merkezi).
   </footer>
@@ -1156,7 +1156,7 @@ function showResults(url, top3, f, stab, qIssues, ranked){
       const d = document.createElement("div");
       d.id = "disclaimer";
       d.style.cssText = "margin-top:10px;font-size:12.5px;line-height:1.5;color:#b6c8bb;background:rgba(245,196,83,.10);border:1px solid rgba(245,196,83,.28);border-radius:10px;padding:10px 12px";
-      d.innerHTML = "⚠️ <b>Bu bir tür teşhisi değildir.</b> Model yalnızca renk ve doku benzerliğine bakar; kesin sonuç için yaprak, çiçek ve gövdeyi yakından çekip bir uzmana danış.";
+      d.innerHTML = "⚠️ <b>Bu bir tür teşhisi değildir.</b> Sonuç, Pl@ntNet görüntü tanıma modelinin tahminidir; kesin sonuç için yaprak, çiçek ve gövdeyi yakından çekip bir uzmana danış.";
       meta.parentNode.insertBefore(d, meta.nextSibling);
     }
   }, 50);
