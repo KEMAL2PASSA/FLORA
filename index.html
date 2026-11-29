@@ -544,7 +544,10 @@ function renderGrid(reset){
   lastList = list;
   grid.innerHTML = "";
   if(!list.length){
-    grid.appendChild(el("div","empty","Aramaya uygun bitki bulunamadı. Farklı bir kelime dene."));
+    const mesaj = term
+      ? "Aramaya uygun bitki bulunamadı. Farklı bir kelime dene."
+      : "Bu filtrede gösterilecek bitki yok. Başka bir filtre seç.";
+    grid.appendChild(el("div","empty",mesaj));
     return;
   }
   const slice = list.slice(0, shown);
